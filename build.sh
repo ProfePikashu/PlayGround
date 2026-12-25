@@ -5,7 +5,7 @@ cd "$(dirname "$0")"
 ROOT="$(pwd -P)"
 PROJECT="$ROOT/whiskerwood_godot"
 if [[ -n "${GODOT_BIN:-}" ]]; then GODOT="$GODOT_BIN"
-elif [[ -x /tmp/opencode/godot43/bin/Godot_v4.3-stable_linux.x86_64 ]]; then GODOT=/tmp/opencode/godot43/bin/Godot_v4.3-stable_linux.x86_64
+elif [[ -x /tmp/opencode/godot48/Godot_v4.8-stable_linux.x86_64 ]]; then GODOT=/tmp/opencode/godot48/Godot_v4.8-stable_linux.x86_64
 elif command -v godot4 >/dev/null; then GODOT="$(command -v godot4)"
 elif command -v godot >/dev/null; then GODOT="$(command -v godot)"
 else echo 'Godot 4.x not found; set GODOT_BIN to the installed executable.' >&2; exit 1; fi

@@ -1,0 +1,3945 @@
+{
+  "schema_version": 1,
+  "taxonomy_reference": "IUCN CatSG 2017 + separately labeled updates",
+  "sources": {
+    "tica": {
+      "name": "TICA breed directory",
+      "url": "https://tica.org/ticas-breeds/browse-all-breeds/"
+    },
+    "tica_new": {
+      "name": "TICA advanced new breeds",
+      "url": "https://tica.org/ticas-breeds/advanced-new-breeds/"
+    },
+    "tica_household": {
+      "name": "TICA household pets",
+      "url": "https://tica.org/find-a-cat/find-a-cat-breeder-listings/"
+    },
+    "wcf": {
+      "name": "WCF EMS cross-registry listing (2026-11-01)",
+      "url": "https://wcf.de/pdf-en/WCF-EMS_EN.pdf"
+    },
+    "fife": {
+      "name": "FIFe breeds",
+      "url": "https://fifeweb.org/cats/breeds/"
+    },
+    "gccf": {
+      "name": "GCCF breeds",
+      "url": "https://www.gccfcats.org/getting-a-cat/choosing/cat-breeds/"
+    },
+    "nzcf": {
+      "name": "NZCF Mandalay standard",
+      "url": "https://nzcf.com/file_downloads/sop/SH-00-ALL-2025.pdf"
+    },
+    "aegean": {
+      "name": "Europetnet Aegean landrace",
+      "url": "https://europetnet.org/pet-resources/cat-breeds/aegean-cat/"
+    },
+    "iucn": {
+      "name": "IUCN SSC Cat Specialist Group, 2017 reference (40 species)",
+      "url": "https://www.catsg.org/cats/livingspecies"
+    },
+    "mdd": {
+      "name": "Mammal Diversity Database (taxonomic updates)",
+      "url": "https://www.mammaldiversity.org/"
+    },
+    "sib": {
+      "name": "Argentina SIB, gato tigre yungueño",
+      "url": "https://sib.gob.ar/index.php/especies/leopardus-pardinoides"
+    },
+    "ucd": {
+      "name": "UC Davis Veterinary Genetics Laboratory, coat colour",
+      "url": "https://vgl.ucdavis.edu/resources/cat-coat-color"
+    },
+    "salmiak": {
+      "name": "Salmiak KIT-associated coat (2024)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/38721753/"
+    },
+    "amber": {
+      "name": "UC Davis, Norwegian Forest amber",
+      "url": "https://vgl.ucdavis.edu/test/norwegian-forest-cat-amber"
+    },
+    "russet": {
+      "name": "UC Davis, Burmese russet",
+      "url": "https://vgl.ucdavis.edu/test/burmese-russet"
+    },
+    "golden": {
+      "name": "CORIN golden coat variants",
+      "url": "https://onlinelibrary.wiley.com/doi/full/10.1111/age.13228"
+    },
+    "chimera": {
+      "name": "Feline chimerism, DNA profiling",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/32452546/"
+    },
+    "tiger": {
+      "name": "Tiger pelage colour variation",
+      "url": "https://www.nature.com/articles/cr201732"
+    },
+    "tiger_dark": {
+      "name": "Rare tiger phenotype",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/34518374/"
+    },
+    "cheetah": {
+      "name": "Feline pigmentation and king cheetah",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3709578/"
+    },
+    "lion": {
+      "name": "White lion comparative genomics",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/24045858/"
+    },
+    "hybrid": {
+      "name": "Domestic/wild hybrid welfare reference",
+      "url": "https://www.four-paws.org.za/our-stories/publications-guides/hybrid-cats-problematic-exotic-breeds"
+    },
+    "safari": {
+      "name": "Hybrid cat education",
+      "url": "https://bigcatrescue.org/conservation-news/hybrid-facts"
+    }
+  },
+  "entries": [
+    {
+      "id": "domestic_unknown",
+      "kind": "domestic",
+      "name": "Domestic cat",
+      "name_es": "Gato doméstico",
+      "group": "Non-pedigreed",
+      "source_ids": [
+        "tica_household"
+      ],
+      "description": "Pelusa is the first resident of Whiskerwood. His pedigree is unknown; he is a unique domestic individual, not a claimed purebred.",
+      "aliases": [
+        "mixed",
+        "mestizo",
+        "Pelusa",
+        "household pet"
+      ],
+      "availability": "resident",
+      "scientific": "Felis catus",
+      "recognition": "Domestic individual / ancestry unknown"
+    },
+    {
+      "id": "abyssinian",
+      "kind": "domestic",
+      "name": "Abyssinian",
+      "name_es": "Abisinio",
+      "group": "Shorthaired",
+      "source_ids": [
+        "tica"
+      ],
+      "description": "A domestic breed or registry variety in the shorthaired catalogue group.",
+      "aliases": [],
+      "availability": "reference",
+      "scientific": "Felis catus",
+      "recognition": "TICA directory"
+    },
+    {
+      "id": "american_bobtail",
+      "kind": "domestic",
+      "name": "American Bobtail",
+      "name_es": "Bobtail americano",
+      "group": "Bobtail",
+      "source_ids": [
+        "tica"
+      ],
+      "description": "A domestic breed or registry variety in the bobtail catalogue group.",
+      "aliases": [],
+      "availability": "reference",
+      "scientific": "Felis catus",
+      "recognition": "TICA directory"
+    },
+    {
+      "id": "american_bobtail_shorthair",
+      "kind": "domestic",
+      "name": "American Bobtail Shorthair",
+      "name_es": "Bobtail americano de pelo corto",
+      "group": "Bobtail",
+      "source_ids": [
+        "tica"
+      ],
+      "description": "A domestic breed or registry variety in the bobtail catalogue group.",
+      "aliases": [],
+      "availability": "reference",
+      "scientific": "Felis catus",
+      "recognition": "TICA directory"
+    },
+    {
+      "id": "american_curl",
+      "kind": "domestic",
+      "name": "American Curl",
+      "name_es": "Curl americano",
+      "group": "Curled ears",
+      "source_ids": [
+        "tica"
+      ],
+      "description": "A domestic breed with backward-curving ears.",
+      "aliases": [],
+      "availability": "reference",
+      "scientific": "Felis catus",
+      "recognition": "TICA directory"
+    },
+    {
+      "id": "american_curl_longhair",
+      "kind": "domestic",
+      "name": "American Curl Longhair",
+      "name_es": "Curl americano de pelo largo",
+      "group": "Curled ears",
+      "source_ids": [
+        "tica"
+      ],
+      "description": "A domestic breed or registry variety in the curled ears catalogue group.",
+      "aliases": [],
+      "availability": "reference",
+      "scientific": "Felis catus",
+      "recognition": "TICA directory"
+    },
+    {
+      "id": "american_shorthair",
+      "kind": "domestic",
+      "name": "American Shorthair",
+      "name_es": "Americano de pelo corto",
+      "group": "Shorthaired",
+      "source_ids": [
+        "tica"
+      ],
+      "description": "A domestic breed or registry variety in the shorthaired catalogue group.",
+      "aliases": [],
+      "availability": "reference",
+      "scientific": "Felis catus",
+      "recognition": "TICA directory"
+    },
+    {
+      "id": "american_wirehair",
+      "kind": "domestic",
+      "name": "American Wirehair",
+      "name_es": "Americano de pelo duro",
+      "group": "Wire coat",
+      "source_ids": [
+        "tica"
+      ],
+      "description": "A domestic breed or registry variety in the wire coat catalogue group.",
+      "aliases": [],
+      "availability": "reference",
+      "scientific": "Felis catus",
+      "recognition": "TICA directory"
+    },
+    {
+      "id": "australian_mist",
+      "kind": "domestic",
+      "name": "Australian Mist",
+      "name_es": "Mist australiano",
+      "group": "Patterned",
+      "source_ids": [
+        "tica"
+      ],
+      "description": "A domestic breed or registry variety in the patterned catalogue group.",
+      "aliases": [],
+      "availability": "reference",
+      "scientific": "Felis catus",
+      "recognition": "TICA directory"
+    },
+    {
+      "id": "balinese",
+      "kind": "domestic",
+      "name": "Balinese",
+      "name_es": "Balinés",
+      "group": "Oriental",
+      "source_ids": [
+        "tica"
+      ],
+      "description": "A domestic breed or registry variety in the oriental catalogue group.",
+      "aliases": [],
+      "availability": "reference",
+      "scientific": "Felis catus",
+      "recognition": "TICA directory"
+    },
+    {
+      "id": "bengal",
+      "kind": "domestic",
+      "name": "Bengal",
+      "name_es": "Bengalí",
+      "group": "Wild ancestry",
+      "source_ids": [
+        "tica"
+      ],
+      "description": "A registered domestic breed with ancestry from the Asian leopard cat.",
+      "aliases": [],
+      "availability": "reference",
+      "scientific": "Felis catus",
+      "recognition": "TICA directory"
+    },
+    {
+      "id": "bengal_longhair",
+      "kind": "domestic",
+      "name": "Bengal Longhair",
+      "name_es": "Bengalí de pelo largo",
+      "group": "Wild ancestry",
+      "source_ids": [
+        "tica"
+      ],
+      "description": "A domestic breed or registry variety in the wild ancestry catalogue group.",
+      "aliases": [
+        "Cashmere"
+      ],
+      "availability": "reference",
+      "scientific": "Felis catus",
+      "recognition": "TICA directory"
+    },
+    {
+      "id": "birman",
+      "kind": "domestic",
+      "name": "Birman",
+      "name_es": "Sagrado de Birmania",
+      "group": "Semi-longhaired",
+      "source_ids": [
+        "tica"
+      ],
+      "description": "A domestic breed or registry variety in the semi-longhaired catalogue group.",
+      "aliases": [],
+      "availability": "reference",
+      "scientific": "Felis catus",
+      "recognition": "TICA directory"
+    },
+    {
+      "id": "bombay",
+      "kind": "domestic",
+      "name": "Bombay",
+      "name_es": "Bombay",
+      "group": "Shorthaired",
+      "source_ids": [
+        "tica"
+      ],
+      "description": "A domestic breed or registry variety in the shorthaired catalogue group.",
+      "aliases": [],
+      "availability": "reference",
+      "scientific": "Felis catus",
+      "recognition": "TICA directory"
+    },
+    {
+      "id": "british_longhair",
+      "kind": "domestic",
+      "name": "British Longhair",
+      "name_es": "Británico de pelo largo",
+      "group": "Longhaired",
+      "source_ids": [
+        "tica"
+      ],
+      "description": "A domestic breed or registry variety in the longhaired catalogue group.",
+      "aliases": [],
+      "availability": "reference",
+      "scientific": "Felis catus",
+      "recognition": "TICA directory"
+    },
+    {
+      "id": "british_shorthair",
+      "kind": "domestic",
+      "name": "British Shorthair",
+      "name_es": "Británico de pelo corto",
+      "group": "Shorthaired",
+      "source_ids": [
+        "tica"
+      ],
+      "description": "A domestic breed or registry variety in the shorthaired catalogue group.",
+      "aliases": [],
+      "availability": "reference",
+      "scientific": "Felis catus",
+      "recognition": "TICA directory"
+    },
+    {
+      "id": "burmese",
+      "kind": "domestic",
+      "name": "Burmese",
+      "name_es": "Burmés",
+      "group": "Asian",
+      "source_ids": [
+        "tica"
+      ],
+      "description": "A domestic breed or registry variety in the asian catalogue group.",
+      "aliases": [
+        "American Burmese"
+      ],
+      "availability": "reference",
+      "scientific": "Felis catus",
+      "recognition": "TICA directory"
+    },
+    {
+      "id": "burmilla",
+      "kind": "domestic",
+      "name": "Burmilla",
+      "name_es": "Burmilla",
+      "group": "Shorthaired",
+      "source_ids": [
+        "tica"
+      ],
+      "description": "A domestic breed or registry variety in the shorthaired catalogue group.",
+      "aliases": [],
+      "availability": "reference",
+      "scientific": "Felis catus",
+      "recognition": "TICA directory"
+    },
+    {
+      "id": "burmilla_longhair",
+      "kind": "domestic",
+      "name": "Burmilla Longhair",
+      "name_es": "Burmilla de pelo largo",
+      "group": "Semi-longhaired",
+      "source_ids": [
+        "tica"
+      ],
+      "description": "A domestic breed or registry variety in the semi-longhaired catalogue group.",
+      "aliases": [],
+      "availability": "reference",
+      "scientific": "Felis catus",
+      "recognition": "TICA directory"
+    },
+    {
+      "id": "chartreux",
+      "kind": "domestic",
+      "name": "Chartreux",
+      "name_es": "Cartujo",
+      "group": "Shorthaired",
+      "source_ids": [
+        "tica"
+      ],
+      "description": "A domestic breed or registry variety in the shorthaired catalogue group.",
+      "aliases": [],
+      "availability": "reference",
+      "scientific": "Felis catus",
+      "recognition": "TICA directory"
+    },
+    {
+      "id": "chausie",
+      "kind": "domestic",
+      "name": "Chausie",
+      "name_es": "Chausie",
+      "group": "Wild ancestry",
+      "source_ids": [
+        "tica"
+      ],
+      "description": "A breed of domestic-wild ancestry associated with the jungle cat. Rescue only when appropriate care is available.",
+      "aliases": [],
+      "availability": "reference",
+      "scientific": "Felis catus",
+      "recognition": "TICA directory"
+    },
+    {
+      "id": "cherubim",
+      "kind": "domestic",
+      "name": "Cherubim",
+      "name_es": "Querubín",
+      "group": "Ragdoll family",
+      "source_ids": [
+        "tica"
+      ],
+      "description": "A registered member of the Ragdoll breed group with broader permitted colour categories.",
+      "aliases": [],
+      "availability": "reference",
+      "scientific": "Felis catus",
+      "recognition": "TICA directory"
+    },
+    {
+      "id": "cornish_rex",
+      "kind": "domestic",
+      "name": "Cornish Rex",
+      "name_es": "Cornish Rex",
+      "group": "Curly coat",
+      "source_ids": [
+        "tica"
+      ],
+      "description": "A domestic breed with a distinctive wavy coat.",
+      "aliases": [],
+      "availability": "reference",
+      "scientific": "Felis catus",
+      "recognition": "TICA directory"
+    },
+    {
+      "id": "cymric",
+      "kind": "domestic",
+      "name": "Cymric",
+      "name_es": "Cymric",
+      "group": "Bobtail",
+      "source_ids": [
+        "tica"
+      ],
+      "description": "A domestic breed or registry variety in the bobtail catalogue group.",
+      "aliases": [],
+      "availability": "reference",
+      "scientific": "Felis catus",
+      "recognition": "TICA directory"
+    },
+    {
+      "id": "cymric_tailed",
+      "kind": "domestic",
+      "name": "Cymric Tailed",
+      "name_es": "Cymric con cola",
+      "group": "Bobtail",
+      "source_ids": [
+        "tica"
+      ],
+      "description": "A domestic breed or registry variety in the bobtail catalogue group.",
+      "aliases": [],
+      "availability": "reference",
+      "scientific": "Felis catus",
+      "recognition": "TICA directory"
+    },
+    {
+      "id": "devon_rex",
+      "kind": "domestic",
+      "name": "Devon Rex",
+      "name_es": "Devon Rex",
+      "group": "Curly coat",
+      "source_ids": [
+        "tica"
+      ],
+      "description": "A domestic breed or registry variety in the curly coat catalogue group.",
+      "aliases": [],
+      "availability": "reference",
+      "scientific": "Felis catus",
+      "recognition": "TICA directory"
+    },
+    {
+      "id": "donskoy",
+      "kind": "domestic",
+      "name": "Donskoy",
+      "name_es": "Don Sphynx",
+      "group": "Hairless",
+      "source_ids": [
+        "tica"
+      ],
+      "description": "A domestic breed or registry variety in the hairless catalogue group.",
+      "aliases": [
+        "Don Sphynx"
+      ],
+      "availability": "reference",
+      "scientific": "Felis catus",
+      "recognition": "TICA directory"
+    },
+    {
+      "id": "egyptian_mau",
+      "kind": "domestic",
+      "name": "Egyptian Mau",
+      "name_es": "Mau egipcio",
+      "group": "Patterned",
+      "source_ids": [
+        "tica"
+      ],
+      "description": "A domestic breed or registry variety in the patterned catalogue group.",
+      "aliases": [],
+      "availability": "reference",
+      "scientific": "Felis catus",
+      "recognition": "TICA directory"
+    },
+    {
+      "id": "exotic_shorthair",
+      "kind": "domestic",
+      "name": "Exotic Shorthair",
+      "name_es": "Exótico de pelo corto",
+      "group": "Persian family",
+      "source_ids": [
+        "tica"
+      ],
+      "description": "A domestic breed or registry variety in the persian family catalogue group.",
+      "aliases": [],
+      "availability": "reference",
+      "scientific": "Felis catus",
+      "recognition": "TICA directory"
+    },
+    {
+      "id": "havana",
+      "kind": "domestic",
+      "name": "Havana",
+      "name_es": "Havana",
+      "group": "Shorthaired",
+      "source_ids": [
+        "tica"
+      ],
+      "description": "A domestic breed or registry variety in the shorthaired catalogue group.",
+      "aliases": [
+        "Havana Brown"
+      ],
+      "availability": "reference",
+      "scientific": "Felis catus",
+      "recognition": "TICA directory"
+    },
+    {
+      "id": "highlander",
+      "kind": "domestic",
+      "name": "Highlander",
+      "name_es": "Highlander",
+      "group": "Curled ears",
+      "source_ids": [
+        "tica"
+      ],
+      "description": "A domestic breed or registry variety in the curled ears catalogue group.",
+      "aliases": [],
+      "availability": "reference",
+      "scientific": "Felis catus",
+      "recognition": "TICA directory"
+    },
+    {
+      "id": "highlander_shorthair",
+      "kind": "domestic",
+      "name": "Highlander Shorthair",
+      "name_es": "Highlander de pelo corto",
+      "group": "Curled ears",
+      "source_ids": [
+        "tica"
+      ],
+      "description": "A domestic breed or registry variety in the curled ears catalogue group.",
+      "aliases": [],
+      "availability": "reference",
+      "scientific": "Felis catus",
+      "recognition": "TICA directory"
+    },
+    {
+      "id": "himalayan",
+      "kind": "domestic",
+      "name": "Himalayan",
+      "name_es": "Himalayo",
+      "group": "Persian family",
+      "source_ids": [
+        "tica"
+      ],
+      "description": "A domestic breed or registry variety in the persian family catalogue group.",
+      "aliases": [],
+      "availability": "reference",
+      "scientific": "Felis catus",
+      "recognition": "TICA directory"
+    },
+    {
+      "id": "japanese_bobtail",
+      "kind": "domestic",
+      "name": "Japanese Bobtail",
+      "name_es": "Bobtail japonés",
+      "group": "Bobtail",
+      "source_ids": [
+        "tica"
+      ],
+      "description": "A domestic breed or registry variety in the bobtail catalogue group.",
+      "aliases": [],
+      "availability": "reference",
+      "scientific": "Felis catus",
+      "recognition": "TICA directory"
+    },
+    {
+      "id": "japanese_bobtail_longhair",
+      "kind": "domestic",
+      "name": "Japanese Bobtail Longhair",
+      "name_es": "Bobtail japonés de pelo largo",
+      "group": "Bobtail",
+      "source_ids": [
+        "tica"
+      ],
+      "description": "A domestic breed or registry variety in the bobtail catalogue group.",
+      "aliases": [],
+      "availability": "reference",
+      "scientific": "Felis catus",
+      "recognition": "TICA directory"
+    },
+    {
+      "id": "khao_manee",
+      "kind": "domestic",
+      "name": "Khao Manee",
+      "name_es": "Khao Manee",
+      "group": "Asian",
+      "source_ids": [
+        "tica"
+      ],
+      "description": "A white-coated domestic breed; eye colours can vary.",
+      "aliases": [
+        "Khaomanee"
+      ],
+      "availability": "reference",
+      "scientific": "Felis catus",
+      "recognition": "TICA directory"
+    },
+    {
+      "id": "korat",
+      "kind": "domestic",
+      "name": "Korat",
+      "name_es": "Korat",
+      "group": "Asian",
+      "source_ids": [
+        "tica"
+      ],
+      "description": "A domestic breed or registry variety in the asian catalogue group.",
+      "aliases": [],
+      "availability": "reference",
+      "scientific": "Felis catus",
+      "recognition": "TICA directory"
+    },
+    {
+      "id": "kurilian_bobtail",
+      "kind": "domestic",
+      "name": "Kurilian Bobtail",
+      "name_es": "Bobtail kuriliano",
+      "group": "Bobtail",
+      "source_ids": [
+        "tica"
+      ],
+      "description": "A domestic breed or registry variety in the bobtail catalogue group.",
+      "aliases": [],
+      "availability": "reference",
+      "scientific": "Felis catus",
+      "recognition": "TICA directory"
+    },
+    {
+      "id": "kurilian_bobtail_longhair",
+      "kind": "domestic",
+      "name": "Kurilian Bobtail Longhair",
+      "name_es": "Bobtail kuriliano de pelo largo",
+      "group": "Bobtail",
+      "source_ids": [
+        "tica"
+      ],
+      "description": "A domestic breed or registry variety in the bobtail catalogue group.",
+      "aliases": [],
+      "availability": "reference",
+      "scientific": "Felis catus",
+      "recognition": "TICA directory"
+    },
+    {
+      "id": "laperm",
+      "kind": "domestic",
+      "name": "LaPerm",
+      "name_es": "LaPerm",
+      "group": "Curly coat",
+      "source_ids": [
+        "tica"
+      ],
+      "description": "A domestic breed or registry variety in the curly coat catalogue group.",
+      "aliases": [],
+      "availability": "reference",
+      "scientific": "Felis catus",
+      "recognition": "TICA directory"
+    },
+    {
+      "id": "laperm_shorthair",
+      "kind": "domestic",
+      "name": "LaPerm Shorthair",
+      "name_es": "LaPerm de pelo corto",
+      "group": "Curly coat",
+      "source_ids": [
+        "tica"
+      ],
+      "description": "A domestic breed or registry variety in the curly coat catalogue group.",
+      "aliases": [],
+      "availability": "reference",
+      "scientific": "Felis catus",
+      "recognition": "TICA directory"
+    },
+    {
+      "id": "lykoi",
+      "kind": "domestic",
+      "name": "Lykoi",
+      "name_es": "Lykoi, gato lobo",
+      "group": "Unusual coat",
+      "source_ids": [
+        "tica"
+      ],
+      "description": "Known for its sparse, roan-like coat and distinctive appearance.",
+      "aliases": [],
+      "availability": "reference",
+      "scientific": "Felis catus",
+      "recognition": "TICA directory"
+    },
+    {
+      "id": "maine_coon",
+      "kind": "domestic",
+      "name": "Maine Coon",
+      "name_es": "Maine Coon",
+      "group": "Large longhair",
+      "source_ids": [
+        "tica"
+      ],
+      "description": "A large, longhaired domestic breed.",
+      "aliases": [],
+      "availability": "reference",
+      "scientific": "Felis catus",
+      "recognition": "TICA directory"
+    },
+    {
+      "id": "maine_coon_polydactyl",
+      "kind": "domestic",
+      "name": "Maine Coon Polydactyl",
+      "name_es": "Maine Coon polidáctilo",
+      "group": "Large longhair",
+      "source_ids": [
+        "tica"
+      ],
+      "description": "A registry variety with additional toes. Individual care matters more than the trait.",
+      "aliases": [
+        "extra toes"
+      ],
+      "availability": "reference",
+      "scientific": "Felis catus",
+      "recognition": "TICA directory"
+    },
+    {
+      "id": "manx",
+      "kind": "domestic",
+      "name": "Manx",
+      "name_es": "Manx",
+      "group": "Bobtail",
+      "source_ids": [
+        "tica"
+      ],
+      "description": "A breed known for its naturally variable tail length.",
+      "aliases": [],
+      "availability": "reference",
+      "scientific": "Felis catus",
+      "recognition": "TICA directory"
+    },
+    {
+      "id": "manx_tailed",
+      "kind": "domestic",
+      "name": "Manx Tailed",
+      "name_es": "Manx con cola",
+      "group": "Bobtail",
+      "source_ids": [
+        "tica"
+      ],
+      "description": "A domestic breed or registry variety in the bobtail catalogue group.",
+      "aliases": [],
+      "availability": "reference",
+      "scientific": "Felis catus",
+      "recognition": "TICA directory"
+    },
+    {
+      "id": "minuet",
+      "kind": "domestic",
+      "name": "Minuet",
+      "name_es": "Minuet",
+      "group": "Morphology",
+      "source_ids": [
+        "tica"
+      ],
+      "description": "A domestic breed or registry variety in the morphology catalogue group.",
+      "aliases": [
+        "Napoleon"
+      ],
+      "availability": "reference",
+      "scientific": "Felis catus",
+      "recognition": "TICA directory"
+    },
+    {
+      "id": "minuet_longhair",
+      "kind": "domestic",
+      "name": "Minuet Longhair",
+      "name_es": "Minuet de pelo largo",
+      "group": "Morphology",
+      "source_ids": [
+        "tica"
+      ],
+      "description": "A domestic breed or registry variety in the morphology catalogue group.",
+      "aliases": [
+        "Napoleon longhair"
+      ],
+      "availability": "reference",
+      "scientific": "Felis catus",
+      "recognition": "TICA directory"
+    },
+    {
+      "id": "minuet_talls",
+      "kind": "domestic",
+      "name": "Minuet Talls",
+      "name_es": "Minuet de patas normales",
+      "group": "Morphology",
+      "source_ids": [
+        "tica"
+      ],
+      "description": "A domestic breed or registry variety in the morphology catalogue group.",
+      "aliases": [],
+      "availability": "reference",
+      "scientific": "Felis catus",
+      "recognition": "TICA directory"
+    },
+    {
+      "id": "minuet_talls_longhair",
+      "kind": "domestic",
+      "name": "Minuet Talls Longhair",
+      "name_es": "Minuet de patas normales y pelo largo",
+      "group": "Morphology",
+      "source_ids": [
+        "tica"
+      ],
+      "description": "A domestic breed or registry variety in the morphology catalogue group.",
+      "aliases": [],
+      "availability": "reference",
+      "scientific": "Felis catus",
+      "recognition": "TICA directory"
+    },
+    {
+      "id": "munchkin",
+      "kind": "domestic",
+      "name": "Munchkin",
+      "name_es": "Munchkin",
+      "group": "Morphology",
+      "source_ids": [
+        "tica"
+      ],
+      "description": "A short-legged breed. The catalogue records existing cats respectfully; health is an individual care requirement.",
+      "aliases": [],
+      "availability": "reference",
+      "scientific": "Felis catus",
+      "recognition": "TICA directory"
+    },
+    {
+      "id": "munchkin_longhair",
+      "kind": "domestic",
+      "name": "Munchkin Longhair",
+      "name_es": "Munchkin de pelo largo",
+      "group": "Morphology",
+      "source_ids": [
+        "tica"
+      ],
+      "description": "A domestic breed or registry variety in the morphology catalogue group.",
+      "aliases": [],
+      "availability": "reference",
+      "scientific": "Felis catus",
+      "recognition": "TICA directory"
+    },
+    {
+      "id": "nebelung",
+      "kind": "domestic",
+      "name": "Nebelung",
+      "name_es": "Nebelung",
+      "group": "Semi-longhaired",
+      "source_ids": [
+        "tica"
+      ],
+      "description": "A domestic breed or registry variety in the semi-longhaired catalogue group.",
+      "aliases": [],
+      "availability": "reference",
+      "scientific": "Felis catus",
+      "recognition": "TICA directory"
+    },
+    {
+      "id": "norwegian_forest_cat",
+      "kind": "domestic",
+      "name": "Norwegian Forest Cat",
+      "name_es": "Bosque de Noruega",
+      "group": "Large longhair",
+      "source_ids": [
+        "tica"
+      ],
+      "description": "A domestic breed or registry variety in the large longhair catalogue group.",
+      "aliases": [
+        "Norwegian Forest"
+      ],
+      "availability": "reference",
+      "scientific": "Felis catus",
+      "recognition": "TICA directory"
+    },
+    {
+      "id": "ocicat",
+      "kind": "domestic",
+      "name": "Ocicat",
+      "name_es": "Ocicat",
+      "group": "Patterned",
+      "source_ids": [
+        "tica"
+      ],
+      "description": "A domestic breed or registry variety in the patterned catalogue group.",
+      "aliases": [],
+      "availability": "reference",
+      "scientific": "Felis catus",
+      "recognition": "TICA directory"
+    },
+    {
+      "id": "oriental_longhair",
+      "kind": "domestic",
+      "name": "Oriental Longhair",
+      "name_es": "Oriental de pelo largo",
+      "group": "Oriental",
+      "source_ids": [
+        "tica"
+      ],
+      "description": "A domestic breed or registry variety in the oriental catalogue group.",
+      "aliases": [
+        "Mandarin"
+      ],
+      "availability": "reference",
+      "scientific": "Felis catus",
+      "recognition": "TICA directory"
+    },
+    {
+      "id": "oriental_shorthair",
+      "kind": "domestic",
+      "name": "Oriental Shorthair",
+      "name_es": "Oriental de pelo corto",
+      "group": "Oriental",
+      "source_ids": [
+        "tica"
+      ],
+      "description": "A domestic breed or registry variety in the oriental catalogue group.",
+      "aliases": [],
+      "availability": "reference",
+      "scientific": "Felis catus",
+      "recognition": "TICA directory"
+    },
+    {
+      "id": "persian",
+      "kind": "domestic",
+      "name": "Persian",
+      "name_es": "Persa",
+      "group": "Persian family",
+      "source_ids": [
+        "tica"
+      ],
+      "description": "A domestic breed or registry variety in the persian family catalogue group.",
+      "aliases": [],
+      "availability": "reference",
+      "scientific": "Felis catus",
+      "recognition": "TICA directory"
+    },
+    {
+      "id": "peterbald",
+      "kind": "domestic",
+      "name": "Peterbald",
+      "name_es": "Peterbald",
+      "group": "Hairless",
+      "source_ids": [
+        "tica"
+      ],
+      "description": "A domestic breed or registry variety in the hairless catalogue group.",
+      "aliases": [],
+      "availability": "reference",
+      "scientific": "Felis catus",
+      "recognition": "TICA directory"
+    },
+    {
+      "id": "pixiebob",
+      "kind": "domestic",
+      "name": "Pixiebob",
+      "name_es": "Pixiebob",
+      "group": "Bobtail",
+      "source_ids": [
+        "tica"
+      ],
+      "description": "A domestic breed or registry variety in the bobtail catalogue group.",
+      "aliases": [],
+      "availability": "reference",
+      "scientific": "Felis catus",
+      "recognition": "TICA directory"
+    },
+    {
+      "id": "pixiebob_longhair",
+      "kind": "domestic",
+      "name": "Pixiebob Longhair",
+      "name_es": "Pixiebob de pelo largo",
+      "group": "Bobtail",
+      "source_ids": [
+        "tica"
+      ],
+      "description": "A domestic breed or registry variety in the bobtail catalogue group.",
+      "aliases": [],
+      "availability": "reference",
+      "scientific": "Felis catus",
+      "recognition": "TICA directory"
+    },
+    {
+      "id": "ragdoll",
+      "kind": "domestic",
+      "name": "Ragdoll",
+      "name_es": "Ragdoll",
+      "group": "Ragdoll family",
+      "source_ids": [
+        "tica"
+      ],
+      "description": "A domestic breed or registry variety in the ragdoll family catalogue group.",
+      "aliases": [],
+      "availability": "reference",
+      "scientific": "Felis catus",
+      "recognition": "TICA directory"
+    },
+    {
+      "id": "russian_blue",
+      "kind": "domestic",
+      "name": "Russian Blue",
+      "name_es": "Azul ruso",
+      "group": "Shorthaired",
+      "source_ids": [
+        "tica"
+      ],
+      "description": "A domestic breed or registry variety in the shorthaired catalogue group.",
+      "aliases": [],
+      "availability": "reference",
+      "scientific": "Felis catus",
+      "recognition": "TICA directory"
+    },
+    {
+      "id": "savannah",
+      "kind": "domestic",
+      "name": "Savannah",
+      "name_es": "Savannah",
+      "group": "Wild ancestry",
+      "source_ids": [
+        "tica"
+      ],
+      "description": "A breed of domestic-wild ancestry associated with the serval. This guide is educational; no hybrid breeding is enabled.",
+      "aliases": [],
+      "availability": "reference",
+      "scientific": "Felis catus",
+      "recognition": "TICA directory"
+    },
+    {
+      "id": "scottish_fold",
+      "kind": "domestic",
+      "name": "Scottish Fold",
+      "name_es": "Scottish Fold",
+      "group": "Morphology",
+      "source_ids": [
+        "tica"
+      ],
+      "description": "A fold-eared breed. The catalogue records existing cats respectfully; harmful inherited traits must not become breeding rewards.",
+      "aliases": [],
+      "availability": "reference",
+      "scientific": "Felis catus",
+      "recognition": "TICA directory"
+    },
+    {
+      "id": "scottish_fold_longhair",
+      "kind": "domestic",
+      "name": "Scottish Fold Longhair",
+      "name_es": "Scottish Fold de pelo largo",
+      "group": "Morphology",
+      "source_ids": [
+        "tica"
+      ],
+      "description": "A domestic breed or registry variety in the morphology catalogue group.",
+      "aliases": [
+        "Highland Fold"
+      ],
+      "availability": "reference",
+      "scientific": "Felis catus",
+      "recognition": "TICA directory"
+    },
+    {
+      "id": "scottish_straight",
+      "kind": "domestic",
+      "name": "Scottish Straight",
+      "name_es": "Scottish Straight",
+      "group": "Morphology",
+      "source_ids": [
+        "tica"
+      ],
+      "description": "A domestic breed or registry variety in the morphology catalogue group.",
+      "aliases": [],
+      "availability": "reference",
+      "scientific": "Felis catus",
+      "recognition": "TICA directory"
+    },
+    {
+      "id": "scottish_straight_longhair",
+      "kind": "domestic",
+      "name": "Scottish Straight Longhair",
+      "name_es": "Scottish Straight de pelo largo",
+      "group": "Morphology",
+      "source_ids": [
+        "tica"
+      ],
+      "description": "A domestic breed or registry variety in the morphology catalogue group.",
+      "aliases": [
+        "Highland Straight"
+      ],
+      "availability": "reference",
+      "scientific": "Felis catus",
+      "recognition": "TICA directory"
+    },
+    {
+      "id": "selkirk_rex",
+      "kind": "domestic",
+      "name": "Selkirk Rex",
+      "name_es": "Selkirk Rex",
+      "group": "Curly coat",
+      "source_ids": [
+        "tica"
+      ],
+      "description": "A domestic breed or registry variety in the curly coat catalogue group.",
+      "aliases": [],
+      "availability": "reference",
+      "scientific": "Felis catus",
+      "recognition": "TICA directory"
+    },
+    {
+      "id": "selkirk_rex_longhair",
+      "kind": "domestic",
+      "name": "Selkirk Rex Longhair",
+      "name_es": "Selkirk Rex de pelo largo",
+      "group": "Curly coat",
+      "source_ids": [
+        "tica"
+      ],
+      "description": "A domestic breed or registry variety in the curly coat catalogue group.",
+      "aliases": [],
+      "availability": "reference",
+      "scientific": "Felis catus",
+      "recognition": "TICA directory"
+    },
+    {
+      "id": "siamese",
+      "kind": "domestic",
+      "name": "Siamese",
+      "name_es": "Siamés",
+      "group": "Oriental",
+      "source_ids": [
+        "tica"
+      ],
+      "description": "A domestic breed or registry variety in the oriental catalogue group.",
+      "aliases": [],
+      "availability": "reference",
+      "scientific": "Felis catus",
+      "recognition": "TICA directory"
+    },
+    {
+      "id": "siberian",
+      "kind": "domestic",
+      "name": "Siberian",
+      "name_es": "Siberiano",
+      "group": "Large longhair",
+      "source_ids": [
+        "tica"
+      ],
+      "description": "A domestic breed or registry variety in the large longhair catalogue group.",
+      "aliases": [],
+      "availability": "reference",
+      "scientific": "Felis catus",
+      "recognition": "TICA directory"
+    },
+    {
+      "id": "singapura",
+      "kind": "domestic",
+      "name": "Singapura",
+      "name_es": "Singapura",
+      "group": "Asian",
+      "source_ids": [
+        "tica"
+      ],
+      "description": "A domestic breed or registry variety in the asian catalogue group.",
+      "aliases": [],
+      "availability": "reference",
+      "scientific": "Felis catus",
+      "recognition": "TICA directory"
+    },
+    {
+      "id": "snowshoe",
+      "kind": "domestic",
+      "name": "Snowshoe",
+      "name_es": "Snowshoe",
+      "group": "Patterned",
+      "source_ids": [
+        "tica"
+      ],
+      "description": "A domestic breed or registry variety in the patterned catalogue group.",
+      "aliases": [],
+      "availability": "reference",
+      "scientific": "Felis catus",
+      "recognition": "TICA directory"
+    },
+    {
+      "id": "somali",
+      "kind": "domestic",
+      "name": "Somali",
+      "name_es": "Somalí",
+      "group": "Semi-longhaired",
+      "source_ids": [
+        "tica"
+      ],
+      "description": "A domestic breed or registry variety in the semi-longhaired catalogue group.",
+      "aliases": [],
+      "availability": "reference",
+      "scientific": "Felis catus",
+      "recognition": "TICA directory"
+    },
+    {
+      "id": "sphynx",
+      "kind": "domestic",
+      "name": "Sphynx",
+      "name_es": "Esfinge",
+      "group": "Hairless",
+      "source_ids": [
+        "tica"
+      ],
+      "description": "A hairless or finely down-coated domestic breed.",
+      "aliases": [
+        "Canadian Sphynx"
+      ],
+      "availability": "reference",
+      "scientific": "Felis catus",
+      "recognition": "TICA directory"
+    },
+    {
+      "id": "tennessee_rex",
+      "kind": "domestic",
+      "name": "Tennessee Rex",
+      "name_es": "Tennessee Rex",
+      "group": "Curly coat",
+      "source_ids": [
+        "tica"
+      ],
+      "description": "A curly-coated domestic breed with a satin-like coat appearance.",
+      "aliases": [],
+      "availability": "reference",
+      "scientific": "Felis catus",
+      "recognition": "TICA directory"
+    },
+    {
+      "id": "thai",
+      "kind": "domestic",
+      "name": "Thai",
+      "name_es": "Thai",
+      "group": "Oriental",
+      "source_ids": [
+        "tica"
+      ],
+      "description": "A domestic breed or registry variety in the oriental catalogue group.",
+      "aliases": [],
+      "availability": "reference",
+      "scientific": "Felis catus",
+      "recognition": "TICA directory"
+    },
+    {
+      "id": "tonkinese",
+      "kind": "domestic",
+      "name": "Tonkinese",
+      "name_es": "Tonkinés",
+      "group": "Oriental",
+      "source_ids": [
+        "tica"
+      ],
+      "description": "A domestic breed or registry variety in the oriental catalogue group.",
+      "aliases": [],
+      "availability": "reference",
+      "scientific": "Felis catus",
+      "recognition": "TICA directory"
+    },
+    {
+      "id": "toyger",
+      "kind": "domestic",
+      "name": "Toyger",
+      "name_es": "Toyger",
+      "group": "Patterned",
+      "source_ids": [
+        "tica"
+      ],
+      "description": "A patterned domestic breed, not a tiger hybrid.",
+      "aliases": [],
+      "availability": "reference",
+      "scientific": "Felis catus",
+      "recognition": "TICA directory"
+    },
+    {
+      "id": "turkish_angora",
+      "kind": "domestic",
+      "name": "Turkish Angora",
+      "name_es": "Angora turco",
+      "group": "Semi-longhaired",
+      "source_ids": [
+        "tica"
+      ],
+      "description": "A domestic breed or registry variety in the semi-longhaired catalogue group.",
+      "aliases": [],
+      "availability": "reference",
+      "scientific": "Felis catus",
+      "recognition": "TICA directory"
+    },
+    {
+      "id": "turkish_van",
+      "kind": "domestic",
+      "name": "Turkish Van",
+      "name_es": "Van turco",
+      "group": "Semi-longhaired",
+      "source_ids": [
+        "tica"
+      ],
+      "description": "A domestic breed or registry variety in the semi-longhaired catalogue group.",
+      "aliases": [],
+      "availability": "reference",
+      "scientific": "Felis catus",
+      "recognition": "TICA directory"
+    },
+    {
+      "id": "domestic_shorthair",
+      "kind": "domestic",
+      "name": "Domestic Shorthair",
+      "name_es": "Doméstico de pelo corto",
+      "group": "Non-pedigreed",
+      "source_ids": [
+        "tica_household"
+      ],
+      "description": "Reference entry; recognition and variety definitions may differ between registries.",
+      "aliases": [
+        "Household Pet Shorthair"
+      ],
+      "availability": "reference",
+      "scientific": "Felis catus",
+      "recognition": "Appearance category / non-pedigreed"
+    },
+    {
+      "id": "domestic_longhair",
+      "kind": "domestic",
+      "name": "Domestic Longhair",
+      "name_es": "Doméstico de pelo largo",
+      "group": "Non-pedigreed",
+      "source_ids": [
+        "tica_household"
+      ],
+      "description": "Reference entry; recognition and variety definitions may differ between registries.",
+      "aliases": [
+        "Household Pet Longhair"
+      ],
+      "availability": "reference",
+      "scientific": "Felis catus",
+      "recognition": "Appearance category / non-pedigreed"
+    },
+    {
+      "id": "domestic_mediumhair",
+      "kind": "domestic",
+      "name": "Domestic Mediumhair",
+      "name_es": "Doméstico de pelo semilargo",
+      "group": "Non-pedigreed",
+      "source_ids": [
+        "tica_household"
+      ],
+      "description": "Reference entry; recognition and variety definitions may differ between registries.",
+      "aliases": [
+        "mixed semi-longhair"
+      ],
+      "availability": "reference",
+      "scientific": "Felis catus",
+      "recognition": "Appearance category / non-pedigreed"
+    },
+    {
+      "id": "european_shorthair",
+      "kind": "domestic",
+      "name": "European Shorthair",
+      "name_es": "Europeo de pelo corto",
+      "group": "Shorthaired",
+      "source_ids": [
+        "fife",
+        "wcf"
+      ],
+      "description": "Reference entry; recognition and variety definitions may differ between registries.",
+      "aliases": [
+        "Celtic"
+      ],
+      "availability": "reference",
+      "scientific": "Felis catus",
+      "recognition": "Cross-registry reference"
+    },
+    {
+      "id": "brazilian_shorthair",
+      "kind": "domestic",
+      "name": "Brazilian Shorthair",
+      "name_es": "Brasileño de pelo corto",
+      "group": "Shorthaired",
+      "source_ids": [
+        "wcf"
+      ],
+      "description": "Reference entry; recognition and variety definitions may differ between registries.",
+      "aliases": [],
+      "availability": "reference",
+      "scientific": "Felis catus",
+      "recognition": "Cross-registry reference"
+    },
+    {
+      "id": "german_longhair",
+      "kind": "domestic",
+      "name": "German Longhair",
+      "name_es": "Alemán de pelo largo",
+      "group": "Longhaired",
+      "source_ids": [
+        "wcf"
+      ],
+      "description": "Reference entry; recognition and variety definitions may differ between registries.",
+      "aliases": [
+        "Deutsch Langhaar"
+      ],
+      "availability": "reference",
+      "scientific": "Felis catus",
+      "recognition": "Cross-registry reference"
+    },
+    {
+      "id": "original_longhair",
+      "kind": "domestic",
+      "name": "Original Longhair",
+      "name_es": "Original Longhair",
+      "group": "Longhaired",
+      "source_ids": [
+        "wcf"
+      ],
+      "description": "Reference entry; recognition and variety definitions may differ between registries.",
+      "aliases": [],
+      "availability": "reference",
+      "scientific": "Felis catus",
+      "recognition": "Cross-registry reference"
+    },
+    {
+      "id": "chinchilla_longhair",
+      "kind": "domestic",
+      "name": "Chinchilla Longhair",
+      "name_es": "Chinchilla de pelo largo",
+      "group": "Persian family",
+      "source_ids": [
+        "wcf"
+      ],
+      "description": "Reference entry; recognition and variety definitions may differ between registries.",
+      "aliases": [],
+      "availability": "reference",
+      "scientific": "Felis catus",
+      "recognition": "Cross-registry reference"
+    },
+    {
+      "id": "turkish_vankedisi",
+      "kind": "domestic",
+      "name": "Turkish Vankedisi",
+      "name_es": "Van turco blanco",
+      "group": "Semi-longhaired",
+      "source_ids": [
+        "gccf"
+      ],
+      "description": "Reference entry; recognition and variety definitions may differ between registries.",
+      "aliases": [],
+      "availability": "reference",
+      "scientific": "Felis catus",
+      "recognition": "Cross-registry reference"
+    },
+    {
+      "id": "aphrodite_giant_shorthair",
+      "kind": "domestic",
+      "name": "Aphrodite Giant Shorthair",
+      "name_es": "Gigante de Afrodita de pelo corto",
+      "group": "Large breed",
+      "source_ids": [
+        "wcf"
+      ],
+      "description": "Reference entry; recognition and variety definitions may differ between registries.",
+      "aliases": [],
+      "availability": "reference",
+      "scientific": "Felis catus",
+      "recognition": "Cross-registry reference"
+    },
+    {
+      "id": "aphrodite_giant_longhair",
+      "kind": "domestic",
+      "name": "Aphrodite Giant Longhair",
+      "name_es": "Gigante de Afrodita de pelo largo",
+      "group": "Large breed",
+      "source_ids": [
+        "wcf"
+      ],
+      "description": "Reference entry; recognition and variety definitions may differ between registries.",
+      "aliases": [],
+      "availability": "reference",
+      "scientific": "Felis catus",
+      "recognition": "Cross-registry reference"
+    },
+    {
+      "id": "neva_masquerade",
+      "kind": "domestic",
+      "name": "Neva Masquerade",
+      "name_es": "Neva Masquerade",
+      "group": "Large longhair",
+      "source_ids": [
+        "fife",
+        "wcf"
+      ],
+      "description": "Reference entry; recognition and variety definitions may differ between registries.",
+      "aliases": [],
+      "availability": "reference",
+      "scientific": "Felis catus",
+      "recognition": "Cross-registry reference"
+    },
+    {
+      "id": "ragamuffin",
+      "kind": "domestic",
+      "name": "RagaMuffin",
+      "name_es": "RagaMuffin",
+      "group": "Ragdoll family",
+      "source_ids": [
+        "wcf",
+        "gccf"
+      ],
+      "description": "Reference entry; recognition and variety definitions may differ between registries.",
+      "aliases": [],
+      "availability": "reference",
+      "scientific": "Felis catus",
+      "recognition": "Cross-registry reference"
+    },
+    {
+      "id": "colorpoint_shorthair",
+      "kind": "domestic",
+      "name": "Colorpoint Shorthair",
+      "name_es": "Colorpoint de pelo corto",
+      "group": "Oriental",
+      "source_ids": [
+        "wcf"
+      ],
+      "description": "Reference entry; recognition and variety definitions may differ between registries.",
+      "aliases": [],
+      "availability": "reference",
+      "scientific": "Felis catus",
+      "recognition": "Cross-registry reference"
+    },
+    {
+      "id": "foreign_white_shorthair",
+      "kind": "domestic",
+      "name": "Foreign White Shorthair",
+      "name_es": "Siamés blanco",
+      "group": "Oriental",
+      "source_ids": [
+        "wcf"
+      ],
+      "description": "Reference entry; recognition and variety definitions may differ between registries.",
+      "aliases": [],
+      "availability": "reference",
+      "scientific": "Felis catus",
+      "recognition": "Cross-registry reference"
+    },
+    {
+      "id": "foreign_white_longhair",
+      "kind": "domestic",
+      "name": "Foreign White Longhair",
+      "name_es": "Balinés blanco",
+      "group": "Oriental",
+      "source_ids": [
+        "wcf"
+      ],
+      "description": "Reference entry; recognition and variety definitions may differ between registries.",
+      "aliases": [],
+      "availability": "reference",
+      "scientific": "Felis catus",
+      "recognition": "Cross-registry reference"
+    },
+    {
+      "id": "european_burmese",
+      "kind": "domestic",
+      "name": "European Burmese",
+      "name_es": "Burmés europeo",
+      "group": "Asian",
+      "source_ids": [
+        "wcf"
+      ],
+      "description": "Reference entry; recognition and variety definitions may differ between registries.",
+      "aliases": [],
+      "availability": "reference",
+      "scientific": "Felis catus",
+      "recognition": "Cross-registry reference"
+    },
+    {
+      "id": "asian_shorthair",
+      "kind": "domestic",
+      "name": "Asian Shorthair",
+      "name_es": "Asiático de pelo corto",
+      "group": "Asian",
+      "source_ids": [
+        "wcf",
+        "gccf"
+      ],
+      "description": "Reference entry; recognition and variety definitions may differ between registries.",
+      "aliases": [],
+      "availability": "reference",
+      "scientific": "Felis catus",
+      "recognition": "Cross-registry reference"
+    },
+    {
+      "id": "asian_longhair",
+      "kind": "domestic",
+      "name": "Asian Longhair",
+      "name_es": "Asiático de pelo largo",
+      "group": "Asian",
+      "source_ids": [
+        "wcf",
+        "gccf"
+      ],
+      "description": "Reference entry; recognition and variety definitions may differ between registries.",
+      "aliases": [
+        "Tiffanie"
+      ],
+      "availability": "reference",
+      "scientific": "Felis catus",
+      "recognition": "Cross-registry reference"
+    },
+    {
+      "id": "burmese_longhair",
+      "kind": "domestic",
+      "name": "Burmese Longhair",
+      "name_es": "Burmés de pelo largo",
+      "group": "Asian",
+      "source_ids": [
+        "wcf"
+      ],
+      "description": "Reference entry; recognition and variety definitions may differ between registries.",
+      "aliases": [
+        "Tiffany"
+      ],
+      "availability": "reference",
+      "scientific": "Felis catus",
+      "recognition": "Cross-registry reference"
+    },
+    {
+      "id": "tibetan",
+      "kind": "domestic",
+      "name": "Tibetan",
+      "name_es": "Tonkinés de pelo largo",
+      "group": "Oriental",
+      "source_ids": [
+        "wcf"
+      ],
+      "description": "Reference entry; recognition and variety definitions may differ between registries.",
+      "aliases": [],
+      "availability": "reference",
+      "scientific": "Felis catus",
+      "recognition": "Cross-registry reference"
+    },
+    {
+      "id": "mandalay",
+      "kind": "domestic",
+      "name": "Mandalay",
+      "name_es": "Mandalay",
+      "group": "Asian",
+      "source_ids": [
+        "nzcf"
+      ],
+      "description": "Reference entry; recognition and variety definitions may differ between registries.",
+      "aliases": [],
+      "availability": "reference",
+      "scientific": "Felis catus",
+      "recognition": "Cross-registry reference"
+    },
+    {
+      "id": "suphalak",
+      "kind": "domestic",
+      "name": "Suphalak",
+      "name_es": "Suphalak",
+      "group": "Asian",
+      "source_ids": [
+        "wcf"
+      ],
+      "description": "Reference entry; recognition and variety definitions may differ between registries.",
+      "aliases": [],
+      "availability": "reference",
+      "scientific": "Felis catus",
+      "recognition": "Cross-registry reference"
+    },
+    {
+      "id": "konja",
+      "kind": "domestic",
+      "name": "Konja",
+      "name_es": "Konja",
+      "group": "Asian",
+      "source_ids": [
+        "wcf"
+      ],
+      "description": "Reference entry; recognition and variety definitions may differ between registries.",
+      "aliases": [],
+      "availability": "reference",
+      "scientific": "Felis catus",
+      "recognition": "Cross-registry reference"
+    },
+    {
+      "id": "ceylon",
+      "kind": "domestic",
+      "name": "Ceylon",
+      "name_es": "Ceilán",
+      "group": "Asian",
+      "source_ids": [
+        "wcf"
+      ],
+      "description": "Reference entry; recognition and variety definitions may differ between registries.",
+      "aliases": [],
+      "availability": "reference",
+      "scientific": "Felis catus",
+      "recognition": "Cross-registry reference"
+    },
+    {
+      "id": "anatoli",
+      "kind": "domestic",
+      "name": "Anatoli",
+      "name_es": "Anatoli",
+      "group": "Mediterranean",
+      "source_ids": [
+        "wcf"
+      ],
+      "description": "Reference entry; recognition and variety definitions may differ between registries.",
+      "aliases": [],
+      "availability": "reference",
+      "scientific": "Felis catus",
+      "recognition": "Cross-registry reference"
+    },
+    {
+      "id": "arabian_mau",
+      "kind": "domestic",
+      "name": "Arabian Mau",
+      "name_es": "Mau árabe",
+      "group": "Mediterranean",
+      "source_ids": [
+        "wcf"
+      ],
+      "description": "Reference entry; recognition and variety definitions may differ between registries.",
+      "aliases": [],
+      "availability": "reference",
+      "scientific": "Felis catus",
+      "recognition": "Cross-registry reference"
+    },
+    {
+      "id": "sokoke",
+      "kind": "domestic",
+      "name": "Sokoke",
+      "name_es": "Sokoke",
+      "group": "Patterned",
+      "source_ids": [
+        "fife",
+        "gccf"
+      ],
+      "description": "Reference entry; recognition and variety definitions may differ between registries.",
+      "aliases": [],
+      "availability": "reference",
+      "scientific": "Felis catus",
+      "recognition": "Cross-registry reference"
+    },
+    {
+      "id": "aegean",
+      "kind": "domestic",
+      "name": "Aegean",
+      "name_es": "Gato del Egeo",
+      "group": "Regional landrace",
+      "source_ids": [
+        "aegean"
+      ],
+      "description": "Reference entry; recognition and variety definitions may differ between registries.",
+      "aliases": [],
+      "availability": "reference",
+      "scientific": "Felis catus",
+      "recognition": "Regional landrace; not internationally recognized"
+    },
+    {
+      "id": "serengeti",
+      "kind": "domestic",
+      "name": "Serengeti",
+      "name_es": "Serengeti",
+      "group": "Patterned",
+      "source_ids": [
+        "tica_new"
+      ],
+      "description": "Reference entry; recognition and variety definitions may differ between registries.",
+      "aliases": [],
+      "availability": "reference",
+      "scientific": "Felis catus",
+      "recognition": "Developing registry breed"
+    },
+    {
+      "id": "kanaani",
+      "kind": "domestic",
+      "name": "Kanaani",
+      "name_es": "Kanaani",
+      "group": "Patterned",
+      "source_ids": [
+        "wcf"
+      ],
+      "description": "Reference entry; recognition and variety definitions may differ between registries.",
+      "aliases": [],
+      "availability": "reference",
+      "scientific": "Felis catus",
+      "recognition": "Cross-registry reference"
+    },
+    {
+      "id": "russian_black",
+      "kind": "domestic",
+      "name": "Russian Black",
+      "name_es": "Ruso negro",
+      "group": "Registry colour variety",
+      "source_ids": [
+        "wcf"
+      ],
+      "description": "Reference entry; recognition and variety definitions may differ between registries.",
+      "aliases": [],
+      "availability": "reference",
+      "scientific": "Felis catus",
+      "recognition": "Registry-specific form"
+    },
+    {
+      "id": "russian_white",
+      "kind": "domestic",
+      "name": "Russian White",
+      "name_es": "Ruso blanco",
+      "group": "Registry colour variety",
+      "source_ids": [
+        "wcf"
+      ],
+      "description": "Reference entry; recognition and variety definitions may differ between registries.",
+      "aliases": [],
+      "availability": "reference",
+      "scientific": "Felis catus",
+      "recognition": "Registry-specific form"
+    },
+    {
+      "id": "suffolk",
+      "kind": "domestic",
+      "name": "Suffolk",
+      "name_es": "Suffolk",
+      "group": "Shorthaired",
+      "source_ids": [
+        "gccf"
+      ],
+      "description": "Reference entry; recognition and variety definitions may differ between registries.",
+      "aliases": [],
+      "availability": "reference",
+      "scientific": "Felis catus",
+      "recognition": "Cross-registry reference"
+    },
+    {
+      "id": "york_chocolate",
+      "kind": "domestic",
+      "name": "York Chocolate",
+      "name_es": "York Chocolate",
+      "group": "Semi-longhaired",
+      "source_ids": [
+        "wcf"
+      ],
+      "description": "Reference entry; recognition and variety definitions may differ between registries.",
+      "aliases": [],
+      "availability": "reference",
+      "scientific": "Felis catus",
+      "recognition": "Cross-registry reference"
+    },
+    {
+      "id": "californian_rex",
+      "kind": "domestic",
+      "name": "Californian Rex",
+      "name_es": "Californian Rex",
+      "group": "Curly coat",
+      "source_ids": [
+        "wcf"
+      ],
+      "description": "Reference entry; recognition and variety definitions may differ between registries.",
+      "aliases": [
+        "Cornish Rex Longhair"
+      ],
+      "availability": "reference",
+      "scientific": "Felis catus",
+      "recognition": "Cross-registry reference"
+    },
+    {
+      "id": "german_rex",
+      "kind": "domestic",
+      "name": "German Rex",
+      "name_es": "German Rex",
+      "group": "Curly coat",
+      "source_ids": [
+        "wcf",
+        "fife"
+      ],
+      "description": "Reference entry; recognition and variety definitions may differ between registries.",
+      "aliases": [],
+      "availability": "reference",
+      "scientific": "Felis catus",
+      "recognition": "Cross-registry reference"
+    },
+    {
+      "id": "ural_rex",
+      "kind": "domestic",
+      "name": "Ural Rex",
+      "name_es": "Ural Rex",
+      "group": "Curly coat",
+      "source_ids": [
+        "wcf"
+      ],
+      "description": "Reference entry; recognition and variety definitions may differ between registries.",
+      "aliases": [],
+      "availability": "reference",
+      "scientific": "Felis catus",
+      "recognition": "Cross-registry reference"
+    },
+    {
+      "id": "ural_rex_longhair",
+      "kind": "domestic",
+      "name": "Ural Rex Longhair",
+      "name_es": "Ural Rex de pelo largo",
+      "group": "Curly coat",
+      "source_ids": [
+        "wcf"
+      ],
+      "description": "Reference entry; recognition and variety definitions may differ between registries.",
+      "aliases": [],
+      "availability": "reference",
+      "scientific": "Felis catus",
+      "recognition": "Cross-registry reference"
+    },
+    {
+      "id": "karelian_bobtail",
+      "kind": "domestic",
+      "name": "Karelian Bobtail",
+      "name_es": "Bobtail carelio",
+      "group": "Bobtail",
+      "source_ids": [
+        "wcf"
+      ],
+      "description": "Reference entry; recognition and variety definitions may differ between registries.",
+      "aliases": [],
+      "availability": "reference",
+      "scientific": "Felis catus",
+      "recognition": "Cross-registry reference"
+    },
+    {
+      "id": "karelian_bobtail_longhair",
+      "kind": "domestic",
+      "name": "Karelian Bobtail Longhair",
+      "name_es": "Bobtail carelio de pelo largo",
+      "group": "Bobtail",
+      "source_ids": [
+        "wcf"
+      ],
+      "description": "Reference entry; recognition and variety definitions may differ between registries.",
+      "aliases": [],
+      "availability": "reference",
+      "scientific": "Felis catus",
+      "recognition": "Cross-registry reference"
+    },
+    {
+      "id": "mekong_bobtail",
+      "kind": "domestic",
+      "name": "Mekong Bobtail",
+      "name_es": "Bobtail Mekong",
+      "group": "Bobtail",
+      "source_ids": [
+        "wcf"
+      ],
+      "description": "Reference entry; recognition and variety definitions may differ between registries.",
+      "aliases": [],
+      "availability": "reference",
+      "scientific": "Felis catus",
+      "recognition": "Cross-registry reference"
+    },
+    {
+      "id": "toybob",
+      "kind": "domestic",
+      "name": "Toybob",
+      "name_es": "Toybob",
+      "group": "Bobtail",
+      "source_ids": [
+        "wcf",
+        "tica_new"
+      ],
+      "description": "Reference entry; recognition and variety definitions may differ between registries.",
+      "aliases": [],
+      "availability": "reference",
+      "scientific": "Felis catus",
+      "recognition": "Cross-registry reference"
+    },
+    {
+      "id": "transylvanian",
+      "kind": "domestic",
+      "name": "Transylvanian",
+      "name_es": "Transylvanian de pelo corto",
+      "group": "Unusual coat",
+      "source_ids": [
+        "wcf",
+        "gccf"
+      ],
+      "description": "Reference entry; recognition and variety definitions may differ between registries.",
+      "aliases": [],
+      "availability": "reference",
+      "scientific": "Felis catus",
+      "recognition": "Cross-registry reference"
+    },
+    {
+      "id": "transylvanian_longhair",
+      "kind": "domestic",
+      "name": "Transylvanian Longhair",
+      "name_es": "Transylvanian de pelo largo",
+      "group": "Unusual coat",
+      "source_ids": [
+        "wcf",
+        "gccf"
+      ],
+      "description": "Reference entry; recognition and variety definitions may differ between registries.",
+      "aliases": [],
+      "availability": "reference",
+      "scientific": "Felis catus",
+      "recognition": "Cross-registry reference"
+    },
+    {
+      "id": "aztek",
+      "kind": "domestic",
+      "name": "Aztek",
+      "name_es": "Aztek",
+      "group": "Registry candidate",
+      "source_ids": [
+        "wcf"
+      ],
+      "description": "Reference entry; recognition and variety definitions may differ between registries.",
+      "aliases": [],
+      "availability": "reference",
+      "scientific": "Felis catus",
+      "recognition": "Candidate; registry status to review"
+    },
+    {
+      "id": "somali_shorthair",
+      "kind": "domestic",
+      "name": "Somali Shorthair",
+      "name_es": "Somalí de pelo corto",
+      "group": "Registry variety",
+      "source_ids": [
+        "gccf"
+      ],
+      "description": "Reference entry; recognition and variety definitions may differ between registries.",
+      "aliases": [],
+      "availability": "reference",
+      "scientific": "Felis catus",
+      "recognition": "Registry-specific form"
+    },
+    {
+      "id": "ocicat_classic",
+      "kind": "domestic",
+      "name": "Ocicat Classic",
+      "name_es": "Ocicat clásico",
+      "group": "Patterned",
+      "source_ids": [
+        "gccf"
+      ],
+      "description": "Reference entry; recognition and variety definitions may differ between registries.",
+      "aliases": [],
+      "availability": "reference",
+      "scientific": "Felis catus",
+      "recognition": "Cross-registry reference"
+    },
+    {
+      "id": "munchkin_standard_legs",
+      "kind": "domestic",
+      "name": "Munchkin Standard Legs",
+      "name_es": "Munchkin de patas normales",
+      "group": "Registry phenotype",
+      "source_ids": [
+        "wcf"
+      ],
+      "description": "Reference entry; recognition and variety definitions may differ between registries.",
+      "aliases": [],
+      "availability": "reference",
+      "scientific": "Felis catus",
+      "recognition": "Registry-specific form"
+    },
+    {
+      "id": "peterbald_brush",
+      "kind": "domestic",
+      "name": "Peterbald Brush",
+      "name_es": "Peterbald brush",
+      "group": "Registry phenotype",
+      "source_ids": [
+        "wcf"
+      ],
+      "description": "Reference entry; recognition and variety definitions may differ between registries.",
+      "aliases": [],
+      "availability": "reference",
+      "scientific": "Felis catus",
+      "recognition": "Registry-specific form"
+    },
+    {
+      "id": "donskoy_velour",
+      "kind": "domestic",
+      "name": "Donskoy Velour",
+      "name_es": "Donskoy velour",
+      "group": "Registry phenotype",
+      "source_ids": [
+        "wcf"
+      ],
+      "description": "Reference entry; recognition and variety definitions may differ between registries.",
+      "aliases": [],
+      "availability": "reference",
+      "scientific": "Felis catus",
+      "recognition": "Registry-specific form"
+    },
+    {
+      "id": "wild_panthera_leo",
+      "kind": "wild",
+      "name": "Lion",
+      "name_es": "León",
+      "group": "Panthera",
+      "source_ids": [
+        "iucn"
+      ],
+      "description": "Wild felid in the reference classification. Conservation observation and appropriate rehabilitation are planned, not pet ownership.",
+      "aliases": [],
+      "availability": "reference",
+      "scientific": "Panthera leo",
+      "recognition": "IUCN CatSG 2017 reference",
+      "biome": "Savanna and open woodland",
+      "taxonomy": "iucn2017"
+    },
+    {
+      "id": "wild_panthera_tigris",
+      "kind": "wild",
+      "name": "Tiger",
+      "name_es": "Tigre",
+      "group": "Panthera",
+      "source_ids": [
+        "iucn"
+      ],
+      "description": "Wild felid in the reference classification. Conservation observation and appropriate rehabilitation are planned, not pet ownership.",
+      "aliases": [],
+      "availability": "reference",
+      "scientific": "Panthera tigris",
+      "recognition": "IUCN CatSG 2017 reference",
+      "biome": "Forest and grassland",
+      "taxonomy": "iucn2017"
+    },
+    {
+      "id": "wild_panthera_onca",
+      "kind": "wild",
+      "name": "Jaguar",
+      "name_es": "Yaguareté",
+      "group": "Panthera",
+      "source_ids": [
+        "iucn"
+      ],
+      "description": "Wild felid in the reference classification. Conservation observation and appropriate rehabilitation are planned, not pet ownership.",
+      "aliases": [
+        "jaguar",
+        "yaguarete"
+      ],
+      "availability": "reference",
+      "scientific": "Panthera onca",
+      "recognition": "IUCN CatSG 2017 reference",
+      "biome": "Tropical forest and wetlands",
+      "taxonomy": "iucn2017"
+    },
+    {
+      "id": "wild_panthera_pardus",
+      "kind": "wild",
+      "name": "Leopard",
+      "name_es": "Leopardo",
+      "group": "Panthera",
+      "source_ids": [
+        "iucn"
+      ],
+      "description": "Wild felid in the reference classification. Conservation observation and appropriate rehabilitation are planned, not pet ownership.",
+      "aliases": [],
+      "availability": "reference",
+      "scientific": "Panthera pardus",
+      "recognition": "IUCN CatSG 2017 reference",
+      "biome": "Forest, savanna and rocky terrain",
+      "taxonomy": "iucn2017"
+    },
+    {
+      "id": "wild_panthera_uncia",
+      "kind": "wild",
+      "name": "Snow leopard",
+      "name_es": "Leopardo de las nieves",
+      "group": "Panthera",
+      "source_ids": [
+        "iucn"
+      ],
+      "description": "Wild felid in the reference classification. Conservation observation and appropriate rehabilitation are planned, not pet ownership.",
+      "aliases": [],
+      "availability": "reference",
+      "scientific": "Panthera uncia",
+      "recognition": "IUCN CatSG 2017 reference",
+      "biome": "High mountains",
+      "taxonomy": "iucn2017"
+    },
+    {
+      "id": "wild_neofelis_nebulosa",
+      "kind": "wild",
+      "name": "Clouded leopard",
+      "name_es": "Pantera nebulosa",
+      "group": "Panthera",
+      "source_ids": [
+        "iucn"
+      ],
+      "description": "Wild felid in the reference classification. Conservation observation and appropriate rehabilitation are planned, not pet ownership.",
+      "aliases": [],
+      "availability": "reference",
+      "scientific": "Neofelis nebulosa",
+      "recognition": "IUCN CatSG 2017 reference",
+      "biome": "Tropical forest",
+      "taxonomy": "iucn2017"
+    },
+    {
+      "id": "wild_neofelis_diardi",
+      "kind": "wild",
+      "name": "Sunda clouded leopard",
+      "name_es": "Pantera nebulosa de Sonda",
+      "group": "Panthera",
+      "source_ids": [
+        "iucn"
+      ],
+      "description": "Wild felid in the reference classification. Conservation observation and appropriate rehabilitation are planned, not pet ownership.",
+      "aliases": [],
+      "availability": "reference",
+      "scientific": "Neofelis diardi",
+      "recognition": "IUCN CatSG 2017 reference",
+      "biome": "Island tropical forest",
+      "taxonomy": "iucn2017"
+    },
+    {
+      "id": "wild_leptailurus_serval",
+      "kind": "wild",
+      "name": "Serval",
+      "name_es": "Serval",
+      "group": "Caracal",
+      "source_ids": [
+        "iucn"
+      ],
+      "description": "Wild felid in the reference classification. Conservation observation and appropriate rehabilitation are planned, not pet ownership.",
+      "aliases": [],
+      "availability": "reference",
+      "scientific": "Leptailurus serval",
+      "recognition": "IUCN CatSG 2017 reference",
+      "biome": "Grassland and wetlands",
+      "taxonomy": "iucn2017"
+    },
+    {
+      "id": "wild_caracal_caracal",
+      "kind": "wild",
+      "name": "Caracal",
+      "name_es": "Caracal",
+      "group": "Caracal",
+      "source_ids": [
+        "iucn"
+      ],
+      "description": "Wild felid in the reference classification. Conservation observation and appropriate rehabilitation are planned, not pet ownership.",
+      "aliases": [],
+      "availability": "reference",
+      "scientific": "Caracal caracal",
+      "recognition": "IUCN CatSG 2017 reference",
+      "biome": "Dry woodland and grassland",
+      "taxonomy": "iucn2017"
+    },
+    {
+      "id": "wild_caracal_aurata",
+      "kind": "wild",
+      "name": "African golden cat",
+      "name_es": "Gato dorado africano",
+      "group": "Caracal",
+      "source_ids": [
+        "iucn"
+      ],
+      "description": "Wild felid in the reference classification. Conservation observation and appropriate rehabilitation are planned, not pet ownership.",
+      "aliases": [],
+      "availability": "reference",
+      "scientific": "Caracal aurata",
+      "recognition": "IUCN CatSG 2017 reference",
+      "biome": "Tropical forest",
+      "taxonomy": "iucn2017"
+    },
+    {
+      "id": "wild_leopardus_pardalis",
+      "kind": "wild",
+      "name": "Ocelot",
+      "name_es": "Ocelote",
+      "group": "Ocelot",
+      "source_ids": [
+        "iucn"
+      ],
+      "description": "Wild felid in the reference classification. Conservation observation and appropriate rehabilitation are planned, not pet ownership.",
+      "aliases": [],
+      "availability": "reference",
+      "scientific": "Leopardus pardalis",
+      "recognition": "IUCN CatSG 2017 reference",
+      "biome": "Forest and dense vegetation",
+      "taxonomy": "iucn2017"
+    },
+    {
+      "id": "wild_leopardus_wiedii",
+      "kind": "wild",
+      "name": "Margay",
+      "name_es": "Margay",
+      "group": "Ocelot",
+      "source_ids": [
+        "iucn"
+      ],
+      "description": "Wild felid in the reference classification. Conservation observation and appropriate rehabilitation are planned, not pet ownership.",
+      "aliases": [],
+      "availability": "reference",
+      "scientific": "Leopardus wiedii",
+      "recognition": "IUCN CatSG 2017 reference",
+      "biome": "Forest canopy",
+      "taxonomy": "iucn2017"
+    },
+    {
+      "id": "wild_leopardus_jacobita",
+      "kind": "wild",
+      "name": "Andean cat",
+      "name_es": "Gato andino",
+      "group": "Ocelot",
+      "source_ids": [
+        "iucn"
+      ],
+      "description": "Wild felid in the reference classification. Conservation observation and appropriate rehabilitation are planned, not pet ownership.",
+      "aliases": [],
+      "availability": "reference",
+      "scientific": "Leopardus jacobita",
+      "recognition": "IUCN CatSG 2017 reference",
+      "biome": "High Andean mountains",
+      "taxonomy": "iucn2017"
+    },
+    {
+      "id": "wild_leopardus_colocola",
+      "kind": "wild",
+      "name": "Pampas cat",
+      "name_es": "Gato de las pampas",
+      "group": "Ocelot",
+      "source_ids": [
+        "iucn"
+      ],
+      "description": "Wild felid in the reference classification. Conservation observation and appropriate rehabilitation are planned, not pet ownership.",
+      "aliases": [
+        "colocolo"
+      ],
+      "availability": "reference",
+      "scientific": "Leopardus colocola",
+      "recognition": "IUCN CatSG 2017 reference",
+      "biome": "Grassland and mountain scrub",
+      "taxonomy": "iucn2017"
+    },
+    {
+      "id": "wild_leopardus_tigrinus",
+      "kind": "wild",
+      "name": "Northern tiger cat",
+      "name_es": "Gato tigre norteño",
+      "group": "Ocelot",
+      "source_ids": [
+        "iucn"
+      ],
+      "description": "Wild felid in the reference classification. Conservation observation and appropriate rehabilitation are planned, not pet ownership.",
+      "aliases": [
+        "oncilla",
+        "tigrina"
+      ],
+      "availability": "reference",
+      "scientific": "Leopardus tigrinus",
+      "recognition": "IUCN CatSG 2017 reference",
+      "biome": "Forest and savanna",
+      "taxonomy": "iucn2017"
+    },
+    {
+      "id": "wild_leopardus_guttulus",
+      "kind": "wild",
+      "name": "Southern tiger cat",
+      "name_es": "Tirica",
+      "group": "Ocelot",
+      "source_ids": [
+        "iucn"
+      ],
+      "description": "Wild felid in the reference classification. Conservation observation and appropriate rehabilitation are planned, not pet ownership.",
+      "aliases": [],
+      "availability": "reference",
+      "scientific": "Leopardus guttulus",
+      "recognition": "IUCN CatSG 2017 reference",
+      "biome": "Atlantic forest",
+      "taxonomy": "iucn2017"
+    },
+    {
+      "id": "wild_leopardus_geoffroyi",
+      "kind": "wild",
+      "name": "Geoffroy's cat",
+      "name_es": "Gato montés de Geoffroy",
+      "group": "Ocelot",
+      "source_ids": [
+        "iucn"
+      ],
+      "description": "Wild felid in the reference classification. Conservation observation and appropriate rehabilitation are planned, not pet ownership.",
+      "aliases": [],
+      "availability": "reference",
+      "scientific": "Leopardus geoffroyi",
+      "recognition": "IUCN CatSG 2017 reference",
+      "biome": "Grassland and woodland",
+      "taxonomy": "iucn2017"
+    },
+    {
+      "id": "wild_leopardus_guigna",
+      "kind": "wild",
+      "name": "Kodkod",
+      "name_es": "Güiña",
+      "group": "Ocelot",
+      "source_ids": [
+        "iucn"
+      ],
+      "description": "Wild felid in the reference classification. Conservation observation and appropriate rehabilitation are planned, not pet ownership.",
+      "aliases": [
+        "guina",
+        "kodkod"
+      ],
+      "availability": "reference",
+      "scientific": "Leopardus guigna",
+      "recognition": "IUCN CatSG 2017 reference",
+      "biome": "Temperate forest",
+      "taxonomy": "iucn2017"
+    },
+    {
+      "id": "wild_pardofelis_marmorata",
+      "kind": "wild",
+      "name": "Marbled cat",
+      "name_es": "Gato jaspeado",
+      "group": "Bay cat",
+      "source_ids": [
+        "iucn"
+      ],
+      "description": "Wild felid in the reference classification. Conservation observation and appropriate rehabilitation are planned, not pet ownership.",
+      "aliases": [],
+      "availability": "reference",
+      "scientific": "Pardofelis marmorata",
+      "recognition": "IUCN CatSG 2017 reference",
+      "biome": "Tropical forest",
+      "taxonomy": "iucn2017"
+    },
+    {
+      "id": "wild_catopuma_badia",
+      "kind": "wild",
+      "name": "Bornean bay cat",
+      "name_es": "Gato rojo de Borneo",
+      "group": "Bay cat",
+      "source_ids": [
+        "iucn"
+      ],
+      "description": "Wild felid in the reference classification. Conservation observation and appropriate rehabilitation are planned, not pet ownership.",
+      "aliases": [],
+      "availability": "reference",
+      "scientific": "Catopuma badia",
+      "recognition": "IUCN CatSG 2017 reference",
+      "biome": "Bornean forest",
+      "taxonomy": "iucn2017"
+    },
+    {
+      "id": "wild_catopuma_temminckii",
+      "kind": "wild",
+      "name": "Asian golden cat",
+      "name_es": "Gato dorado asiático",
+      "group": "Bay cat",
+      "source_ids": [
+        "iucn"
+      ],
+      "description": "Wild felid in the reference classification. Conservation observation and appropriate rehabilitation are planned, not pet ownership.",
+      "aliases": [],
+      "availability": "reference",
+      "scientific": "Catopuma temminckii",
+      "recognition": "IUCN CatSG 2017 reference",
+      "biome": "Forest",
+      "taxonomy": "iucn2017"
+    },
+    {
+      "id": "wild_lynx_rufus",
+      "kind": "wild",
+      "name": "Bobcat",
+      "name_es": "Lince rojo",
+      "group": "Lynx",
+      "source_ids": [
+        "iucn"
+      ],
+      "description": "Wild felid in the reference classification. Conservation observation and appropriate rehabilitation are planned, not pet ownership.",
+      "aliases": [],
+      "availability": "reference",
+      "scientific": "Lynx rufus",
+      "recognition": "IUCN CatSG 2017 reference",
+      "biome": "Woodland and scrub",
+      "taxonomy": "iucn2017"
+    },
+    {
+      "id": "wild_lynx_canadensis",
+      "kind": "wild",
+      "name": "Canada lynx",
+      "name_es": "Lince canadiense",
+      "group": "Lynx",
+      "source_ids": [
+        "iucn"
+      ],
+      "description": "Wild felid in the reference classification. Conservation observation and appropriate rehabilitation are planned, not pet ownership.",
+      "aliases": [],
+      "availability": "reference",
+      "scientific": "Lynx canadensis",
+      "recognition": "IUCN CatSG 2017 reference",
+      "biome": "Boreal forest",
+      "taxonomy": "iucn2017"
+    },
+    {
+      "id": "wild_lynx_lynx",
+      "kind": "wild",
+      "name": "Eurasian lynx",
+      "name_es": "Lince euroasiático",
+      "group": "Lynx",
+      "source_ids": [
+        "iucn"
+      ],
+      "description": "Wild felid in the reference classification. Conservation observation and appropriate rehabilitation are planned, not pet ownership.",
+      "aliases": [],
+      "availability": "reference",
+      "scientific": "Lynx lynx",
+      "recognition": "IUCN CatSG 2017 reference",
+      "biome": "Forest and mountain woodland",
+      "taxonomy": "iucn2017"
+    },
+    {
+      "id": "wild_lynx_pardinus",
+      "kind": "wild",
+      "name": "Iberian lynx",
+      "name_es": "Lince ibérico",
+      "group": "Lynx",
+      "source_ids": [
+        "iucn"
+      ],
+      "description": "Wild felid in the reference classification. Conservation observation and appropriate rehabilitation are planned, not pet ownership.",
+      "aliases": [],
+      "availability": "reference",
+      "scientific": "Lynx pardinus",
+      "recognition": "IUCN CatSG 2017 reference",
+      "biome": "Mediterranean scrub and woodland",
+      "taxonomy": "iucn2017"
+    },
+    {
+      "id": "wild_acinonyx_jubatus",
+      "kind": "wild",
+      "name": "Cheetah",
+      "name_es": "Guepardo",
+      "group": "Puma",
+      "source_ids": [
+        "iucn"
+      ],
+      "description": "Wild felid in the reference classification. Conservation observation and appropriate rehabilitation are planned, not pet ownership.",
+      "aliases": [],
+      "availability": "reference",
+      "scientific": "Acinonyx jubatus",
+      "recognition": "IUCN CatSG 2017 reference",
+      "biome": "Open grassland and arid habitats",
+      "taxonomy": "iucn2017"
+    },
+    {
+      "id": "wild_puma_concolor",
+      "kind": "wild",
+      "name": "Puma",
+      "name_es": "Puma",
+      "group": "Puma",
+      "source_ids": [
+        "iucn"
+      ],
+      "description": "Wild felid in the reference classification. Conservation observation and appropriate rehabilitation are planned, not pet ownership.",
+      "aliases": [
+        "cougar",
+        "mountain lion"
+      ],
+      "availability": "reference",
+      "scientific": "Puma concolor",
+      "recognition": "IUCN CatSG 2017 reference",
+      "biome": "Mountain, forest and open terrain",
+      "taxonomy": "iucn2017"
+    },
+    {
+      "id": "wild_herpailurus_yagouaroundi",
+      "kind": "wild",
+      "name": "Jaguarundi",
+      "name_es": "Yaguarundí",
+      "group": "Puma",
+      "source_ids": [
+        "iucn"
+      ],
+      "description": "Wild felid in the reference classification. Conservation observation and appropriate rehabilitation are planned, not pet ownership.",
+      "aliases": [],
+      "availability": "reference",
+      "scientific": "Herpailurus yagouaroundi",
+      "recognition": "IUCN CatSG 2017 reference",
+      "biome": "Scrub, woodland and wetlands",
+      "taxonomy": "iucn2017"
+    },
+    {
+      "id": "wild_otocolobus_manul",
+      "kind": "wild",
+      "name": "Pallas's cat",
+      "name_es": "Manul",
+      "group": "Leopard cat",
+      "source_ids": [
+        "iucn"
+      ],
+      "description": "Wild felid in the reference classification. Conservation observation and appropriate rehabilitation are planned, not pet ownership.",
+      "aliases": [
+        "manul"
+      ],
+      "availability": "reference",
+      "scientific": "Otocolobus manul",
+      "recognition": "IUCN CatSG 2017 reference",
+      "biome": "Steppe and rocky mountain habitat",
+      "taxonomy": "iucn2017"
+    },
+    {
+      "id": "wild_prionailurus_rubiginosus",
+      "kind": "wild",
+      "name": "Rusty-spotted cat",
+      "name_es": "Gato herrumbroso",
+      "group": "Leopard cat",
+      "source_ids": [
+        "iucn"
+      ],
+      "description": "Wild felid in the reference classification. Conservation observation and appropriate rehabilitation are planned, not pet ownership.",
+      "aliases": [],
+      "availability": "reference",
+      "scientific": "Prionailurus rubiginosus",
+      "recognition": "IUCN CatSG 2017 reference",
+      "biome": "Woodland and scrub",
+      "taxonomy": "iucn2017"
+    },
+    {
+      "id": "wild_prionailurus_planiceps",
+      "kind": "wild",
+      "name": "Flat-headed cat",
+      "name_es": "Gato de cabeza plana",
+      "group": "Leopard cat",
+      "source_ids": [
+        "iucn"
+      ],
+      "description": "Wild felid in the reference classification. Conservation observation and appropriate rehabilitation are planned, not pet ownership.",
+      "aliases": [],
+      "availability": "reference",
+      "scientific": "Prionailurus planiceps",
+      "recognition": "IUCN CatSG 2017 reference",
+      "biome": "Wetland and forest waterways",
+      "taxonomy": "iucn2017"
+    },
+    {
+      "id": "wild_prionailurus_viverrinus",
+      "kind": "wild",
+      "name": "Fishing cat",
+      "name_es": "Gato pescador",
+      "group": "Leopard cat",
+      "source_ids": [
+        "iucn"
+      ],
+      "description": "Wild felid in the reference classification. Conservation observation and appropriate rehabilitation are planned, not pet ownership.",
+      "aliases": [],
+      "availability": "reference",
+      "scientific": "Prionailurus viverrinus",
+      "recognition": "IUCN CatSG 2017 reference",
+      "biome": "Wetlands",
+      "taxonomy": "iucn2017"
+    },
+    {
+      "id": "wild_prionailurus_bengalensis",
+      "kind": "wild",
+      "name": "Asian leopard cat",
+      "name_es": "Gato leopardo asiático",
+      "group": "Leopard cat",
+      "source_ids": [
+        "iucn"
+      ],
+      "description": "Wild felid in the reference classification. Conservation observation and appropriate rehabilitation are planned, not pet ownership.",
+      "aliases": [],
+      "availability": "reference",
+      "scientific": "Prionailurus bengalensis",
+      "recognition": "IUCN CatSG 2017 reference",
+      "biome": "Forest and varied vegetation",
+      "taxonomy": "iucn2017"
+    },
+    {
+      "id": "wild_prionailurus_javanensis",
+      "kind": "wild",
+      "name": "Sunda leopard cat",
+      "name_es": "Gato leopardo de Sonda",
+      "group": "Leopard cat",
+      "source_ids": [
+        "iucn"
+      ],
+      "description": "Wild felid in the reference classification. Conservation observation and appropriate rehabilitation are planned, not pet ownership.",
+      "aliases": [],
+      "availability": "reference",
+      "scientific": "Prionailurus javanensis",
+      "recognition": "IUCN CatSG 2017 reference",
+      "biome": "Island forest",
+      "taxonomy": "iucn2017"
+    },
+    {
+      "id": "wild_felis_chaus",
+      "kind": "wild",
+      "name": "Jungle cat",
+      "name_es": "Gato de la jungla",
+      "group": "Felis",
+      "source_ids": [
+        "iucn"
+      ],
+      "description": "Wild felid in the reference classification. Conservation observation and appropriate rehabilitation are planned, not pet ownership.",
+      "aliases": [],
+      "availability": "reference",
+      "scientific": "Felis chaus",
+      "recognition": "IUCN CatSG 2017 reference",
+      "biome": "Reedbeds, wetlands and scrub",
+      "taxonomy": "iucn2017"
+    },
+    {
+      "id": "wild_felis_nigripes",
+      "kind": "wild",
+      "name": "Black-footed cat",
+      "name_es": "Gato de patas negras",
+      "group": "Felis",
+      "source_ids": [
+        "iucn"
+      ],
+      "description": "Wild felid in the reference classification. Conservation observation and appropriate rehabilitation are planned, not pet ownership.",
+      "aliases": [],
+      "availability": "reference",
+      "scientific": "Felis nigripes",
+      "recognition": "IUCN CatSG 2017 reference",
+      "biome": "Arid grassland",
+      "taxonomy": "iucn2017"
+    },
+    {
+      "id": "wild_felis_margarita",
+      "kind": "wild",
+      "name": "Sand cat",
+      "name_es": "Gato del desierto",
+      "group": "Felis",
+      "source_ids": [
+        "iucn"
+      ],
+      "description": "Wild felid in the reference classification. Conservation observation and appropriate rehabilitation are planned, not pet ownership.",
+      "aliases": [],
+      "availability": "reference",
+      "scientific": "Felis margarita",
+      "recognition": "IUCN CatSG 2017 reference",
+      "biome": "Desert",
+      "taxonomy": "iucn2017"
+    },
+    {
+      "id": "wild_felis_bieti",
+      "kind": "wild",
+      "name": "Chinese mountain cat",
+      "name_es": "Gato montés chino",
+      "group": "Felis",
+      "source_ids": [
+        "iucn"
+      ],
+      "description": "Wild felid in the reference classification. Conservation observation and appropriate rehabilitation are planned, not pet ownership.",
+      "aliases": [],
+      "availability": "reference",
+      "scientific": "Felis bieti",
+      "recognition": "IUCN CatSG 2017 reference",
+      "biome": "High plateau and grassland",
+      "taxonomy": "iucn2017"
+    },
+    {
+      "id": "wild_felis_lybica",
+      "kind": "wild",
+      "name": "Afro-Asiatic wildcat",
+      "name_es": "Gato montés afroasiático",
+      "group": "Felis",
+      "source_ids": [
+        "iucn"
+      ],
+      "description": "Wild felid in the reference classification. Conservation observation and appropriate rehabilitation are planned, not pet ownership.",
+      "aliases": [],
+      "availability": "reference",
+      "scientific": "Felis lybica",
+      "recognition": "IUCN CatSG 2017 reference",
+      "biome": "Dry grassland and scrub",
+      "taxonomy": "iucn2017"
+    },
+    {
+      "id": "wild_felis_silvestris",
+      "kind": "wild",
+      "name": "European wildcat",
+      "name_es": "Gato montés europeo",
+      "group": "Felis",
+      "source_ids": [
+        "iucn"
+      ],
+      "description": "Wild felid in the reference classification. Conservation observation and appropriate rehabilitation are planned, not pet ownership.",
+      "aliases": [],
+      "availability": "reference",
+      "scientific": "Felis silvestris",
+      "recognition": "IUCN CatSG 2017 reference",
+      "biome": "Woodland",
+      "taxonomy": "iucn2017"
+    },
+    {
+      "id": "wild_leopardus_pardinoides",
+      "kind": "wild",
+      "name": "Clouded tiger cat",
+      "name_es": "Gato tigre yungueño",
+      "group": "Ocelot",
+      "source_ids": [
+        "sib",
+        "mdd"
+      ],
+      "description": "Taxonomic update or alternative split. Kept separate from the 40-species reference tally.",
+      "aliases": [
+        "Nariño cat"
+      ],
+      "availability": "reference",
+      "scientific": "Leopardus pardinoides",
+      "recognition": "Taxonomic update / alternative split",
+      "biome": "Cloud forest",
+      "taxonomy": "modern_update"
+    },
+    {
+      "id": "wild_leopardus_braccatus",
+      "kind": "wild",
+      "name": "Pantanal cat",
+      "name_es": "Gato del Pantanal",
+      "group": "Ocelot",
+      "source_ids": [
+        "mdd"
+      ],
+      "description": "Taxonomic update or alternative split. Kept separate from the 40-species reference tally.",
+      "aliases": [],
+      "availability": "reference",
+      "scientific": "Leopardus braccatus",
+      "recognition": "Taxonomic update / alternative split",
+      "biome": "Grassland and wetlands",
+      "taxonomy": "modern_update"
+    },
+    {
+      "id": "wild_leopardus_pajeros",
+      "kind": "wild",
+      "name": "Southern colocolo",
+      "name_es": "Gato de las pampas austral",
+      "group": "Ocelot",
+      "source_ids": [
+        "mdd"
+      ],
+      "description": "Taxonomic update or alternative split. Kept separate from the 40-species reference tally.",
+      "aliases": [],
+      "availability": "reference",
+      "scientific": "Leopardus pajeros",
+      "recognition": "Taxonomic update / alternative split",
+      "biome": "Grassland and mountain scrub",
+      "taxonomy": "modern_update"
+    },
+    {
+      "id": "wild_leopardus_garleppi",
+      "kind": "wild",
+      "name": "Northern colocolo",
+      "name_es": "Gato de las pampas norteño",
+      "group": "Ocelot",
+      "source_ids": [
+        "mdd"
+      ],
+      "description": "Taxonomic update or alternative split. Kept separate from the 40-species reference tally.",
+      "aliases": [],
+      "availability": "reference",
+      "scientific": "Leopardus garleppi",
+      "recognition": "Taxonomic update / alternative split",
+      "biome": "Andean grassland",
+      "taxonomy": "modern_update"
+    },
+    {
+      "id": "wild_leopardus_fasciatus",
+      "kind": "wild",
+      "name": "Uruguayan colocolo",
+      "name_es": "Gato de Muñoa",
+      "group": "Ocelot",
+      "source_ids": [
+        "mdd"
+      ],
+      "description": "Taxonomic update or alternative split. Kept separate from the 40-species reference tally.",
+      "aliases": [
+        "Leopardus munoai"
+      ],
+      "availability": "reference",
+      "scientific": "Leopardus fasciatus",
+      "recognition": "Taxonomic update / alternative split",
+      "biome": "Grassland",
+      "taxonomy": "modern_update"
+    },
+    {
+      "id": "rare_salmiak",
+      "kind": "rare",
+      "name": "Salmiak",
+      "name_es": "Salmiak",
+      "group": "Coat",
+      "source_ids": [
+        "salmiak"
+      ],
+      "description": "A Finnish coat variant described in 2024, associated with a KIT-region deletion.",
+      "aliases": [],
+      "availability": "reference",
+      "recognition": "Documented form / educational record"
+    },
+    {
+      "id": "rare_karpati",
+      "kind": "rare",
+      "name": "Karpati",
+      "name_es": "Karpati",
+      "group": "Coat",
+      "source_ids": [
+        "wcf"
+      ],
+      "description": "A registry-described coat pattern linked to the Transylvanian and specified household forms.",
+      "aliases": [],
+      "availability": "reference",
+      "recognition": "Documented form / educational record"
+    },
+    {
+      "id": "rare_male_calico",
+      "kind": "rare",
+      "name": "Male calico",
+      "name_es": "Calicó macho",
+      "group": "Coat",
+      "source_ids": [
+        "ucd"
+      ],
+      "description": "An exceptionally unusual colour/sex combination; not a breeding objective.",
+      "aliases": [],
+      "availability": "reference",
+      "recognition": "Documented form / educational record"
+    },
+    {
+      "id": "rare_split_face",
+      "kind": "rare",
+      "name": "Split-face markings",
+      "name_es": "Cara dividida",
+      "group": "Pattern",
+      "source_ids": [
+        "wcf"
+      ],
+      "description": "A two-colour facial pattern does not by itself establish genetic chimerism.",
+      "aliases": [],
+      "availability": "reference",
+      "recognition": "Documented form / educational record"
+    },
+    {
+      "id": "rare_chimera",
+      "kind": "rare",
+      "name": "Genetic chimera",
+      "name_es": "Quimera genética",
+      "group": "Genetics",
+      "source_ids": [
+        "chimera"
+      ],
+      "description": "Documented distinct cell populations can coexist in an individual; visual markings alone are not diagnostic.",
+      "aliases": [],
+      "availability": "reference",
+      "recognition": "Documented form / educational record"
+    },
+    {
+      "id": "rare_heterochromia",
+      "kind": "rare",
+      "name": "Complete heterochromia",
+      "name_es": "Heterocromía completa",
+      "group": "Eyes",
+      "source_ids": [
+        "wcf"
+      ],
+      "description": "Different iris colours in the two eyes.",
+      "aliases": [],
+      "availability": "reference",
+      "recognition": "Documented form / educational record"
+    },
+    {
+      "id": "rare_sectoral_heterochromia",
+      "kind": "rare",
+      "name": "Sectoral heterochromia",
+      "name_es": "Heterocromía parcial",
+      "group": "Eyes",
+      "source_ids": [
+        "wcf"
+      ],
+      "description": "Different coloured sections within an iris; visual reference only.",
+      "aliases": [],
+      "availability": "reference",
+      "recognition": "Documented form / educational record"
+    },
+    {
+      "id": "rare_polydactyl",
+      "kind": "rare",
+      "name": "Polydactyl",
+      "name_es": "Polidactilia",
+      "group": "Paws",
+      "source_ids": [
+        "wcf"
+      ],
+      "description": "An individual with additional toes; care is based on the animal's needs.",
+      "aliases": [],
+      "availability": "reference",
+      "recognition": "Documented form / educational record"
+    },
+    {
+      "id": "rare_albino",
+      "kind": "rare",
+      "name": "Albinism",
+      "name_es": "Albinismo",
+      "group": "Pigment",
+      "source_ids": [
+        "ucd"
+      ],
+      "description": "A pigment-reduction or absence phenotype. Do not equate every white cat with albinism.",
+      "aliases": [],
+      "availability": "reference",
+      "recognition": "Documented form / educational record"
+    },
+    {
+      "id": "rare_amber",
+      "kind": "rare",
+      "name": "Norwegian amber",
+      "name_es": "Ámbar noruego",
+      "group": "Coat",
+      "source_ids": [
+        "amber"
+      ],
+      "description": "A colour variant that becomes more apparent with development in Norwegian Forest cats.",
+      "aliases": [],
+      "availability": "reference",
+      "recognition": "Documented form / educational record"
+    },
+    {
+      "id": "rare_russet",
+      "kind": "rare",
+      "name": "Burmese russet",
+      "name_es": "Russet del burmés",
+      "group": "Coat",
+      "source_ids": [
+        "russet"
+      ],
+      "description": "A red-toned coat variant documented in some Burmese lines.",
+      "aliases": [],
+      "availability": "reference",
+      "recognition": "Documented form / educational record"
+    },
+    {
+      "id": "rare_sunshine",
+      "kind": "rare",
+      "name": "Siberian sunshine",
+      "name_es": "Sunshine siberiano",
+      "group": "Coat",
+      "source_ids": [
+        "golden"
+      ],
+      "description": "A golden modification documented in Siberian cats.",
+      "aliases": [],
+      "availability": "reference",
+      "recognition": "Documented form / educational record"
+    },
+    {
+      "id": "rare_extreme_sunshine",
+      "kind": "rare",
+      "name": "Extreme sunshine",
+      "name_es": "Extreme Sunshine",
+      "group": "Coat",
+      "source_ids": [
+        "golden"
+      ],
+      "description": "A stronger golden coat modification documented in Siberian cats.",
+      "aliases": [],
+      "availability": "reference",
+      "recognition": "Documented form / educational record"
+    },
+    {
+      "id": "rare_copper",
+      "kind": "rare",
+      "name": "British copper",
+      "name_es": "Copper británico",
+      "group": "Coat",
+      "source_ids": [
+        "golden"
+      ],
+      "description": "A copper-golden British cat coat variant documented in genetic research.",
+      "aliases": [],
+      "availability": "reference",
+      "recognition": "Documented form / educational record"
+    },
+    {
+      "id": "rare_charcoal",
+      "kind": "rare",
+      "name": "Bengal charcoal",
+      "name_es": "Bengalí carbón",
+      "group": "Coat",
+      "source_ids": [
+        "ucd",
+        "wcf"
+      ],
+      "description": "A Bengal-specific coat modifier; not a separate breed.",
+      "aliases": [],
+      "availability": "reference",
+      "recognition": "Documented form / educational record"
+    },
+    {
+      "id": "rare_carneol",
+      "kind": "rare",
+      "name": "Kurilian carneol",
+      "name_es": "Carneol kuriliano",
+      "group": "Coat",
+      "source_ids": [
+        "wcf"
+      ],
+      "description": "A registry-listed colour modifier for the Kurilian Bobtail.",
+      "aliases": [],
+      "availability": "reference",
+      "recognition": "Documented form / educational record"
+    },
+    {
+      "id": "rare_roan",
+      "kind": "rare",
+      "name": "Roan / Lykoi",
+      "name_es": "Ruano / Lykoi",
+      "group": "Coat",
+      "source_ids": [
+        "wcf"
+      ],
+      "description": "A distinctive intermingled-hair appearance listed for Lykoi.",
+      "aliases": [],
+      "availability": "reference",
+      "recognition": "Documented form / educational record"
+    },
+    {
+      "id": "rare_white_tiger",
+      "kind": "rare",
+      "name": "White tiger",
+      "name_es": "Tigre blanco",
+      "group": "Wild morph",
+      "source_ids": [
+        "tiger"
+      ],
+      "description": "A tiger colour morph, not a separate species.",
+      "aliases": [],
+      "availability": "reference",
+      "recognition": "Documented form / educational record"
+    },
+    {
+      "id": "rare_golden_tiger",
+      "kind": "rare",
+      "name": "Golden tiger",
+      "name_es": "Tigre dorado",
+      "group": "Wild morph",
+      "source_ids": [
+        "tiger"
+      ],
+      "description": "A warm-toned tiger coat variation; observation only.",
+      "aliases": [],
+      "availability": "reference",
+      "recognition": "Documented form / educational record"
+    },
+    {
+      "id": "rare_snow_white_tiger",
+      "kind": "rare",
+      "name": "Snow-white tiger",
+      "name_es": "Tigre blanco nieve",
+      "group": "Wild morph",
+      "source_ids": [
+        "tiger"
+      ],
+      "description": "A pale tiger coat morph; observation only.",
+      "aliases": [],
+      "availability": "reference",
+      "recognition": "Documented form / educational record"
+    },
+    {
+      "id": "rare_dark_tiger",
+      "kind": "rare",
+      "name": "Pseudomelanistic tiger",
+      "name_es": "Tigre pseudomelanístico",
+      "group": "Wild morph",
+      "source_ids": [
+        "tiger_dark"
+      ],
+      "description": "A rare tiger stripe-pattern phenotype.",
+      "aliases": [],
+      "availability": "reference",
+      "recognition": "Documented form / educational record"
+    },
+    {
+      "id": "rare_white_lion",
+      "kind": "rare",
+      "name": "White lion",
+      "name_es": "León blanco",
+      "group": "Wild morph",
+      "source_ids": [
+        "lion"
+      ],
+      "description": "A lion coat colour variation.",
+      "aliases": [],
+      "availability": "reference",
+      "recognition": "Documented form / educational record"
+    },
+    {
+      "id": "rare_black_jaguar",
+      "kind": "rare",
+      "name": "Melanistic jaguar",
+      "name_es": "Yaguareté negro",
+      "group": "Wild morph",
+      "source_ids": [
+        "iucn"
+      ],
+      "description": "A dark-coated jaguar, not a distinct species.",
+      "aliases": [],
+      "availability": "reference",
+      "recognition": "Documented form / educational record"
+    },
+    {
+      "id": "rare_black_leopard",
+      "kind": "rare",
+      "name": "Melanistic leopard",
+      "name_es": "Leopardo negro",
+      "group": "Wild morph",
+      "source_ids": [
+        "iucn"
+      ],
+      "description": "A dark-coated leopard, not a distinct species.",
+      "aliases": [],
+      "availability": "reference",
+      "recognition": "Documented form / educational record"
+    },
+    {
+      "id": "rare_king_cheetah",
+      "kind": "rare",
+      "name": "King cheetah",
+      "name_es": "Guepardo real",
+      "group": "Wild morph",
+      "source_ids": [
+        "cheetah"
+      ],
+      "description": "A distinctive cheetah coat pattern documented in genetic research.",
+      "aliases": [],
+      "availability": "reference",
+      "recognition": "Documented form / educational record"
+    },
+    {
+      "id": "rare_safari",
+      "kind": "rare",
+      "name": "Safari hybrid",
+      "name_es": "Gato Safari",
+      "group": "Hybrid record",
+      "source_ids": [
+        "safari"
+      ],
+      "description": "A documented domestic-wild hybrid record associated with Geoffroy's cat; educational only.",
+      "aliases": [],
+      "availability": "reference",
+      "recognition": "Documented form / educational record"
+    },
+    {
+      "id": "rare_caracat",
+      "kind": "rare",
+      "name": "Caracat",
+      "name_es": "Caracat",
+      "group": "Hybrid record",
+      "source_ids": [
+        "hybrid"
+      ],
+      "description": "A documented domestic-wild hybrid record associated with the caracal; educational only.",
+      "aliases": [],
+      "availability": "reference",
+      "recognition": "Documented form / educational record"
+    },
+    {
+      "id": "rare_liger",
+      "kind": "rare",
+      "name": "Liger",
+      "name_es": "Ligre",
+      "group": "Hybrid record",
+      "source_ids": [
+        "safari"
+      ],
+      "description": "An exceptional captive lion-tiger hybrid education record; no breeding mechanic.",
+      "aliases": [],
+      "availability": "reference",
+      "recognition": "Documented form / educational record"
+    },
+    {
+      "id": "rare_tigon",
+      "kind": "rare",
+      "name": "Tigon",
+      "name_es": "Tigón",
+      "group": "Hybrid record",
+      "source_ids": [
+        "safari"
+      ],
+      "description": "An exceptional captive tiger-lion hybrid education record; no breeding mechanic.",
+      "aliases": [],
+      "availability": "reference",
+      "recognition": "Documented form / educational record"
+    },
+    {
+      "id": "colour_black",
+      "kind": "appearance",
+      "name": "Black",
+      "name_es": "Negro",
+      "group": "Base colour",
+      "source_ids": [
+        "wcf",
+        "ucd"
+      ],
+      "description": "A pigment or colour family reference; exact compatibility depends on breed and genetic modifiers.",
+      "aliases": [],
+      "availability": "reference",
+      "recognition": "Appearance descriptor"
+    },
+    {
+      "id": "colour_white",
+      "kind": "appearance",
+      "name": "White",
+      "name_es": "Blanco",
+      "group": "Base colour",
+      "source_ids": [
+        "wcf",
+        "ucd"
+      ],
+      "description": "A pigment or colour family reference; exact compatibility depends on breed and genetic modifiers.",
+      "aliases": [],
+      "availability": "reference",
+      "recognition": "Appearance descriptor"
+    },
+    {
+      "id": "colour_blue",
+      "kind": "appearance",
+      "name": "Blue",
+      "name_es": "Azul grisáceo",
+      "group": "Base colour",
+      "source_ids": [
+        "wcf",
+        "ucd"
+      ],
+      "description": "A pigment or colour family reference; exact compatibility depends on breed and genetic modifiers.",
+      "aliases": [],
+      "availability": "reference",
+      "recognition": "Appearance descriptor"
+    },
+    {
+      "id": "colour_chocolate",
+      "kind": "appearance",
+      "name": "Chocolate",
+      "name_es": "Chocolate",
+      "group": "Base colour",
+      "source_ids": [
+        "wcf",
+        "ucd"
+      ],
+      "description": "A pigment or colour family reference; exact compatibility depends on breed and genetic modifiers.",
+      "aliases": [],
+      "availability": "reference",
+      "recognition": "Appearance descriptor"
+    },
+    {
+      "id": "colour_cinnamon",
+      "kind": "appearance",
+      "name": "Cinnamon",
+      "name_es": "Canela",
+      "group": "Base colour",
+      "source_ids": [
+        "wcf",
+        "ucd"
+      ],
+      "description": "A pigment or colour family reference; exact compatibility depends on breed and genetic modifiers.",
+      "aliases": [],
+      "availability": "reference",
+      "recognition": "Appearance descriptor"
+    },
+    {
+      "id": "colour_lilac",
+      "kind": "appearance",
+      "name": "Lilac",
+      "name_es": "Lila",
+      "group": "Base colour",
+      "source_ids": [
+        "wcf",
+        "ucd"
+      ],
+      "description": "A pigment or colour family reference; exact compatibility depends on breed and genetic modifiers.",
+      "aliases": [],
+      "availability": "reference",
+      "recognition": "Appearance descriptor"
+    },
+    {
+      "id": "colour_fawn",
+      "kind": "appearance",
+      "name": "Fawn",
+      "name_es": "Beige",
+      "group": "Base colour",
+      "source_ids": [
+        "wcf",
+        "ucd"
+      ],
+      "description": "A pigment or colour family reference; exact compatibility depends on breed and genetic modifiers.",
+      "aliases": [],
+      "availability": "reference",
+      "recognition": "Appearance descriptor"
+    },
+    {
+      "id": "colour_red",
+      "kind": "appearance",
+      "name": "Red",
+      "name_es": "Rojo anaranjado",
+      "group": "Base colour",
+      "source_ids": [
+        "wcf",
+        "ucd"
+      ],
+      "description": "A pigment or colour family reference; exact compatibility depends on breed and genetic modifiers.",
+      "aliases": [],
+      "availability": "reference",
+      "recognition": "Appearance descriptor"
+    },
+    {
+      "id": "colour_cream",
+      "kind": "appearance",
+      "name": "Cream",
+      "name_es": "Crema",
+      "group": "Base colour",
+      "source_ids": [
+        "wcf",
+        "ucd"
+      ],
+      "description": "A pigment or colour family reference; exact compatibility depends on breed and genetic modifiers.",
+      "aliases": [],
+      "availability": "reference",
+      "recognition": "Appearance descriptor"
+    },
+    {
+      "id": "colour_silver",
+      "kind": "appearance",
+      "name": "Silver",
+      "name_es": "Plateado",
+      "group": "Base colour",
+      "source_ids": [
+        "wcf",
+        "ucd"
+      ],
+      "description": "A pigment or colour family reference; exact compatibility depends on breed and genetic modifiers.",
+      "aliases": [],
+      "availability": "reference",
+      "recognition": "Appearance descriptor"
+    },
+    {
+      "id": "colour_golden",
+      "kind": "appearance",
+      "name": "Golden",
+      "name_es": "Dorado",
+      "group": "Base colour",
+      "source_ids": [
+        "wcf",
+        "ucd"
+      ],
+      "description": "A pigment or colour family reference; exact compatibility depends on breed and genetic modifiers.",
+      "aliases": [],
+      "availability": "reference",
+      "recognition": "Appearance descriptor"
+    },
+    {
+      "id": "colour_caramel",
+      "kind": "appearance",
+      "name": "Caramel",
+      "name_es": "Caramelo",
+      "group": "Base colour",
+      "source_ids": [
+        "wcf",
+        "ucd"
+      ],
+      "description": "A pigment or colour family reference; exact compatibility depends on breed and genetic modifiers.",
+      "aliases": [],
+      "availability": "reference",
+      "recognition": "Appearance descriptor"
+    },
+    {
+      "id": "colour_apricot",
+      "kind": "appearance",
+      "name": "Apricot",
+      "name_es": "Albaricoque",
+      "group": "Base colour",
+      "source_ids": [
+        "wcf",
+        "ucd"
+      ],
+      "description": "A pigment or colour family reference; exact compatibility depends on breed and genetic modifiers.",
+      "aliases": [],
+      "availability": "reference",
+      "recognition": "Appearance descriptor"
+    },
+    {
+      "id": "pattern_solid",
+      "kind": "appearance",
+      "name": "Solid",
+      "name_es": "Liso",
+      "group": "Coat pattern",
+      "source_ids": [
+        "wcf",
+        "ucd"
+      ],
+      "description": "A coat-pattern reference, not a breed. Compatibility rules belong to a future genetics milestone.",
+      "aliases": [],
+      "availability": "reference",
+      "recognition": "Appearance descriptor"
+    },
+    {
+      "id": "pattern_classic_tabby",
+      "kind": "appearance",
+      "name": "Classic tabby",
+      "name_es": "Tabby clásico",
+      "group": "Coat pattern",
+      "source_ids": [
+        "wcf",
+        "ucd"
+      ],
+      "description": "A coat-pattern reference, not a breed. Compatibility rules belong to a future genetics milestone.",
+      "aliases": [],
+      "availability": "reference",
+      "recognition": "Appearance descriptor"
+    },
+    {
+      "id": "pattern_mackerel_tabby",
+      "kind": "appearance",
+      "name": "Mackerel tabby",
+      "name_es": "Atigrado",
+      "group": "Coat pattern",
+      "source_ids": [
+        "wcf",
+        "ucd"
+      ],
+      "description": "A coat-pattern reference, not a breed. Compatibility rules belong to a future genetics milestone.",
+      "aliases": [],
+      "availability": "reference",
+      "recognition": "Appearance descriptor"
+    },
+    {
+      "id": "pattern_spotted_tabby",
+      "kind": "appearance",
+      "name": "Spotted tabby",
+      "name_es": "Moteado",
+      "group": "Coat pattern",
+      "source_ids": [
+        "wcf",
+        "ucd"
+      ],
+      "description": "A coat-pattern reference, not a breed. Compatibility rules belong to a future genetics milestone.",
+      "aliases": [],
+      "availability": "reference",
+      "recognition": "Appearance descriptor"
+    },
+    {
+      "id": "pattern_ticked_tabby",
+      "kind": "appearance",
+      "name": "Ticked tabby",
+      "name_es": "Atigrado ticked",
+      "group": "Coat pattern",
+      "source_ids": [
+        "wcf",
+        "ucd"
+      ],
+      "description": "A coat-pattern reference, not a breed. Compatibility rules belong to a future genetics milestone.",
+      "aliases": [],
+      "availability": "reference",
+      "recognition": "Appearance descriptor"
+    },
+    {
+      "id": "pattern_marbled",
+      "kind": "appearance",
+      "name": "Marbled",
+      "name_es": "Marmolado",
+      "group": "Coat pattern",
+      "source_ids": [
+        "wcf",
+        "ucd"
+      ],
+      "description": "A coat-pattern reference, not a breed. Compatibility rules belong to a future genetics milestone.",
+      "aliases": [],
+      "availability": "reference",
+      "recognition": "Appearance descriptor"
+    },
+    {
+      "id": "pattern_rosettes",
+      "kind": "appearance",
+      "name": "Rosettes",
+      "name_es": "Rosetas",
+      "group": "Coat pattern",
+      "source_ids": [
+        "wcf",
+        "ucd"
+      ],
+      "description": "A coat-pattern reference, not a breed. Compatibility rules belong to a future genetics milestone.",
+      "aliases": [],
+      "availability": "reference",
+      "recognition": "Appearance descriptor"
+    },
+    {
+      "id": "pattern_tortoiseshell",
+      "kind": "appearance",
+      "name": "Tortoiseshell",
+      "name_es": "Carey",
+      "group": "Coat pattern",
+      "source_ids": [
+        "wcf",
+        "ucd"
+      ],
+      "description": "A coat-pattern reference, not a breed. Compatibility rules belong to a future genetics milestone.",
+      "aliases": [],
+      "availability": "reference",
+      "recognition": "Appearance descriptor"
+    },
+    {
+      "id": "pattern_calico",
+      "kind": "appearance",
+      "name": "Calico",
+      "name_es": "Calicó",
+      "group": "Coat pattern",
+      "source_ids": [
+        "wcf",
+        "ucd"
+      ],
+      "description": "A coat-pattern reference, not a breed. Compatibility rules belong to a future genetics milestone.",
+      "aliases": [],
+      "availability": "reference",
+      "recognition": "Appearance descriptor"
+    },
+    {
+      "id": "pattern_dilute_tortie",
+      "kind": "appearance",
+      "name": "Dilute tortoiseshell",
+      "name_es": "Carey diluido",
+      "group": "Coat pattern",
+      "source_ids": [
+        "wcf",
+        "ucd"
+      ],
+      "description": "A coat-pattern reference, not a breed. Compatibility rules belong to a future genetics milestone.",
+      "aliases": [],
+      "availability": "reference",
+      "recognition": "Appearance descriptor"
+    },
+    {
+      "id": "pattern_dilute_calico",
+      "kind": "appearance",
+      "name": "Dilute calico",
+      "name_es": "Calicó diluido",
+      "group": "Coat pattern",
+      "source_ids": [
+        "wcf",
+        "ucd"
+      ],
+      "description": "A coat-pattern reference, not a breed. Compatibility rules belong to a future genetics milestone.",
+      "aliases": [],
+      "availability": "reference",
+      "recognition": "Appearance descriptor"
+    },
+    {
+      "id": "pattern_tuxedo",
+      "kind": "appearance",
+      "name": "Tuxedo",
+      "name_es": "Esmoquin",
+      "group": "Coat pattern",
+      "source_ids": [
+        "wcf",
+        "ucd"
+      ],
+      "description": "A coat-pattern reference, not a breed. Compatibility rules belong to a future genetics milestone.",
+      "aliases": [],
+      "availability": "reference",
+      "recognition": "Appearance descriptor"
+    },
+    {
+      "id": "pattern_bicolour",
+      "kind": "appearance",
+      "name": "Bicolour",
+      "name_es": "Bicolor",
+      "group": "Coat pattern",
+      "source_ids": [
+        "wcf",
+        "ucd"
+      ],
+      "description": "A coat-pattern reference, not a breed. Compatibility rules belong to a future genetics milestone.",
+      "aliases": [],
+      "availability": "reference",
+      "recognition": "Appearance descriptor"
+    },
+    {
+      "id": "pattern_harlequin",
+      "kind": "appearance",
+      "name": "Harlequin",
+      "name_es": "Arlequín",
+      "group": "Coat pattern",
+      "source_ids": [
+        "wcf",
+        "ucd"
+      ],
+      "description": "A coat-pattern reference, not a breed. Compatibility rules belong to a future genetics milestone.",
+      "aliases": [],
+      "availability": "reference",
+      "recognition": "Appearance descriptor"
+    },
+    {
+      "id": "pattern_van",
+      "kind": "appearance",
+      "name": "Van pattern",
+      "name_es": "Patrón Van",
+      "group": "Coat pattern",
+      "source_ids": [
+        "wcf",
+        "ucd"
+      ],
+      "description": "A coat-pattern reference, not a breed. Compatibility rules belong to a future genetics milestone.",
+      "aliases": [],
+      "availability": "reference",
+      "recognition": "Appearance descriptor"
+    },
+    {
+      "id": "pattern_locket",
+      "kind": "appearance",
+      "name": "Locket",
+      "name_es": "Medallón",
+      "group": "Coat pattern",
+      "source_ids": [
+        "wcf",
+        "ucd"
+      ],
+      "description": "A coat-pattern reference, not a breed. Compatibility rules belong to a future genetics milestone.",
+      "aliases": [],
+      "availability": "reference",
+      "recognition": "Appearance descriptor"
+    },
+    {
+      "id": "pattern_mitted",
+      "kind": "appearance",
+      "name": "Mitted",
+      "name_es": "Guantes blancos",
+      "group": "Coat pattern",
+      "source_ids": [
+        "wcf",
+        "ucd"
+      ],
+      "description": "A coat-pattern reference, not a breed. Compatibility rules belong to a future genetics milestone.",
+      "aliases": [],
+      "availability": "reference",
+      "recognition": "Appearance descriptor"
+    },
+    {
+      "id": "pattern_snowshoe",
+      "kind": "appearance",
+      "name": "Snowshoe markings",
+      "name_es": "Marcas Snowshoe",
+      "group": "Coat pattern",
+      "source_ids": [
+        "wcf",
+        "ucd"
+      ],
+      "description": "A coat-pattern reference, not a breed. Compatibility rules belong to a future genetics milestone.",
+      "aliases": [],
+      "availability": "reference",
+      "recognition": "Appearance descriptor"
+    },
+    {
+      "id": "pattern_colourpoint",
+      "kind": "appearance",
+      "name": "Colourpoint",
+      "name_es": "Colorpoint",
+      "group": "Coat pattern",
+      "source_ids": [
+        "wcf",
+        "ucd"
+      ],
+      "description": "A coat-pattern reference, not a breed. Compatibility rules belong to a future genetics milestone.",
+      "aliases": [],
+      "availability": "reference",
+      "recognition": "Appearance descriptor"
+    },
+    {
+      "id": "pattern_lynx_point",
+      "kind": "appearance",
+      "name": "Lynx point",
+      "name_es": "Lynx point",
+      "group": "Coat pattern",
+      "source_ids": [
+        "wcf",
+        "ucd"
+      ],
+      "description": "A coat-pattern reference, not a breed. Compatibility rules belong to a future genetics milestone.",
+      "aliases": [],
+      "availability": "reference",
+      "recognition": "Appearance descriptor"
+    },
+    {
+      "id": "pattern_sepia",
+      "kind": "appearance",
+      "name": "Sepia",
+      "name_es": "Sepia",
+      "group": "Coat pattern",
+      "source_ids": [
+        "wcf",
+        "ucd"
+      ],
+      "description": "A coat-pattern reference, not a breed. Compatibility rules belong to a future genetics milestone.",
+      "aliases": [],
+      "availability": "reference",
+      "recognition": "Appearance descriptor"
+    },
+    {
+      "id": "pattern_mink",
+      "kind": "appearance",
+      "name": "Mink",
+      "name_es": "Mink",
+      "group": "Coat pattern",
+      "source_ids": [
+        "wcf",
+        "ucd"
+      ],
+      "description": "A coat-pattern reference, not a breed. Compatibility rules belong to a future genetics milestone.",
+      "aliases": [],
+      "availability": "reference",
+      "recognition": "Appearance descriptor"
+    },
+    {
+      "id": "pattern_smoke",
+      "kind": "appearance",
+      "name": "Smoke",
+      "name_es": "Humo",
+      "group": "Coat pattern",
+      "source_ids": [
+        "wcf",
+        "ucd"
+      ],
+      "description": "A coat-pattern reference, not a breed. Compatibility rules belong to a future genetics milestone.",
+      "aliases": [],
+      "availability": "reference",
+      "recognition": "Appearance descriptor"
+    },
+    {
+      "id": "pattern_cameo",
+      "kind": "appearance",
+      "name": "Cameo",
+      "name_es": "Cameo",
+      "group": "Coat pattern",
+      "source_ids": [
+        "wcf",
+        "ucd"
+      ],
+      "description": "A coat-pattern reference, not a breed. Compatibility rules belong to a future genetics milestone.",
+      "aliases": [],
+      "availability": "reference",
+      "recognition": "Appearance descriptor"
+    },
+    {
+      "id": "pattern_shaded",
+      "kind": "appearance",
+      "name": "Shaded",
+      "name_es": "Sombreado",
+      "group": "Coat pattern",
+      "source_ids": [
+        "wcf",
+        "ucd"
+      ],
+      "description": "A coat-pattern reference, not a breed. Compatibility rules belong to a future genetics milestone.",
+      "aliases": [],
+      "availability": "reference",
+      "recognition": "Appearance descriptor"
+    },
+    {
+      "id": "pattern_shell",
+      "kind": "appearance",
+      "name": "Shell / chinchilla",
+      "name_es": "Chinchilla",
+      "group": "Coat pattern",
+      "source_ids": [
+        "wcf",
+        "ucd"
+      ],
+      "description": "A coat-pattern reference, not a breed. Compatibility rules belong to a future genetics milestone.",
+      "aliases": [],
+      "availability": "reference",
+      "recognition": "Appearance descriptor"
+    },
+    {
+      "id": "pattern_grizzled_ticked",
+      "kind": "appearance",
+      "name": "Grizzled ticked",
+      "name_es": "Ticked entrecano",
+      "group": "Coat pattern",
+      "source_ids": [
+        "wcf",
+        "ucd"
+      ],
+      "description": "A coat-pattern reference, not a breed. Compatibility rules belong to a future genetics milestone.",
+      "aliases": [],
+      "availability": "reference",
+      "recognition": "Appearance descriptor"
+    }
+  ]
+}

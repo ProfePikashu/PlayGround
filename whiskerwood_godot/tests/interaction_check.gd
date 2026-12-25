@@ -201,10 +201,147 @@ func run() -> void:
 	check(is_equal_approx(orbit.zoom,old_zoom),"settings prevent camera gestures")
 	hud.settings.queue_free()
 	hud.settings = null
-	var old_food: float = game.cat_hunger
+	var life = game.life
+	var pelusa = life.residents["pelusa"]
+	check(life.floor.is_ready() and life.floor.cells.size()>100 and pelusa.nav is NavigationAgent3D,"navigation region and per-resident agent are synchronized")
+	check(pelusa.autonomous and hud.manual_buttons[0].disabled,"autonomous default disables manual feeding")
+	var mode_point: Vector2 = hud.mode_button.get_global_rect().get_center()
+	touch(0,mode_point,true)
+	touch(0,mode_point,false)
+	await process_frame
+	check(not pelusa.autonomous and not hud.manual_buttons[0].disabled,"actual mode button enables manual care")
+	pelusa.needs.hunger=45.0
+	var old_food: float = pelusa.needs.hunger
 	game._on_feed_pressed()
-	check(game.cat_hunger > old_food or game.cat_hunger == 100.0,"feeding changes stored need")
 	check(game.cat_animation.current_animation == "walk","feeding uses imported walk animation")
+	Engine.time_scale=5.0
+	await create_timer(9.0).timeout
+	check(pelusa.needs.hunger > old_food+20.0,"feeding changes stored need after reaching bowl")
+	check(pelusa.events.get("eat",0)>0,"cat actually reached and ate at food bowl")
+	Engine.time_scale=1.0
+	var prior_love: float=pelusa.needs.affection
+	game._on_pet_pressed()
+	Engine.time_scale=5.0
+	await create_timer(2.2).timeout
+	check(pelusa.needs.affection>prior_love and pelusa.events.get("pet",0)>0,"manual pet care increases affection")
+	Engine.time_scale=1.0
+	# Manual long press uses original input dispatch, not a direct call to the carry routine.
+	orbit.reset_view()
+	await physics_frame
+	var carry_point: Vector2=game.camera.unproject_position(pelusa.body.position+Vector3(0,0.44,0))
+	var original: Vector3=pelusa.body.position
+	var old_view: Vector3=orbit.focus
+	var drop: Vector3=life.floor.nearest_floor(Vector3(-1.7,0.06,0.0))
+	var drop_point: Vector2=game.camera.unproject_position(drop)
+	touch(0,carry_point,true)
+	await create_timer(0.55).timeout
+	check(life.held_id=="pelusa" and pelusa.state=="carried","long press picks up manual resident")
+	drag(0,drop_point,drop_point-carry_point)
+	await create_timer(0.30).timeout
+	check(pelusa.body.position.y>0.4 and orbit.focus.is_equal_approx(old_view),"carrying lifts cat and does not move camera")
+	touch(0,drop_point,false)
+	await physics_frame
+	check(life.held_id.is_empty() and pelusa.body.position.distance_to(drop)<0.25 and pelusa.body.position.x<0.0,"valid drop moves cat into other room")
+	check(life.floor.walkable(pelusa.body.position) and not orbit.tap_possible,"drop lands on navigable floor and clears camera gesture")
+	# Invalid furniture drop and multi-touch interruption must never strand the cat.
+	var safe: Vector3=pelusa.body.position
+	carry_point=game.camera.unproject_position(safe+Vector3(0,0.44,0))
+	var furniture_point: Vector2=game.camera.unproject_position(Vector3(-2.38,0.05,-1.50))
+	touch(0,carry_point,true)
+	await create_timer(0.52).timeout
+	drag(0,furniture_point,furniture_point-carry_point)
+	touch(0,furniture_point,false)
+	await physics_frame
+	check(pelusa.body.position.distance_to(safe)<0.10 and life.held_id.is_empty(),"invalid furniture drop returns resident to safe original floor")
+	touch(0,carry_point,true)
+	await create_timer(0.52).timeout
+	touch(1,center+Vector2(140,0),true)
+	touch(1,center+Vector2(140,0),false)
+	touch(0,carry_point,false)
+	await physics_frame
+	check(life.held_id.is_empty() and orbit.fingers.is_empty() and pelusa.body.position.distance_to(safe)<0.15,"second finger cancels carry safely without stuck gestures")
+	var still: Vector3=pelusa.body.position
+	Engine.time_scale=5.0
+	await create_timer(3.0).timeout
+	Engine.time_scale=1.0
+	check(pelusa.body.position.is_equal_approx(still) and pelusa.state=="idle","manual mode does not start unrequested autonomous actions")
+	# Autonomous behavior triggers from actual need; no manual care request.
+	for k in pelusa.needs: pelusa.needs[k]=90.0
+	pelusa.needs.thirst=15.0
+	pelusa.set_auto(true)
+	Engine.time_scale=5.0
+	await create_timer(13.0).timeout
+	check(pelusa.events.get("drink",0)>0 and pelusa.needs.thirst>35.0,"autonomous cat finds water, crosses doorway and drinks")
+	pelusa.stop()
+	for k in pelusa.needs: pelusa.needs[k]=90.0
+	pelusa.needs.energy=13.0
+	pelusa.remaining=0.1
+	await create_timer(11.0).timeout
+	check(pelusa.events.get("sleep",0)>0 and pelusa.needs.energy>20.0,"autonomous cat finds bed and sleeps")
+	pelusa.stop()
+	pelusa.body.position=life.floor.nearest_floor(Vector3(-1.0,0.06,0.0))
+	for k in pelusa.needs: pelusa.needs[k]=90.0
+	pelusa.needs.fun=10.0
+	pelusa.remaining=0.1
+	await create_timer(7.0).timeout
+	check(pelusa.events.get("play",0)>0 and pelusa.needs.fun>30.0,"autonomous cat chooses toy and plays")
+	pelusa.stop()
+	for k in pelusa.needs: pelusa.needs[k]=90.0
+	pelusa.needs.hygiene=10.0
+	pelusa.remaining=0.1
+	await create_timer(5.5).timeout
+	check(pelusa.events.get("groom",0)>0 and pelusa.needs.hygiene>30.0,"autonomous cat grooms")
+	Engine.time_scale=1.0
+	var rescue_point: Vector2=hud.rescue_button.get_global_rect().get_center()
+	touch(0,rescue_point,true)
+	touch(0,rescue_point,false)
+	await process_frame
+	check(life.residents.size()==2 and life.selected_id=="menta" and not hud.rescue_button.visible,"actual rescue button adds second distinct resident")
+	var menta=life.residents.get("menta")
+	if menta==null:
+		quit(1)
+		return
+	check(menta.model!=pelusa.model and menta.animation!=pelusa.animation and menta.personality!=pelusa.personality,"residents have independent models, animation players and personalities")
+	check(life.records([]).size()==2 and life.records([])[1].id=="menta","residents have stable unique saved IDs")
+	pelusa.stop(); menta.stop()
+	pelusa.body.position=life.floor.nearest_floor(Vector3(1.0,0.06,0.1))
+	menta.body.position=life.floor.nearest_floor(Vector3(1.0,0.06,0.75))
+	pelusa.needs.hunger=25.0
+	pelusa.relationship_cooldown=0.0
+	menta.relationship_cooldown=0.0
+	pelusa.remaining=5.0; menta.remaining=5.0
+	life.social_clock=0.0
+	await physics_frame
+	await physics_frame
+	check(pelusa.action=="tiff" and menta.action=="tiff" and pelusa.mood=="Annoyed" and life.relations.conflicts==1,"autonomous proximity and irritation trigger non-injurious social tiff")
+	Engine.time_scale=5.0
+	await create_timer(2.0).timeout
+	check(pelusa.action=="retreat" or pelusa.state=="idle","tiff ends and residents take space")
+	pelusa.stop(); menta.stop()
+	for brain in [pelusa,menta]:
+		brain.relationship_cooldown=0.0
+		for k in brain.needs: brain.needs[k]=85.0
+	life.relations.friendship=40.0
+	pelusa.body.position=life.floor.nearest_floor(Vector3(1.0,0.06,0.1))
+	menta.body.position=life.floor.nearest_floor(Vector3(1.0,0.06,0.75))
+	pelusa.remaining=5.0; menta.remaining=5.0
+	life.social_clock=0.0
+	await physics_frame
+	await physics_frame
+	check(pelusa.action=="social" and menta.action=="social" and life.relations.friendly_meetings>0,"autonomous content residents form positive relationship")
+	Engine.time_scale=1.0
+	menta.set_auto(false)
+	menta.feel("Loved",10.0)
+	life.select("menta")
+	life.update_ui()
+	check(not hud.manual_buttons[0].disabled and pelusa.autonomous,"mode is independent for each cat")
+	check(life.current().id=="menta" and hud.resident_name.text=="Menta","HUD displays selected resident")
+	root.size=Vector2i(844,390)
+	await process_frame
+	await process_frame
+	check(not hud.actions.get_global_rect().intersects(hud.tools.get_global_rect()) and not hud.profile.get_global_rect().intersects(hud.catalogue_button.get_global_rect()),"expanded life HUD fits mobile landscape")
+	root.size=Vector2i(1280,720)
+	await process_frame
 	var first_discovery: Dictionary = game.save_payload.catalogue.discovered.duplicate(true)
 	game.save_payload["catalogue"]["future_metadata"] = "preserve_me"
 	hud.set_hidden(true,true)
@@ -218,6 +355,9 @@ func run() -> void:
 	check(game.cat_model.is_visible_in_tree(),"cat loads after reload")
 	check(game.save_payload.catalogue.discovered == first_discovery and game.hud.catalogue_discoveries==first_discovery,"catalogue discoveries survive reload without duplication")
 	check(game.save_payload.catalogue.future_metadata=="preserve_me","catalogue migration preserves future metadata")
+	check(game.life.residents.size()==2 and game.life.residents["pelusa"].autonomous and not game.life.residents["menta"].autonomous,"both residents and individual modes persist")
+	check(game.life.selected_id=="menta" and int(game.life.relations.conflicts)==1 and int(game.life.relations.friendly_meetings)>0,"selected resident and social history persist")
+	check(game.life.residents["menta"].mood=="Loved" and game.life.residents["menta"].mood_timer>0.0,"individual emotional state survives reload")
 	game.queue_free()
 	await process_frame
 	await process_frame

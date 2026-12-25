@@ -12,6 +12,7 @@ var yaw := 48.0
 var pitch := 42.0
 var zoom := 8.1
 var ui_hit: Callable
+var cat_input: Callable
 var fingers: Dictionary = {}
 var mouse_mode := 0
 var press := Vector2.ZERO
@@ -79,6 +80,9 @@ func _notification(what: int) -> void:
 func _input(event: InputEvent) -> void:
 	# Godot emulates mouse events for touch GUI buttons. Never feed those into orbit.
 	if event is InputEventMouse and event.device == InputEvent.DEVICE_ID_EMULATION:
+		return
+	if cat_input.is_valid() and bool(cat_input.call(event)):
+		get_viewport().set_input_as_handled()
 		return
 	if event is InputEventScreenTouch:
 		if event.pressed:

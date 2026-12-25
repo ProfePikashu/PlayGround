@@ -1,7 +1,7 @@
 extends Node3D
 
 const SAVE_PATH := "user://whiskerwood_native_save_v1.json"
-const CAT_SCENE := preload("res://assets/models/cat/pelusa.glb")
+const LIFE_SCRIPT := preload("res://scripts/shelter_life.gd")
 const FURNITURE_SCENE := preload("res://assets/models/shelter/furnishings.glb")
 var cat_hunger := 68.0
 var cat_affection := 54.0
@@ -13,7 +13,7 @@ var ui_scale := 1.0
 var hud_hidden := false
 var cat_model: Node3D
 var cat_animation: AnimationPlayer
-var cat_tween: Tween
+var life
 var save_payload: Dictionary = {}
 var walls: Dictionary = {}
 var queued_tap := Vector2.INF
@@ -37,13 +37,28 @@ func _ready() -> void:
 	hud.feed_requested.connect(_on_feed_pressed)
 	hud.pet_requested.connect(_on_pet_pressed)
 	hud.settings_changed.connect(change_setting)
+	hud.modal_opened.connect(func():
+		if life != null: life.cancel_pointer()
+		orbit.fingers.clear()
+		orbit.mouse_mode=0
+		orbit.tap_possible=false
+		queued_tap=Vector2.INF)
 	hud.catalogue_opened.connect(func():
 		orbit.fingers.clear()
 		orbit.mouse_mode = 0
 		orbit.tap_possible = false
 		queued_tap = Vector2.INF)
-	hud.hidden_changed.connect(func(value: bool): hud_hidden = value; save_game())
+	hud.hidden_changed.connect(func(value: bool):
+		hud_hidden = value
+		if life != null: life.cancel_pointer()
+		save_game())
 	load_save()
+	life = LIFE_SCRIPT.new()
+	life.name = "ShelterLife"
+	add_child(life)
+	life.initialize(self,save_payload.get("cats",[]),save_payload.get("simulation",{}))
+	cat_model = life.residents["pelusa"].model
+	cat_animation = life.residents["pelusa"].animation
 	orbit.apply_view()
 	refresh_hud()
 	setup_catalogue()
@@ -130,7 +145,6 @@ func build_world() -> void:
 	$Shelter.add_child(furnishings)
 	make_outdoor_garden()
 	bowl.position = Vector3(2.2,0.12,0.9)
-	make_cat()
 	make_bowl(bowl)
 
 func update_cutaway() -> void:
@@ -194,53 +208,6 @@ func make_bowl(target: Node3D) -> void:
 
 
 
-func make_cat() -> void:
-	cat_model = CAT_SCENE.instantiate() as Node3D
-	var visual: Node3D = cat.get_node("CatVisual")
-	visual.add_child(cat_model)
-	# The supplied GLB contains LOD0 and LOD1 at the same position. Render only LOD0.
-	var bounds := AABB()
-	var have_bounds := false
-	for item in cat_model.find_children("*","MeshInstance3D",true,false):
-		var mesh := item as MeshInstance3D
-		if str(mesh.name).to_lower().contains("lod1"):
-			mesh.hide()
-			continue
-		var local_bounds := cat_model.global_transform.affine_inverse() * mesh.global_transform * mesh.get_aabb()
-		bounds = bounds.merge(local_bounds) if have_bounds else local_bounds
-		have_bounds = true
-	if not have_bounds or bounds.size.y < 0.01:
-		push_error("Pelusa GLB contains no usable visual mesh")
-		return
-	var model_scale := 0.88 / bounds.size.y
-	cat_model.scale = Vector3.ONE * model_scale
-	cat_model.position = -Vector3(bounds.get_center().x,bounds.position.y,bounds.get_center().z)*model_scale
-	cat.rotation_degrees.y = 25.0
-	var players := cat_model.find_children("*","AnimationPlayer",true,false)
-	if not players.is_empty():
-		cat_animation = players[0] as AnimationPlayer
-		play_cat("idle",true)
-	var area := Area3D.new()
-	area.name = "CatPicking"
-	area.collision_layer = 2
-	area.collision_mask = 0
-	var collider := CollisionShape3D.new()
-	var shape := BoxShape3D.new()
-	shape.size = Vector3(0.90,0.95,1.00)
-	collider.shape = shape
-	collider.position.y = 0.46
-	area.add_child(collider)
-	cat.add_child(area)
-
-func play_cat(clip: String, loop := false) -> void:
-	if cat_animation == null:
-		return
-	for name in cat_animation.get_animation_list():
-		if str(name).get_file().to_lower() == clip:
-			cat_animation.get_animation(name).loop_mode = Animation.LOOP_LINEAR if loop else Animation.LOOP_NONE
-			cat_animation.play(name,0.12)
-			return
-
 func setup_audio() -> void:
 	var ambience := AudioStreamPlayer.new()
 	ambience.name = "Ambience"
@@ -277,6 +244,11 @@ func play_effect(pitch := 1.0) -> void:
 	effects.stream = stream
 	effects.play()
 
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_APPLICATION_FOCUS_OUT and life != null:
+		life.cancel_pointer()
+		save_game()
+
 func _physics_process(_delta: float) -> void:
 	if queued_tap == Vector2.INF:
 		return
@@ -286,39 +258,24 @@ func _physics_process(_delta: float) -> void:
 	var query := PhysicsRayQueryParameters3D.create(start,start+camera.project_ray_normal(point)*100.0,2)
 	query.collide_with_areas = true
 	query.collide_with_bodies = false
-	if not get_world_3d().direct_space_state.intersect_ray(query).is_empty():
-		hud.message("Pelusa")
-		play_effect(1.1)
+	var hit := get_world_3d().direct_space_state.intersect_ray(query)
+	if not hit.is_empty() and life != null:
+		var collider: Object = hit.collider
+		var id: String = str(collider.get_meta("resident_id",""))
+		if life.residents.has(id):
+			life.select(id)
+			hud.message(life.current().display_name)
+			play_effect(1.1)
 
 func _on_feed_pressed() -> void:
-	if cat_tween and cat_tween.is_running():
-		return
-	cat_hunger = minf(100.0,cat_hunger+25.0)
-	cat_affection = minf(100.0,cat_affection+5.0)
-	refresh_hud()
-	hud.message("Pelusa is having a snack!")
-	play_effect(1.12)
-	var target := Vector3(bowl.position.x-0.65,cat.position.y,bowl.position.z)
-	var direction := target-cat.position
-	if direction.length()>0.05:
-		cat.rotation.y = atan2(direction.x,direction.z)
-	play_cat("walk",true)
-	cat_tween = create_tween()
-	cat_tween.tween_property(cat,"position",target,maxf(0.2,direction.length()/1.4))
-	cat_tween.tween_callback(func(): play_cat("eat",true))
-	cat_tween.tween_interval(2.0)
-	cat_tween.tween_callback(func(): play_cat("idle",true))
-	save_game()
+	if life != null: life.manual_action("eat")
 
 func _on_pet_pressed() -> void:
-	cat_affection = minf(100.0,cat_affection+4.0)
-	refresh_hud()
-	hud.message("Pelusa feels loved!")
-	play_effect(0.9)
-	save_game()
+	if life != null: life.manual_action("pet")
 
 func refresh_hud() -> void:
-	hud.update_needs(cat_hunger,cat_affection)
+	if life != null: life.update_ui()
+	else: hud.update_needs(cat_hunger,cat_affection)
 	hud.prefs = {"master":master_volume,"music":music_volume,"effects":effects_volume,"opacity":hud_opacity,"scale":ui_scale}
 	hud.set_preferences(hud_opacity,ui_scale)
 	hud.set_hidden(hud_hidden)
@@ -336,14 +293,10 @@ func change_setting(key: String, value: float) -> void:
 	save_game()
 
 func save_game() -> void:
-	var cats = save_payload.get("cats",[])
-	if not cats is Array:
-		cats = []
-	if cats.is_empty() or not cats[0] is Dictionary:
-		cats = [{"name":"Pelusa"}]
-	cats[0].merge({"name":"Pelusa","hunger":cat_hunger,"affection":cat_affection},true)
+	if life != null:
+		save_payload["cats"] = life.records(save_payload.get("cats",[]))
+		save_payload["simulation"] = life.simulation_record(save_payload.get("simulation",{}))
 	save_payload["version"] = 2
-	save_payload["cats"] = cats
 	var settings = save_payload.get("settings",{})
 	if not settings is Dictionary:
 		settings = {}

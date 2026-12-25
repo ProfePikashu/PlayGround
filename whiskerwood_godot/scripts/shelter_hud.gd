@@ -8,6 +8,23 @@ signal rotate_requested(degrees: float)
 signal zoom_requested(multiplier: float)
 signal reset_requested
 signal catalogue_opened
+signal modal_opened
+signal mode_requested
+signal next_cat_requested
+signal rescue_requested
+signal activity_requested(kind: String)
+var resident_name: Label
+var resident_mood: Label
+var resident_activity: Label
+var relationship_label: Label
+var mode_button: Button
+var next_cat_button: Button
+var rescue_button: Button
+var portrait: TextureRect
+var need_bars: Dictionary = {}
+var manual_buttons: Array[Button] = []
+var last_resident := ""
+var last_mode := ""
 
 const CATALOGUE_SCRIPT := preload("res://scripts/feline_catalogue.gd")
 var catalogue_button: Button
@@ -44,6 +61,11 @@ const ICONS := {
 	"minus": '<circle cx="21" cy="21" r="15" fill="#b5cba6"/><path d="M32 32l12 12M14 21h14"/>',
 	"home": '<path d="M5 24L24 6l19 18M10 21v21h28V21M20 42V29h8v13" fill="#dfbd8a"/>',
 	"book": '<path d="M3 10Q14 6 24 14Q34 6 45 10V39Q34 34 24 42Q14 34 3 39Z" fill="#e8c998"/><path d="M24 14V42M8 18l10 2m-10 5 10 2m12-7 10-2m-10 9 10-2"/>',
+	"water": '<path d="M24 3C17 14 10 22 10 30a14 14 0 0028 0C38 22 31 14 24 3Z" fill="#a3c9dc"/><path d="M16 30q0 6 6 8" stroke="#fff5e5"/>',
+	"sleep": '<path d="M32 5A19 19 0 1010 34 19 19 0 0039 37 19 19 0 0132 5Z" fill="#efd69f"/><path d="M38 5v10m-5-5h10"/>',
+	"play": '<circle cx="24" cy="25" r="16" fill="#d9a1b4"/><path d="M10 20q15-12 29 3M10 28q15-12 29 3M17 10q10 7 18 26M31 10q-14 16-10 30"/>',
+	"rescue": '<path d="M5 24L24 6l19 18M10 21v21h28V21" fill="#c8dcbf"/><path d="M24 36l-8-8q-5-8 3-8 3 0 5 4 2-4 5-4 8 0 3 8z" fill="#e6a1a6"/>',
+	"paw": '<ellipse cx="24" cy="31" rx="12" ry="9" fill="#dca980"/><circle cx="10" cy="17" r="5" fill="#dca980"/><circle cx="20" cy="9" r="5" fill="#dca980"/><circle cx="31" cy="10" r="5" fill="#dca980"/><circle cx="39" cy="19" r="5" fill="#dca980"/>',
 	"close": '<path d="M10 10l28 28M38 10L10 38"/>'
 }
 
@@ -114,7 +136,7 @@ func _ready() -> void:
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 12)
 	profile.add_child(row)
-	var portrait := TextureRect.new()
+	portrait = TextureRect.new()
 	portrait.texture = texture("cat")
 	portrait.custom_minimum_size = Vector2(72,72)
 	portrait.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
@@ -123,9 +145,40 @@ func _ready() -> void:
 	row.add_child(portrait)
 	var stats := VBoxContainer.new()
 	row.add_child(stats)
-	stats.add_child(label("Pelusa", 27))
-	hunger_bar = meter(stats, "Food", Color("#d69c60"))
-	affection_bar = meter(stats, "Love", Color("#d9879a"))
+	resident_name = label("Pelusa",27)
+	stats.add_child(resident_name)
+	resident_mood = label("Curious",19)
+	stats.add_child(resident_mood)
+	resident_activity = label("Relaxing",17)
+	stats.add_child(resident_activity)
+	var body := VBoxContainer.new()
+	body.add_theme_constant_override("separation",5)
+	var profile_box := VBoxContainer.new()
+	profile.remove_child(row)
+	profile.add_child(profile_box)
+	profile_box.add_child(row)
+	profile_box.add_child(body)
+	var meter_grid := GridContainer.new()
+	meter_grid.columns=2
+	meter_grid.add_theme_constant_override("h_separation",10)
+	body.add_child(meter_grid)
+	for item in [["hunger","Food","#d69c60"],["thirst","Water","#80afc5"],["energy","Rest","#abb0d5"],["hygiene","Clean","#92bcb0"],["affection","Love","#d9879a"],["fun","Play","#ddb575"],["wellbeing","Mood","#83b18a"]]:
+		var col := VBoxContainer.new()
+		meter_grid.add_child(col)
+		need_bars[item[0]]=meter(col,item[1],Color(item[2]),96,15)
+	hunger_bar = need_bars.hunger
+	affection_bar = need_bars.affection
+	var selector := HBoxContainer.new()
+	selector.add_theme_constant_override("separation",8)
+	body.add_child(selector)
+	mode_button = small_button("Autonomous",func():mode_requested.emit(),Color("#cde2bc"))
+	mode_button.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+	selector.add_child(mode_button)
+	next_cat_button = small_button("Next cat",func():next_cat_requested.emit(),CREAM)
+	selector.add_child(next_cat_button)
+	relationship_label = label("",16)
+	body.add_child(relationship_label)
+	relationship_label.hide()
 
 	tools = card(content)
 	var tool_row := HBoxContainer.new()
@@ -140,9 +193,14 @@ func _ready() -> void:
 	var action_row := HBoxContainer.new()
 	action_row.add_theme_constant_override("separation", 8)
 	actions.add_child(action_row)
-	action_row.add_child(button("feed", "Feed", func(): feed_requested.emit(), Color("#d4e3bd"), true))
-	action_row.add_child(button("pet", "Pet", func(): pet_requested.emit(), Color("#f2c9c5"), true))
+	for item in [["feed","Feed","eat","#d4e3bd"],["water","Drink","drink","#d5e8ef"],["sleep","Rest","sleep","#e2daf0"],["play","Play","play","#ecd4e1"],["pet","Pet","pet","#f2c9c5"]]:
+		var kind: String = item[2]
+		var action_button := button(item[0],item[1],func():activity_requested.emit(kind),Color(item[3]),true)
+		action_row.add_child(action_button)
+		manual_buttons.append(action_button)
 	action_row.add_child(button("gear", "Settings", func(): open_settings(), CREAM, true))
+	rescue_button = button("rescue","Rescue",func():rescue_requested.emit(),Color("#d0e4c3"),true)
+	content.add_child(rescue_button)
 
 	catalogue_button = button("book","Catalogue",open_catalogue,Color("#e8d6ac"),true)
 	content.add_child(catalogue_button)
@@ -157,18 +215,18 @@ func _ready() -> void:
 	feedback.add_theme_constant_override("shadow_offset_y", 2)
 	feedback.hide()
 	content.add_child(feedback)
-	controls = [profile,tools,actions,eye,catalogue_button]
+	controls = [profile,tools,actions,eye,catalogue_button,rescue_button]
 	get_viewport().size_changed.connect(layout)
 	layout()
 
-func meter(parent: VBoxContainer, title: String, color: Color) -> ProgressBar:
+func meter(parent: VBoxContainer, title: String, color: Color, bar_width := 118, font_size := 18) -> ProgressBar:
 	var row := HBoxContainer.new()
 	parent.add_child(row)
-	var l := label(title,18)
+	var l := label(title,font_size)
 	l.custom_minimum_size.x = 44
 	row.add_child(l)
 	var bar := ProgressBar.new()
-	bar.custom_minimum_size = Vector2(118,16)
+	bar.custom_minimum_size = Vector2(bar_width,14)
 	bar.show_percentage = false
 	bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var track := style(Color("#e8d9c5"),8)
@@ -182,12 +240,13 @@ func meter(parent: VBoxContainer, title: String, color: Color) -> ProgressBar:
 
 func layout() -> void:
 	var screen := get_viewport().get_visible_rect().size
-	for p in [profile,tools,actions,eye,catalogue_button]:
+	for p in [profile,tools,actions,eye,catalogue_button,rescue_button]:
 		p.scale = Vector2.ONE * ui_scale
 		p.reset_size()
 	profile.position = Vector2(20,20)
 	eye.position = Vector2(screen.x - eye.size.x * ui_scale - 20,20)
 	catalogue_button.position = Vector2(eye.position.x - catalogue_button.size.x * ui_scale - 12,20)
+	rescue_button.position = Vector2(catalogue_button.position.x-rescue_button.size.x*ui_scale-12,20)
 	tools.position = Vector2(20,screen.y - tools.size.y * ui_scale - 20)
 	actions.position = screen - actions.size * ui_scale - Vector2(20,20)
 	feedback.position = Vector2(0,screen.y - 164)
@@ -224,6 +283,48 @@ func set_preferences(new_opacity: float, new_scale: float) -> void:
 	content.modulate.a = opacity
 	layout()
 
+func small_button(title: String, handler: Callable, tint: Color) -> Button:
+	var b := Button.new()
+	b.text=title
+	b.custom_minimum_size=Vector2(108,48)
+	b.add_theme_font_size_override("font_size",18)
+	b.add_theme_color_override("font_color",INK)
+	b.add_theme_color_override("font_hover_color",INK)
+	b.add_theme_color_override("font_pressed_color",INK)
+	b.add_theme_stylebox_override("normal",style(tint,13))
+	b.add_theme_stylebox_override("hover",style(tint.lightened(0.1),13))
+	b.add_theme_stylebox_override("pressed",style(tint.darkened(0.08),13))
+	b.focus_mode=Control.FOCUS_NONE
+	b.pressed.connect(handler)
+	return b
+
+func update_resident(brain, count: int, relations: Dictionary) -> void:
+	if brain==null: return
+	resident_name.text=brain.display_name
+	resident_mood.text=brain.mood+" · "+brain.personality.get_slice(" · ",0)
+	resident_activity.text=brain.activity_label()
+	for key in need_bars:
+		need_bars[key].value=float(brain.needs[key])
+	mode_button.text="Autonomous" if brain.autonomous else "Manual"
+	if mode_button.text!=last_mode:
+		var tint := Color("#cde2bc") if brain.autonomous else Color("#e7c9a4")
+		mode_button.add_theme_stylebox_override("normal",style(tint,13))
+		mode_button.add_theme_stylebox_override("hover",style(tint.lightened(0.1),13))
+		mode_button.add_theme_stylebox_override("pressed",style(tint.darkened(0.08),13))
+		last_mode=mode_button.text
+	mode_button.tooltip_text="Tap to switch to manual care" if brain.autonomous else "Tap to enable independent behavior. Hold a cat to carry."
+	if last_resident!=brain.id:
+		portrait.modulate=Color.WHITE if brain.id=="pelusa" else Color("#b1b8d2")
+		last_resident=brain.id
+	next_cat_button.visible=count>1
+	rescue_button.visible=count<2
+	relationship_label.visible=count>1
+	relationship_label.text="Bond: "+str(roundi(float(relations.get("friendship",0))))
+	for button_item in manual_buttons:
+		button_item.disabled=brain.autonomous
+		button_item.tooltip_text="Switch "+brain.display_name+" to Manual" if brain.autonomous else button_item.text
+		button_item.modulate=Color(1,1,1,0.58) if brain.autonomous else Color.WHITE
+
 func update_needs(food: float, love: float) -> void:
 	hunger_bar.value = food
 	affection_bar.value = love
@@ -254,12 +355,14 @@ func open_catalogue() -> void:
 		add_child(catalogue)
 	catalogue.show_catalogue(catalogue_discoveries)
 	catalogue_opened.emit()
+	modal_opened.emit()
 
 func open_settings() -> void:
 	if is_instance_valid(catalogue) and catalogue.is_open:
 		catalogue.close_catalogue()
 	if is_instance_valid(settings):
 		return
+	modal_opened.emit()
 	settings = card(self)
 	settings.custom_minimum_size = Vector2(450,0)
 	var box := VBoxContainer.new()

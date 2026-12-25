@@ -3,9 +3,15 @@ import { createServer } from 'node:http';
 import { createReadStream, mkdirSync, readFileSync, realpathSync, renameSync, statSync, writeFileSync } from 'node:fs';
 import { resolve, extname, join, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { sourceFingerprint } from './source-fingerprint.mjs';
 
 const project = realpathSync(fileURLToPath(new URL('../', import.meta.url)));
-const output = realpathSync(join(project, 'whiskerwood_godot/build/web'));
+const expected = join(project, 'whiskerwood_godot/build/web');
+let output;
+try { output = realpathSync(expected); } catch { throw new Error('No fresh Web export. Run bash build.sh first.'); }
+let stamp;
+try { stamp = readFileSync(join(output,'source.sha256'),'utf8').trim(); } catch { throw new Error('Missing build fingerprint; run bash build.sh.'); }
+if (stamp !== sourceFingerprint()) throw new Error('Web export is stale. Run bash build.sh; do not publish it.');
 if (!output.startsWith(project + sep)) throw new Error('Export must be inside the project');
 for (const name of ['index.html', 'index.js', 'index.wasm', 'index.pck']) {
   if (!statSync(join(output,name)).isFile() || statSync(join(output,name)).size === 0)

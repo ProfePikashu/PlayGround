@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+  <meta name="theme-color" content="#f6f1e7" />
+  <title>Whiskerwood — Cat Sanctuary</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Nunito:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand"><div class="brand-mark">🐾</div><div><div class="brand-name">whiskerwood</div><div class="brand-sub" data-i18n="brandSub">A little place to land</div></div></div>
+      <div class="top-center"><div class="season-pill"><span class="sun-icon">☀</span><span id="seasonLabel">SPRING · DAY 1</span></div><div class="weather">☁ <span id="weatherLabel">Soft clouds</span></div></div>
+      <div class="top-actions"><button class="icon-btn" id="soundBtn" title="Sound">♫</button><button class="lang-btn" id="langBtn">ES</button><button class="avatar-btn" title="Sanctuary manager">M</button></div>
+    </header>
+    <main class="layout">
+      <section class="world-column">
+        <div class="world-toolbar"><div class="location-title"><span class="location-pin">⌖</span><div><h1 data-i18n="sanctuary">The Sanctuary</h1><p id="welcomeLine">A new day is waiting to bloom.</p></div></div><div class="world-controls"><button id="zoomOut" class="round-control" aria-label="Zoom out">−</button><span id="zoomText">100%</span><button id="zoomIn" class="round-control" aria-label="Zoom in">+</button><button id="homeView" class="round-control" aria-label="Center view">⌂</button></div></div>
+          <div class="world-frame"><canvas id="world" aria-label="Isometric sanctuary"></canvas><div class="world-hud"><div class="hud-chip"><span>🌿</span><span id="moodSummary">Peaceful</span></div><div class="hud-chip cat-count-chip"><span>🐈</span><span id="catCount">1 resident</span></div></div><div id="toast" class="toast"></div><div class="canvas-tip" data-i18n="canvasTip">Tap a cat or a building to take a closer look</div></div>
+          <div class="quick-stats"><div class="quick-stat"><span class="stat-icon green">♥</span><span><b id="wellbeingStat">84%</b><small data-i18n="wellbeing">Wellbeing</small></span></div><div class="quick-stat"><span class="stat-icon peach">⌂</span><span><b id="capacityStat">1 / 4</b><small data-i18n="capacity">Sanctuary capacity</small></span></div><div class="quick-stat"><span class="stat-icon yellow">✦</span><span><b id="reputationStat">0</b><small data-i18n="reputation">Community trust</small></span></div><button class="journal-link" id="journalBtn">📖 <span data-i18n="journal">Open journal</span><span>↗</span></button></div>
+        <section class="bottom-panel"><div class="panel-heading"><div><div class="eyebrow" data-i18n="dailyRhythm">DAILY RHYTHM</div><h2 data-i18n="littleMoments">Little moments, big difference.</h2></div><button class="text-link" id="careAllBtn" data-i18n="careAll">Care for all →</button></div><div class="care-cards" id="careCards"></div></section>
+      </section>
+      <aside class="side-column">
+        <div class="resource-strip"><div class="resource"><span class="coin">✿</span><span><b id="coins">120</b><small data-i18n="sanctuaryFunds">sanctuary funds</small></span><button id="fundsInfo" class="tiny-info">i</button></div><button class="advance-btn" id="advanceBtn"><span>☀</span><span data-i18n="nextDay">Next day</span><span>→</span></button></div>
+        <section class="side-section residents-section"><div class="section-head"><div><div class="eyebrow" data-i18n="yourFamily">YOUR FAMILY</div><h2 data-i18n="residents">Residents</h2></div><span class="count-badge" id="residentCount">1</span></div><div id="residentList" class="resident-list"></div><button class="rescue-btn" id="rescueBtn"><span class="rescue-plus">＋</span><span><b data-i18n="rescueCat">Rescue a cat</b><small data-i18n="rescueHint">A new friend needs you</small></span><span class="rescue-arrow">↗</span></button></section>
+        <section class="side-section goals-section"><div class="section-head"><div><div class="eyebrow" data-i18n="growingTogether">GROWING TOGETHER</div><h2 data-i18n="nextSteps">Your next steps</h2></div><span class="sparkle">✧</span></div><div id="goalsList" class="goals-list"></div></section>
+        <section class="side-section build-section"><div class="section-head"><div><div class="eyebrow" data-i18n="makeRoom">MAKE ROOM FOR MORE</div><h2 data-i18n="sanctuary">Sanctuary</h2></div><button class="text-link" id="buildOpen">Build ↗</button></div><div class="facility-row"><div class="facility-icon">🧺</div><div class="facility-copy"><b data-i18n="cozyNook">Cozy nook</b><small data-i18n="starterFacility">A soft spot to settle in</small></div><span class="facility-level">Lv. 1</span></div><div class="facility-row locked"><div class="facility-icon">🏥</div><div class="facility-copy"><b data-i18n="clinic">Quiet clinic</b><small data-i18n="unlockAt">Unlock at 3 residents</small></div><span class="lock-icon">🔒</span></div><button class="expand-link" id="facilitiesBtn" data-i18n="allFacilities">Explore all facilities →</button></section>
+        <footer class="side-footer"><span>made with care</span><span>♡</span><span id="saveStatus">Saved just now</span></footer>
+      </aside>
+    </main>
+  </div>
+  <div class="modal-backdrop" id="modalBackdrop"><div class="modal" id="modal"><button class="modal-close" id="modalClose">×</button><div id="modalContent"></div></div></div>
+  <script src="game.js"></script>
+</body>
+</html>

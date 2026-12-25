@@ -1,10 +1,10 @@
 # WHISKERWOOD — Cat Sanctuary: mandatory project instructions
 
-Status: owner-directed master specification, updated 2026-12-25 after the genuine Godot Web preview opened successfully.
+Status: owner-directed master specification, updated 2026-12-25 after the latest HUD review and approval to advance to the first genuine art-and-navigation vertical slice.
 
-**CURRENT ACTIVE MILESTONE: UI/HUD reconstruction first.** The 3D engine and cleaned preview architecture are accepted as a technical foundation. The current HUD and placeholder art are not approved. Do not start downloading or integrating 3D asset packs, expanding rooms, or implementing new gameplay features until the new HUD is visually approved. Preserve the working Godot world during this milestone.
+**CURRENT ACTIVE MILESTONE: 10A–10B, navigation + true game HUD + first imported 3D art slice.** The 3D engine and clean preview are accepted as a technical foundation. The updated HUD is an improvement but remains visually and functionally unapproved. The owner has now authorized the next integrated iteration: (1) fix actual touch/camera and world selection, (2) finish an intuitive illustrated HUD with a real eye toggle and truthful state, (3) replace primitive placeholder art in one furnished room and one animated cat with curated compatible original or properly licensed models. Keep each step runnable; do not create new unrelated mechanics or download an entire asset collection. The former instruction to defer all model imports until a separate HUD approval is superseded for this limited first-room-and-cat slice. No paid assets, billing, destructive operations, or wider scope are authorized.
 
-This file is the single authoritative master design brief, implementation roadmap, audit history, and operational guidance for all subsequent sessions. Update this same file on main when the owner authorizes new decisions; do not create a new Markdown brief for each iteration. Any historical CLEANUP.md is retained only as a historical record, not a competing specification. Fetch the latest origin/main:Agents.md at the beginning of each session and after context compaction. Earlier instructions about traditional pixel art, portrait-first mobile web layouts, and the rejected HTML prototype are superseded.
+This file is the single authoritative master design brief, implementation roadmap, audit history, and operational guidance for all subsequent sessions. Update this same file on main when the owner authorizes new decisions; do not create a new Markdown brief for each iteration. Any historical CLEANUP.md is retained only as a historical record, not a competing specification. Fetch the latest origin/main:Agents.md at the beginning of each session and after context compaction. Run git fetch origin main and read git show origin/main:Agents.md, checking the latest main commit; an old local copy may not reflect current decisions. The published checkpoint 8844603 still carried the older 13512-byte master (blob af110f3), even though main had advanced. Keep the worktree copy synchronized with the verified main version only after checking for any local edits; never force-reset, overwrite divergent unsaved work, or replace the source tree with main. Continue from the latest valid working Godot checkpoint, not the recovery snapshot. Earlier instructions about traditional pixel art, portrait-first mobile web layouts, and the rejected HTML prototype are superseded.
 
 ## 1. Non-negotiable scope
 
@@ -57,7 +57,7 @@ Preserve Pelusita as a hidden Easter egg with a unique original appearance, auth
 
 ### 6.1 Mandatory next task — completely redesign the in-game HUD
 
-The owner has rejected the current Godot interface in the latest visible preview: generic dark gray rectangular panels, tiny almost invisible text, oversized empty controls, hardcoded numbers and unintuitive text-only FEED/HIDE buttons. Do not recolor those panels and report success. Replace them with a coherent, polished, original mobile game interface while leaving the working 3D environment intact.
+The first Godot interface was rejected: generic dark gray panels, almost invisible labels, hardcoded numbers and text-only FEED/HIDE. The owner acknowledges the later visual improvement but rejects the navigation and primitive appearance of the current game. The latest source checkpoint 8844603 changes panel styling but still constructs the cat portrait as the word "cat", the action icons as F/P, the tools as S/-- and restoration as "Show HUD". These are placeholders, not illustrated intuitive buttons. Do not merely recolor panels or add letters, text glyphs and geometric badges and report success. Use real original/appropriately licensed icon textures, clear touch targets and a coherent game UI, preserving the working renderer and gameplay while allowing the approved first-room/cat art upgrade.
 
 Visual direction:
 - Create a dedicated cozy sanctuary UI theme: warm ivory/cream surfaces, deep forest/sage accents, honey/gold reward accents, gentle peach or lilac secondary accents, readable dark text, clearly visible key icons, delicate borders, subtle depth, and soft but defined shadows. This palette is a suggested starting point, not a restriction on an improved original theme.
@@ -99,13 +99,19 @@ Persist actual settings and reapply them on reload including hidden state and sa
 
 Separate the HUD into reusable scene(s), a Theme and an interface controller rather than adding all new UI into the already monolithic main.gd. Keep game state, save handling, camera and world rendering independent from HUD signals. Do not reconstruct the entire world or introduce unrelated refactors. Preserve the working export and existing save format with safe versioning.
 
-Fix the two related technical blockers identified during source review:
-- Correct the incorrect mobile orientation setting from window/handheld/orientation=1 (portrait) to landscape 0 in project.godot. The Web preview appearing horizontal is not proof of correct native orientation.
-- Repair the orthographic zoom: bind wheel and two-finger pinch to a bounded Camera3D.size change, not just camera distance. Prevent GUI touches from triggering drag/feeding or competing tweens. Test mouse and mobile touch independently.
+Fix the technical blockers identified during source review:
+- Correct the still-incorrect mobile orientation setting from window/handheld/orientation=1 (portrait) to landscape 0 in project.godot. The Web preview appearing horizontal is not proof of correct native orientation.
+- Repair the orthographic zoom: bind wheel and two-finger pinch to a bounded Camera3D.size change, not just camera distance; zoom around the current center/focal area and respect world bounds.
+- Use screen-to-world drag in the camera's horizontal right/forward basis (or ground-plane ray intersections) rather than subtracting raw screen x/y from global x/z. Moving a finger to the right must move the view consistently in screen space regardless of camera angle. Normalize sensibility to viewport size and zoom. Use one smoothed target/interpolation update, not a new tween on each drag event. Camera orientation and focus must stay stable.
+- Make world input respect UI input: use unhandled input or an explicit gesture/router state that excludes consumed GUI touches; suppress duplicate emulated mouse/touch sequences; track touch IDs; handle cancel/release and transition from two fingers to one without jumping or treating pinch/drag as click. No hidden UI intercepts pan.
+- Add world selection through camera ray picking/collision layers. Distinguish a short stationary tap from dragging/pinching. Tap a cat to select and show a small action panel; tap a room to show its relevant actions; tap empty space to dismiss. Double-tap a cat to focus smoothly. A discreet illustrated home/center button returns to the overview. Add only working controls or clearly locked/unavailable actions.
+- The eye control is a real open/closed eye icon, not "--", "S" or "Show HUD". Keep exactly one persistent independent control at the same safe corner, unaffected by HUD opacity or visibility; use a single visibility state to restore correctly on reload.
+- Bind stat meters to explicit node references/signals and real persistent state. The existing position-based Fill search and hardcoded level/currency fake data must not remain. Replace the Pet text-only toast with a truthful existing interaction or disable it pending implementation. Retain feeding/save compatibility.
+- Test mouse, single touch, multi-touch, GUI controls, orientation configuration, zoom, focus and repeated HUD restoration independently.
 
 ### 6.6 HUD-specific acceptance gate
 
-Before proceeding to 3D asset imports or other milestones, deliver actual fresh Godot screenshots and interaction evidence:
+Validate the navigation and HUD implementation before integrating the first room/cat assets. No separate owner approval is required between these two technical steps of the now-authorized limited iteration, but do not claim acceptance until the integrated result is reviewed. Produce actual fresh Godot screenshots and interaction evidence:
 1. 1920x1080 landscape screenshot, normal HUD visible and legible, with the current world preserved.
 2. 844x390 landscape or equivalent wide-phone screenshot showing buttons, status and safe areas without overlaps or unreadable text.
 3. Same scene with HUD hidden and only the discreet eye restoration control visible.
@@ -113,7 +119,7 @@ Before proceeding to 3D asset imports or other milestones, deliver actual fresh 
 5. Repeated hide/show cycles, reload in observation mode, restoration with opacity reduced, touch hit testing, actual feeding state update, zoom/pan, and settings persistence verified.
 6. Re-export the Godot Web build, verify it is the actual new UI (not a stale screenshot or export), and inspect images before claiming completion.
 
-Stop after this HUD milestone and present the evidence for owner approval. The later detailed art and gameplay milestones remain valid but are deferred. Do not use the old viewport screenshot as proof.
+After the technical HUD/navigation checks pass, proceed directly to the limited imported-art slice in 10B. Present combined evidence for owner approval before expanding additional rooms or mechanics. Do not use the old viewport screenshot as proof.
 
 ## 7. Real audio and persistent settings
 
@@ -148,11 +154,29 @@ Verify the latest worktree before migration. Do not assume a visible button, pla
 
 Preserve the legacy whiskerwoodSave localStorage data via a versioned, non-destructive migration or a documented import path into the native save system. Test old saves, new saves, save reload, and no accidental reset of money, XP, cats, inventory, upgrades, or settings.
 
-## 10. Milestone sequence — HUD first, then full playable visual vertical slice
+## 10. Milestone sequence — working navigation, genuine art and interface
 
-**10A (active now):** complete section 6's HUD-only reconstruction and related landscape/zoom fixes; verify new export and obtain owner approval. Keep the existing 3D scene stable. Do not acquire or import new 3D models yet.
+**10A (active first):** finish section 6 with true illustrated icons, an intuitive touch/camera input router, world selection/focus, real orthographic zoom, persistent eye toggle, responsive native HUD, truthful state and native landscape configuration. Verify the current scene and Web export before changing 3D art. Do not create another cosmetic pass.
 
-**10B (deferred until HUD approval):** prioritize detailed visual quality and working core interactions BEFORE adding more advanced gameplay. Deliver actual playable content, not another planning report or cosmetic CSS patch:
+**10B (authorized next, immediately after 10A technical checks):** implement the first genuinely art-directed 3D slice, using selected licensed free assets and original customization. Deliver one furnished starter room (with a second distinct existing space visible if practical) and one correctly scaled, detailed, animated cat. Do not claim the primitive sphere cat, box furniture or geometric badges are final graphics. Keep original room composition; do not recreate the reference game's proprietary elements.
+
+### Required rendering and asset pipeline for 10B
+
+- Choose a coherent, cozy stylized 3D aesthetic: detailed but optimized meshes, rounded/bevelled silhouettes, well-defined materials and contrasting palette, readable flooring, wall thickness, windows and trim oriented correctly, uncluttered details, warm balanced lighting and legible shadows. Avoid blown-out exposure, excessively pale surfaces, giant cats, and bare background extending around a tiny shelter.
+- Import only a small curated set from the free candidate sources in section 10C (or create original licensed assets). Start with one rigged cat, a bed, scratching post, feeding/water bowls, a reception desk/shelf and a few props. Prefer GLB/glTF for direct import; convert FBX/Blend when appropriate. Verify actual license and record source/author/license/changes/attribution; don't import incompatible or unknown licenses. Do not commit large unused packs, purchase assets or download from unofficial mirrors.
+- Use a consistent meter-based scale and pivots: size the cat plausibly relative to rooms, doors, furniture and bowls. Use consistent UV/material palette and textures; select lightweight LODs, sensible texture resolutions, reusable shared materials, and optimize repeated instances for Android. Avoid making every prop a separate heavyweight texture set.
+- Author reusable PackedScene room modules and cat scenes; place objects inside actual scene hierarchy, retain stable gameplay interaction anchors and navigation/collision geometry. Use imported render meshes for visible assets; simple primitive collision shapes are fine but must be invisible in normal gameplay. Do not procedurally build all final render meshes with BoxMesh/SphereMesh or replace a box with a differently colored box.
+- Connect the chosen cat's skeleton/AnimationPlayer or animation tree to idle, walk, eat, sit and sleep. Verify that animations actually play; drive movement via navigation, avoid teleporting/tweening through furniture and retain the feeding interaction. The initial cat is a normal resident; Pelusita remains a hidden discovery.
+- Use actual furniture/prop instances instead of add_box, add_sphere and fake bevel functions. If importing a model fails, explain the specific missing file, format, license or tool; never disguise primitive geometry as a completed model. If an asset requires a purchase or inaccessible download, stop that asset attempt and use an approved free alternative or ask.
+- Retain the existing clean Web preview and scene logic; re-export when any source or asset changes. Do not move rendering back to HTML or rewrite unrelated runtime infrastructure.
+
+### Target modular architecture (incremental, not a wholesale refactor)
+
+Within whiskerwood_godot, keep assets/cats, assets/furniture, assets/buildings, assets/icons and assets/audio; use scenes/sanctuary, scenes/rooms, scenes/cats and scenes/ui; split main.gd into focused scripts as each relevant feature is touched (camera_controller, navigation_manager, cat_controller, hud_controller, audio_manager, save_manager). Use Godot scene composition, explicit state and signals. Preserve existing save data and the working entry scene, avoiding speculative abstractions or large rewrites unrelated to this slice.
+
+### Full vertical slice and acceptance (progressively)
+
+Prioritize actual visual quality and tested core interactions BEFORE adding more advanced gameplay. The broader vertical-slice requirements remain:
 
 1. A real 3D isometric furnished starting shelter with at least two interior spaces.
 2. One detailed animated cat with believable movement and a working feeding interaction.
@@ -162,11 +186,11 @@ Preserve the legacy whiskerwoodSave localStorage data via a versioned, non-destr
 6. Save and reload functionality.
 7. A clear migration status for remaining mechanics.
 
-Then expand the game in milestones, keeping the same approved visual direction.
+For this next checkpoint, present a fresh normal HUD screenshot, hidden HUD screenshot (eye visible), phone-sized landscape screenshot, a close-up of the imported model and furnished room, and verified gesture/feed/save behavior. Include a short record of which actual models/resources were imported and the animation names tested. Do not expand more rooms, add new economy/genetics systems or claim full completion before the owner reviews the first-room-and-cat slice. Soundtrack and extensive later gameplay remain separate milestones.
 
-### 10C. Deferred candidate asset library (research only, not yet approved for integration)
+### 10C. Candidate asset library (approved for limited free-asset evaluation in 10B)
 
-After HUD approval, these independently described source collections may be evaluated as a base for original custom art. Do not download, purchase or import them during milestone 10A. Verify the actual file license, provenance, scale, formats, rig/animation, visual compatibility and mobile performance before incorporation. Document author, source URL, license, changes and attribution obligations in a structured asset manifest (for example JSON) or in this master, not a new competing design brief. Use properly licensed assets; never copy another game's proprietary assets, branding or exact room layouts.
+These independently described source collections may be evaluated as a base for original custom art after 10A technical verification. The owner has authorized a small free-asset integration for the first room/cat, not blanket importing or any purchases. Verify the actual file license, provenance, scale, formats, rig/animation, visual compatibility and mobile performance before incorporation. Document author, source URL, license, changes and attribution obligations in a structured asset manifest (for example JSON) or in this master, not a new competing design brief. Use properly licensed assets; never copy another game's proprietary assets, branding or exact room layouts.
 
 - Vuena free cat sample (GLB/FBX, rigged, animations, CC0 on the author's itch.io/GitHub source; Sketchfab listing uses CC BY): https://vuena.itch.io/blocky-pets-free ; https://github.com/Vuena/free-low-poly-animals-cc0
 - Stripe the Cat by DreamNoms (Sketchfab, rigged/animated, CC Attribution): https://sketchfab.com/3d-models/stripe-the-cat-rigged-and-animated-2e3030b71a6d4b219fdc7304f8e58013
@@ -174,11 +198,11 @@ After HUD approval, these independently described source collections may be eval
 - Quaternius Ultimate House Interior (CC0, furniture and room props): https://quaternius.com/packs/ultimatehomeinterior.html
 - Quaternius Ultimate Nature (evaluate for garden greenery and outdoor decoration): https://quaternius.com/packs/ultimatenature.html
 
-Favor the CC0 editions and curate compatible original designs. Check licensing from the actual source before relying on any modeling or licensing claim. The owner prioritizes the UI before this asset work.
+Favor the CC0 editions and curate compatible original designs. Check licensing from the actual source before relying on any modeling or licensing claim. The owner prioritizes navigation and real HUD controls before limited first-room-and-cat art integration.
 
 ## 11. Acceptance gates and evidence
 
-For the current 10A milestone, use the HUD-specific acceptance gate in section 6.6; the wider gates below apply when each corresponding system is actually implemented. Do not block UI delivery on deferred asset, soundtrack, or Android SDK work.
+For the current 10A–10B iteration, use the technical HUD/navigation acceptance gate in section 6.6 and the imported-art gate in section 10. Do not block this limited delivery on soundtrack or Android SDK work. The wider gates below apply as each corresponding system is actually implemented.
 
 Before reporting completion, inspect and verify actual gameplay:
 - Landscape screenshot at 1920 x 1080 or equivalent 16:9 viewport.
@@ -197,8 +221,9 @@ A syntax check, successful server launch, static mockup, empty grid, or screensh
 Repository recovery history:
 - Legacy snapshots retained at checkpoint 33c209f, deployment 7f3912a, and later Godot deployment cfef327 (these are historical, not current implementation targets).
 - Clean recovery branch whiskerwood/godot-clean at e747002 preserved the Godot source and Web export, removed the legacy root HTML/CSS/JS from that worktree, excluded editor caches and invalid screenshots, and kept existing historical refs intact.
-- Most recent reviewed source checkpoint 47748afe08f29f959dbed1cb3f168024521df6fb and published Godot-only deployment 5dd99ef6996b9631b5bffd49d0153a179f6c0543. The clean preview path is now adopted, and the owner has shown a genuine landscape Godot Web render. These are snapshots; inspect the latest worktree before editing. Do NOT switch back to the older clean recovery snapshot if it would discard later working changes.
-- Current source audit: one 545-line main.gd contains procedural meshes, hardcoded HUD labels, minimal idle/tail animations, primitive effects, basic save and migration, and partially improved HUD hide/restore. Reloading a hidden save can still hide the whole CanvasLayer, causing a restore trap. No imported GLB/FBX/BLEND/audio library was present in the verified source checkpoint. These are existing technical debts, not instructions to work on all of them at once; prioritize section 6.
+- Most recent reviewed source checkpoint 8844603a8ab003bfa058e193bc3862ff2504c80a and published Godot-only deployment b6d9e532ead76d0840a8408449e79ded39445342. Previous functioning checkpoint 47748af/deployment 5dd99ef. The clean preview path is adopted, and the owner has shown genuine landscape Godot Web rendering. These are snapshots; inspect the latest worktree before editing. Do NOT switch back to the older clean recovery snapshot if it would discard later working changes.
+- Latest source audit (8844603): main.gd has 708 lines and 48 function declarations, one main scene, procedural BoxMesh/SphereMesh visible geometry, flat colors, a false bevel parameter that creates another identical BoxMesh, static room placements, misaligned primitive windows, no imported GLB/FBX/BLEND/illustrated SVG or playable audio assets, small idle/tail oscillations, a 650 Hz effect, and a partially implemented save. The updated HUD uses position-based panels at creation time, letter placeholders F/P/S/--, a "cat" label in place of a portrait, and hardcoded LV 3/240 XP/1,280 coins/42 gems. Pet currently displays a toast only. The current meter-update routine uses positions rather than explicit state-bound references. The settings dialog is still a default Window. Reload with hidden HUD sets the entire layer invisible, so restoration is inaccessible. Camera input listens in _input(), moves along global axes with raw pixel deltas, creates competing tweens on drag, changes distance rather than orthographic size, and lacks true world selection. project.godot still has landscape error orientation=1. These are verified static source findings; exact behavior should be tested in the runner. Prioritize the 10A/10B tasks above rather than rewriting everything at once.
+- Latest checkpoint carried the old Agents.md blob af110f3 rather than the then-current master's blob 6a0cd7bf. A local stale document is not a valid implementation brief: fetch and read the latest main version and safely synchronize only this document. Do not assume a conversation summary retained the specifications.
 - start.sh runs tools/preview.mjs, which serves only whiskerwood_godot/build/web/, declares the correct OMGithub deployment-output directory, checks the launcher and requires WASM/PCK. No fallback to legacy HTML.
 - capture.sh runs tools/capture-godot.mjs, rejects the legacy canvas, waits for Godot initialization, and captures landscape 1920×1080 and 844×390 evidence. Use CAPTURE_URL and CAPTURE_DIR, inspect screenshots yourself and test interactions; platform default captures are not necessarily acceptance evidence.
 - .godot/ is ignored, build/.gdignore protects against re-importing exported files, and Web export artifacts are intentionally retained for the development preview. Re-export after every source/asset change and verify the deployed build matches the current source. Keep caches, local editor imports, old evidence, APK/AAB and unrelated generated material out of source control.
@@ -213,4 +238,4 @@ Operational rules
 - Keep this specification in the repository; carry it forward across context compaction and session restoration. If a local copy is stale, fetch the authoritative file from main without resetting or discarding the active worktree.
 - Do not commit, merge, publish or delete unrelated changes without the owner's authorization.
 
-The Godot technical baseline is now functioning. The owner has rejected the current visual UI, not the engine. Implement milestone 10A now; keep the rest of this master specification intact and deferred until the HUD is approved.
+The Godot technical baseline is functioning. The owner has approved advancing from the improved-but-unapproved HUD to the next integrated iteration: complete 10A navigation/HUD and 10B one genuinely furnished room plus one licensed/original detailed animated cat. Keep later gameplay and wider sanctuary development deferred until the owner accepts the fresh evidence.

@@ -1,24 +1,29 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="theme-color" content="#1f302d"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><title>Whiskerwood — Cat Sanctuary</title><link rel="stylesheet" href="style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#243b35"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
+<title>Whiskerwood — Cat Sanctuary</title><link rel="stylesheet" href="style.css">
 </head>
 <body>
 <main class="game" id="game">
   <canvas id="world" aria-label="Interactive isometric cat sanctuary"></canvas>
-  <div class="world-vignette"></div>
-  <header class="hud-top">
-    <button class="level-card hud-glass" id="levelBtn"><span class="level-avatar">🐾</span><span class="level-data"><b><span data-i18n="level">LEVEL</span> <span id="levelValue">1</span></b><i><span id="xpBar"></span></i><small><span id="xpValue">0</span> / <span id="xpNext">100</span> XP</small></span></button>
-    <div class="currency-stack"><button class="currency-chip hud-glass" id="fundsInfo"><span>🟡</span><b id="coins">120</b><strong>＋</strong></button><button class="currency-chip gem-chip hud-glass" id="gemShop"><span>💎</span><b id="gems">8</b><strong>＋</strong></button></div>
-    <button class="settings-btn hud-glass" id="settingsBtn" aria-label="Settings">⚙</button>
+  <div class="world-vignette" aria-hidden="true"></div>
+  <header class="hud-top hud-layer">
+    <button class="level-card hud-panel" id="levelBtn" aria-label="Sanctuary level"><span class="level-seal">W</span><span class="level-data"><b>LEVEL <span id="levelValue">1</span></b><i><span id="xpBar"></span></i><small><span id="xpValue">0</span>/<span id="xpNext">100</span> XP</small></span></button>
+    <div class="currency-stack"><button class="currency-chip hud-panel" id="fundsInfo" aria-label="Coins"><span class="coin-glyph">●</span><b id="coins">120</b><strong>＋</strong></button><button class="currency-chip hud-panel" id="gemShop" aria-label="Gems"><span class="gem-glyph">◆</span><b id="gems">8</b><strong>＋</strong></button></div>
+    <div class="world-label hud-panel"><span class="weather-glyph">✦</span><div><b id="seasonLabel">SPRING · DAY 1</b><small id="weatherLabel">Soft clouds</small></div></div>
+    <button class="icon-btn hud-panel" id="settingsBtn" aria-label="Settings"><span class="gear-glyph">⚙</span></button>
   </header>
-  <div class="world-label"><span class="weather-icon">☀</span><div><b id="seasonLabel">SPRING · DAY 1</b><small id="weatherLabel">Soft clouds</small></div></div>
-  <div class="world-status"><span>♥ <b id="wellbeingStat">84%</b></span><span>🐈 <b id="catCount">1 resident</b></span></div>
-  <nav class="side-rail" aria-label="World actions"><button class="rail-btn" id="rescueBtn"><span>🛟</span><i class="notice-dot"></i><small>Rescue</small></button><button class="rail-btn" id="missionsBtn"><span>📜</span><i class="mission-dot">1</i><small>Missions</small></button><button class="rail-btn" id="mapBtn"><span>🗺️</span><small>World</small></button><button class="rail-btn" id="dailyBtn"><span>🎁</span><small>Daily</small></button></nav>
-  <div class="right-world-controls"><button class="world-control" id="zoomIn" aria-label="Zoom in">＋</button><button class="world-control" id="zoomOut" aria-label="Zoom out">−</button><button class="world-control" id="homeView" aria-label="Center view">⌂</button></div>
-  <div class="interaction-hint" id="interactionHint">Tap a cat or building · Drag to explore</div>
-  <div class="toast" id="toast"></div>
-  <section class="bottom-dock"><div class="dock-handle"></div><nav class="bottom-nav" aria-label="Sanctuary menu"><button class="nav-item" id="catsBtn"><span>🐈</span><small>Cats</small></button><button class="nav-item active" id="buildOpen"><span>🏗️</span><small>Build</small></button><button class="nav-item" id="skillsBtn"><span>✨</span><small>Skills</small></button><button class="nav-item" id="researchBtn"><span>🔬</span><small>Research</small></button><button class="nav-item" id="shopBtn"><span>🛍️</span><small>Shop</small></button></nav><div class="dock-actions"><span class="trust-chip">✦ <b id="reputationStat">0</b> trust</span><span class="dock-day" id="dayCompact">DAY 1</span><button class="next-day" id="advanceBtn">☀ Next day <b>›</b></button></div></section>
-  <div class="modal-backdrop" id="modalBackdrop"><div class="modal" id="modal"><button class="modal-close" id="modalClose">×</button><div id="modalContent"></div></div></div>
+  <div class="world-status hud-panel hud-layer"><span><i class="status-heart">♥</i><b id="wellbeingStat">84%</b></span><span><i class="status-paw">✣</i><b id="catCount">1 resident</b></span></div>
+  <nav class="side-rail hud-layer" aria-label="World actions"><button class="rail-btn" id="rescueBtn"><span class="nav-glyph rescue-glyph">＋</span><small>Rescue</small></button><button class="rail-btn" id="missionsBtn"><span class="nav-glyph">≡</span><i class="mission-dot">1</i><small>Missions</small></button><button class="rail-btn" id="mapBtn"><span class="nav-glyph">⌖</span><small>World</small></button><button class="rail-btn" id="dailyBtn"><span class="nav-glyph">✧</span><small>Daily</small></button></nav>
+  <div class="right-world-controls hud-layer"><button class="world-control" id="zoomIn" aria-label="Zoom in">＋</button><button class="world-control" id="zoomOut" aria-label="Zoom out">−</button><button class="world-control" id="homeView" aria-label="Center view">⌂</button></div>
+  <button class="hud-toggle hud-panel" id="hudToggle" aria-label="Hide interface" title="Hide interface"><span>◉</span></button>
+  <div class="interaction-hint hud-layer" id="interactionHint">Drag to explore · Tap a cat or place</div>
+  <div class="toast" id="toast" role="status"></div>
+  <section class="bottom-dock hud-layer"><nav class="bottom-nav" aria-label="Sanctuary menu"><button class="nav-item" id="catsBtn"><span class="nav-glyph">♧</span><small>Cats</small></button><button class="nav-item active" id="buildOpen"><span class="nav-glyph">⌂</span><small>Build</small></button><button class="nav-item" id="skillsBtn"><span class="nav-glyph">✧</span><small>Skills</small></button><button class="nav-item" id="researchBtn"><span class="nav-glyph">⌕</span><small>Research</small></button><button class="nav-item" id="shopBtn"><span class="nav-glyph">◇</span><small>Market</small></button></nav><div class="dock-actions"><span class="trust-chip">✦ <b id="reputationStat">0</b> trust</span><span class="dock-day" id="dayCompact">DAY 1</span><button class="next-day" id="advanceBtn"><span>Next day</span><b>›</b></button></div></section>
+  <div class="modal-backdrop" id="modalBackdrop"><div class="modal" id="modal" role="dialog" aria-modal="true"><button class="modal-close" id="modalClose" aria-label="Close">×</button><div id="modalContent"></div></div></div>
   <section class="legacy-state" aria-hidden="true"><div id="residentList"></div><div id="careCards"></div><div id="goalsList"></div><div id="capacityStat">1 / 4</div><div id="residentCount">1</div><div id="welcomeLine"></div><div id="saveStatus"></div><div id="moodSummary"></div><button id="careAllBtn"></button><button id="facilitiesBtn"></button><button id="journalBtn"></button><button id="langBtn"></button><button id="soundBtn"></button><span id="zoomText"></span></section>
-</main><script src="game.js"></script></body></html>
+</main><script src="game.js"></script>
+</body></html>

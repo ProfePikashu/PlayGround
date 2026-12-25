@@ -1,0 +1,19 @@
+# Local tools and runtime-generated files
+screenshots/
+*.log
+*.pid
+.agents/
+.agentsweb/
+.omgithub-runtime/
+.opencode-ssh/
+.opencode-web/
+node_modules/
+# Godot generated editor/import cache; never commit it.
+.godot/
+# Retain the published Web export for preview; exclude other packages and import metadata.
+whiskerwood_godot/build/*
+!whiskerwood_godot/build/.gdignore
+!whiskerwood_godot/build/web/
+whiskerwood_godot/build/web/*.import
+*.apk
+*.aab

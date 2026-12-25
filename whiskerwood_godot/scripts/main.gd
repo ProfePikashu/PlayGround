@@ -37,10 +37,35 @@ func _ready() -> void:
 	hud.feed_requested.connect(_on_feed_pressed)
 	hud.pet_requested.connect(_on_pet_pressed)
 	hud.settings_changed.connect(change_setting)
+	hud.catalogue_opened.connect(func():
+		orbit.fingers.clear()
+		orbit.mouse_mode = 0
+		orbit.tap_possible = false
+		queued_tap = Vector2.INF)
 	hud.hidden_changed.connect(func(value: bool): hud_hidden = value; save_game())
 	load_save()
 	orbit.apply_view()
 	refresh_hud()
+	setup_catalogue()
+
+func setup_catalogue() -> void:
+	var record = save_payload.get("catalogue",{})
+	if not record is Dictionary:
+		record = {}
+	var found = record.get("discovered",{})
+	if not found is Dictionary:
+		found = {}
+	var changed: bool = not record.has("schema_version") or not record.has("discovered")
+	if not record.has("schema_version"):
+		record["schema_version"] = 1
+	if is_instance_valid(cat_model) and not found.has("domestic_unknown"):
+		found["domestic_unknown"] = {"resident_id":"pelusa","method":"resident"}
+		changed = true
+	record["discovered"] = found
+	save_payload["catalogue"] = record
+	hud.catalogue_discoveries = found.duplicate(true)
+	if changed:
+		save_game()
 
 func setup_lights() -> void:
 	var sun := DirectionalLight3D.new()

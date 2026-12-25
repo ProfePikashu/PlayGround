@@ -112,6 +112,84 @@ func run() -> void:
 	check(not hud.tools.get_global_rect().intersects(hud.actions.get_global_rect()),"landscape bottom controls do not overlap")
 	root.size = Vector2i(1280,720)
 	await process_frame
+	check(hud.catalogue_button.is_visible_in_tree() and hud.hit_test(hud.catalogue_button.get_global_rect().get_center()),"catalogue book is a real HUD button")
+	var book_point: Vector2 = hud.catalogue_button.get_global_rect().get_center()
+	touch(0,book_point,true)
+	touch(0,book_point,false)
+	await process_frame
+	await process_frame
+	var guide = hud.catalogue
+	check(is_instance_valid(guide) and guide.is_open and guide.visible,"touch opens native field guide")
+	if not is_instance_valid(guide):
+		quit(1)
+		return
+	check(guide.data_valid and guide.data.errors.is_empty(),"catalogue JSON validates stable IDs and references")
+	check(guide.results.size() == 247 and guide.data.reference_wild_count == 40,"247 catalogue entries with 40 reference wild taxa")
+	check(guide.data.discovery_count(guide.discoveries) == 1 and guide.selected_id == "domestic_unknown","Pelusa alone discovered by default")
+	check(is_instance_valid(guide.preview_model) and guide.hero_caption.text.contains("In-game resident"),"resident card uses imported cat model")
+	check(guide.cards.size()==9 and guide.cards.all(func(c):return c.visible),"nine reusable cards visible")
+	var guide_zoom: float = orbit.zoom
+	var guide_yaw: float = orbit.yaw
+	var guide_focus: Vector3 = orbit.focus
+	touch(2,center-Vector2(100,0),true)
+	touch(4,center+Vector2(100,0),true)
+	drag(4,center+Vector2(160,50),Vector2(60,50))
+	touch(2,center-Vector2(100,0),false)
+	touch(4,center+Vector2(160,50),false)
+	check(is_equal_approx(orbit.zoom,guide_zoom) and is_equal_approx(orbit.yaw,guide_yaw) and orbit.focus.is_equal_approx(guide_focus),"field guide blocks world pinch, rotation and pan")
+	guide.set_category("all")
+	await process_frame
+	var next_point: Vector2 = guide.next_button.get_global_rect().get_center()
+	click(next_point,true)
+	click(next_point,false)
+	await process_frame
+	check(guide.page == 1 and guide.selected_id != "domestic_unknown","actual next button changes catalogue page")
+	var wild_point: Vector2 = guide.filter_buttons["wild"].get_global_rect().get_center()
+	touch(0,wild_point,true)
+	touch(0,wild_point,false)
+	await process_frame
+	check(guide.category=="wild" and guide.results.size()==45,"touch filter displays all 45 wild records")
+	check(guide.detail_status.text.contains("Reference only") and guide.hero_caption.text.contains("Model not installed"),"wild entry is correctly locked and has no fake model")
+	guide.search.text = "gato andino"
+	guide.search.text_changed.emit(guide.search.text)
+	check(guide.results.size()==1 and guide.selected_id=="wild_leopardus_jacobita","Spanish search finds Andean cat")
+	guide.search.text = "LEOPARDUS JACOBITA"
+	guide.search.text_changed.emit(guide.search.text)
+	check(guide.results.size()==1,"scientific name search ignores case")
+	guide.search.text = "no-results-xyz"
+	guide.search.text_changed.emit(guide.search.text)
+	check(guide.results.is_empty() and guide.detail_title.text=="No matching entries","empty search displays safe no-results state")
+	guide.search.text = ""
+	guide.search.text_changed.emit("")
+	for pair in [["domestic",133],["rare",29],["appearance",40],["found",1]]:
+		guide.set_category(pair[0])
+		check(guide.results.size()==pair[1],"filter count: "+str(pair[0]))
+	guide.set_category("all")
+	await process_frame
+	var second_point: Vector2 = guide.cards[1].get_global_rect().get_center()
+	click(second_point,true)
+	click(second_point,false)
+	await process_frame
+	check(guide.selected_id==guide.results[1].id and guide.detail_status.text.contains("Reference only"),"actual card selection opens reference detail")
+	check(guide.data.discovery_count(guide.discoveries)==1,"browsing locked cards never awards discoveries")
+	root.size = Vector2i(844,390)
+	await process_frame
+	await process_frame
+	var bounds: Rect2 = root.get_visible_rect()
+	check(bounds.encloses(guide.modal.get_global_rect()) and bounds.encloses(guide.close_button.get_global_rect()),"field guide and close button fit compact landscape")
+	root.size = Vector2i(1280,720)
+	await process_frame
+	await process_frame
+	var close_point: Vector2 = guide.close_button.get_global_rect().get_center()
+	touch(0,close_point,true)
+	touch(0,close_point,false)
+	await process_frame
+	check(not guide.is_open and not guide.visible,"touch close returns to sanctuary")
+	var previous_focus: Vector3 = orbit.focus
+	touch(3,center,true)
+	drag(3,center+Vector2(60,25),Vector2(60,25))
+	touch(3,center+Vector2(60,25),false)
+	check(orbit.focus.distance_to(previous_focus)>0.01,"world navigation resumes after field guide")
 	hud.open_settings()
 	await process_frame
 	var old_zoom: float = orbit.zoom
@@ -127,6 +205,8 @@ func run() -> void:
 	game._on_feed_pressed()
 	check(game.cat_hunger > old_food or game.cat_hunger == 100.0,"feeding changes stored need")
 	check(game.cat_animation.current_animation == "walk","feeding uses imported walk animation")
+	var first_discovery: Dictionary = game.save_payload.catalogue.discovered.duplicate(true)
+	game.save_payload["catalogue"]["future_metadata"] = "preserve_me"
 	hud.set_hidden(true,true)
 	game.queue_free()
 	await process_frame
@@ -136,6 +216,8 @@ func run() -> void:
 	await process_frame
 	check(game.hud.hidden and game.hud.eye.is_visible_in_tree(),"saved hidden HUD can always be restored")
 	check(game.cat_model.is_visible_in_tree(),"cat loads after reload")
+	check(game.save_payload.catalogue.discovered == first_discovery and game.hud.catalogue_discoveries==first_discovery,"catalogue discoveries survive reload without duplication")
+	check(game.save_payload.catalogue.future_metadata=="preserve_me","catalogue migration preserves future metadata")
 	game.queue_free()
 	await process_frame
 	await process_frame

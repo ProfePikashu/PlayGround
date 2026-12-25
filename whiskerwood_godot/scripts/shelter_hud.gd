@@ -7,6 +7,12 @@ signal hidden_changed(hidden: bool)
 signal rotate_requested(degrees: float)
 signal zoom_requested(multiplier: float)
 signal reset_requested
+signal catalogue_opened
+
+const CATALOGUE_SCRIPT := preload("res://scripts/feline_catalogue.gd")
+var catalogue_button: Button
+var catalogue
+var catalogue_discoveries: Dictionary = {}
 
 var content: Control
 var eye: Button
@@ -37,6 +43,7 @@ const ICONS := {
 	"plus": '<circle cx="21" cy="21" r="15" fill="#b5cba6"/><path d="M32 32l12 12M14 21h14m-7-7v14"/>',
 	"minus": '<circle cx="21" cy="21" r="15" fill="#b5cba6"/><path d="M32 32l12 12M14 21h14"/>',
 	"home": '<path d="M5 24L24 6l19 18M10 21v21h28V21M20 42V29h8v13" fill="#dfbd8a"/>',
+	"book": '<path d="M3 10Q14 6 24 14Q34 6 45 10V39Q34 34 24 42Q14 34 3 39Z" fill="#e8c998"/><path d="M24 14V42M8 18l10 2m-10 5 10 2m12-7 10-2m-10 9 10-2"/>',
 	"close": '<path d="M10 10l28 28M38 10L10 38"/>'
 }
 
@@ -137,6 +144,8 @@ func _ready() -> void:
 	action_row.add_child(button("pet", "Pet", func(): pet_requested.emit(), Color("#f2c9c5"), true))
 	action_row.add_child(button("gear", "Settings", func(): open_settings(), CREAM, true))
 
+	catalogue_button = button("book","Catalogue",open_catalogue,Color("#e8d6ac"),true)
+	content.add_child(catalogue_button)
 	eye = button("eye", "Hide interface", func(): set_hidden(not hidden, true))
 	eye.name = "VisibilityEye"
 	add_child(eye)
@@ -148,7 +157,7 @@ func _ready() -> void:
 	feedback.add_theme_constant_override("shadow_offset_y", 2)
 	feedback.hide()
 	content.add_child(feedback)
-	controls = [profile,tools,actions,eye]
+	controls = [profile,tools,actions,eye,catalogue_button]
 	get_viewport().size_changed.connect(layout)
 	layout()
 
@@ -173,11 +182,12 @@ func meter(parent: VBoxContainer, title: String, color: Color) -> ProgressBar:
 
 func layout() -> void:
 	var screen := get_viewport().get_visible_rect().size
-	for p in [profile,tools,actions,eye]:
+	for p in [profile,tools,actions,eye,catalogue_button]:
 		p.scale = Vector2.ONE * ui_scale
 		p.reset_size()
 	profile.position = Vector2(20,20)
 	eye.position = Vector2(screen.x - eye.size.x * ui_scale - 20,20)
+	catalogue_button.position = Vector2(eye.position.x - catalogue_button.size.x * ui_scale - 12,20)
 	tools.position = Vector2(20,screen.y - tools.size.y * ui_scale - 20)
 	actions.position = screen - actions.size * ui_scale - Vector2(20,20)
 	feedback.position = Vector2(0,screen.y - 164)
@@ -186,6 +196,8 @@ func layout() -> void:
 		settings.position = (screen-settings.size*settings.scale)*0.5
 
 func hit_test(point: Vector2) -> bool:
+	if is_instance_valid(catalogue) and catalogue.is_open:
+		return true
 	if is_instance_valid(settings) and settings.visible:
 		return true
 	for c in controls:
@@ -198,6 +210,8 @@ func set_hidden(value: bool, notify := false) -> void:
 	content.visible = not hidden
 	eye.icon = texture("eye_off" if hidden else "eye")
 	eye.tooltip_text = "Show interface" if hidden else "Hide interface"
+	if hidden and is_instance_valid(catalogue):
+		catalogue.close_catalogue()
 	if hidden and is_instance_valid(settings):
 		settings.queue_free()
 		settings = null
@@ -227,7 +241,23 @@ func message(text: String) -> void:
 
 var prefs := {"master":0.8,"music":0.65,"effects":0.85,"opacity":1.0,"scale":1.0}
 
+func open_catalogue() -> void:
+	if hidden:
+		return
+	if is_instance_valid(settings):
+		settings.hide()
+		settings.queue_free()
+		settings = null
+	if not is_instance_valid(catalogue):
+		catalogue = CATALOGUE_SCRIPT.new()
+		catalogue.name = "FelineCatalogue"
+		add_child(catalogue)
+	catalogue.show_catalogue(catalogue_discoveries)
+	catalogue_opened.emit()
+
 func open_settings() -> void:
+	if is_instance_valid(catalogue) and catalogue.is_open:
+		catalogue.close_catalogue()
 	if is_instance_valid(settings):
 		return
 	settings = card(self)

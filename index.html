@@ -1,39 +1,24 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
-  <meta name="theme-color" content="#f6f1e7" />
-  <title>Whiskerwood — Cat Sanctuary</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Nunito:wght@500;600;700;800;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css" />
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="theme-color" content="#1f302d"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><title>Whiskerwood — Cat Sanctuary</title><link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div class="app-shell">
-    <header class="topbar">
-      <div class="brand"><div class="brand-mark">🐾</div><div><div class="brand-name">whiskerwood</div><div class="brand-sub" data-i18n="brandSub">A little place to land</div></div></div>
-      <div class="top-center"><div class="season-pill"><span class="sun-icon">☀</span><span id="seasonLabel">SPRING · DAY 1</span></div><div class="weather">☁ <span id="weatherLabel">Soft clouds</span></div></div>
-      <div class="top-actions"><button class="icon-btn" id="soundBtn" title="Sound">♫</button><button class="lang-btn" id="langBtn">ES</button><button class="avatar-btn" title="Sanctuary manager">M</button></div>
-    </header>
-    <main class="layout">
-      <section class="world-column">
-        <div class="world-toolbar"><div class="location-title"><span class="location-pin">⌖</span><div><h1 data-i18n="sanctuary">The Sanctuary</h1><p id="welcomeLine">A new day is waiting to bloom.</p></div></div><div class="world-controls"><button id="zoomOut" class="round-control" aria-label="Zoom out">−</button><span id="zoomText">100%</span><button id="zoomIn" class="round-control" aria-label="Zoom in">+</button><button id="homeView" class="round-control" aria-label="Center view">⌂</button></div></div>
-          <div class="world-frame"><canvas id="world" aria-label="Isometric sanctuary"></canvas><div class="world-hud"><div class="hud-chip"><span>🌿</span><span id="moodSummary">Peaceful</span></div><div class="hud-chip cat-count-chip"><span>🐈</span><span id="catCount">1 resident</span></div></div><div id="toast" class="toast"></div><div class="canvas-tip" data-i18n="canvasTip">Tap a cat or a building to take a closer look</div></div>
-          <div class="quick-stats"><div class="quick-stat"><span class="stat-icon green">♥</span><span><b id="wellbeingStat">84%</b><small data-i18n="wellbeing">Wellbeing</small></span></div><div class="quick-stat"><span class="stat-icon peach">⌂</span><span><b id="capacityStat">1 / 4</b><small data-i18n="capacity">Sanctuary capacity</small></span></div><div class="quick-stat"><span class="stat-icon yellow">✦</span><span><b id="reputationStat">0</b><small data-i18n="reputation">Community trust</small></span></div><button class="journal-link" id="journalBtn">📖 <span data-i18n="journal">Open journal</span><span>↗</span></button></div>
-        <section class="bottom-panel"><div class="panel-heading"><div><div class="eyebrow" data-i18n="dailyRhythm">DAILY RHYTHM</div><h2 data-i18n="littleMoments">Little moments, big difference.</h2></div><button class="text-link" id="careAllBtn" data-i18n="careAll">Care for all →</button></div><div class="care-cards" id="careCards"></div></section>
-      </section>
-      <aside class="side-column">
-        <div class="resource-strip"><div class="resource"><span class="coin">✿</span><span><b id="coins">120</b><small data-i18n="sanctuaryFunds">sanctuary funds</small></span><button id="fundsInfo" class="tiny-info">i</button></div><button class="advance-btn" id="advanceBtn"><span>☀</span><span data-i18n="nextDay">Next day</span><span>→</span></button></div>
-        <section class="side-section residents-section"><div class="section-head"><div><div class="eyebrow" data-i18n="yourFamily">YOUR FAMILY</div><h2 data-i18n="residents">Residents</h2></div><span class="count-badge" id="residentCount">1</span></div><div id="residentList" class="resident-list"></div><button class="rescue-btn" id="rescueBtn"><span class="rescue-plus">＋</span><span><b data-i18n="rescueCat">Rescue a cat</b><small data-i18n="rescueHint">A new friend needs you</small></span><span class="rescue-arrow">↗</span></button></section>
-        <section class="side-section goals-section"><div class="section-head"><div><div class="eyebrow" data-i18n="growingTogether">GROWING TOGETHER</div><h2 data-i18n="nextSteps">Your next steps</h2></div><span class="sparkle">✧</span></div><div id="goalsList" class="goals-list"></div></section>
-        <section class="side-section build-section"><div class="section-head"><div><div class="eyebrow" data-i18n="makeRoom">MAKE ROOM FOR MORE</div><h2 data-i18n="sanctuary">Sanctuary</h2></div><button class="text-link" id="buildOpen">Build ↗</button></div><div class="facility-row"><div class="facility-icon">🧺</div><div class="facility-copy"><b data-i18n="cozyNook">Cozy nook</b><small data-i18n="starterFacility">A soft spot to settle in</small></div><span class="facility-level">Lv. 1</span></div><div class="facility-row locked"><div class="facility-icon">🏥</div><div class="facility-copy"><b data-i18n="clinic">Quiet clinic</b><small data-i18n="unlockAt">Unlock at 3 residents</small></div><span class="lock-icon">🔒</span></div><button class="expand-link" id="facilitiesBtn" data-i18n="allFacilities">Explore all facilities →</button></section>
-        <footer class="side-footer"><span>made with care</span><span>♡</span><span id="saveStatus">Saved just now</span></footer>
-      </aside>
-    </main>
-  </div>
+<main class="game" id="game">
+  <canvas id="world" aria-label="Interactive isometric cat sanctuary"></canvas>
+  <div class="world-vignette"></div>
+  <header class="hud-top">
+    <button class="level-card hud-glass" id="levelBtn"><span class="level-avatar">🐾</span><span class="level-data"><b><span data-i18n="level">LEVEL</span> <span id="levelValue">1</span></b><i><span id="xpBar"></span></i><small><span id="xpValue">0</span> / <span id="xpNext">100</span> XP</small></span></button>
+    <div class="currency-stack"><button class="currency-chip hud-glass" id="fundsInfo"><span>🟡</span><b id="coins">120</b><strong>＋</strong></button><button class="currency-chip gem-chip hud-glass" id="gemShop"><span>💎</span><b id="gems">8</b><strong>＋</strong></button></div>
+    <button class="settings-btn hud-glass" id="settingsBtn" aria-label="Settings">⚙</button>
+  </header>
+  <div class="world-label"><span class="weather-icon">☀</span><div><b id="seasonLabel">SPRING · DAY 1</b><small id="weatherLabel">Soft clouds</small></div></div>
+  <div class="world-status"><span>♥ <b id="wellbeingStat">84%</b></span><span>🐈 <b id="catCount">1 resident</b></span></div>
+  <nav class="side-rail" aria-label="World actions"><button class="rail-btn" id="rescueBtn"><span>🛟</span><i class="notice-dot"></i><small>Rescue</small></button><button class="rail-btn" id="missionsBtn"><span>📜</span><i class="mission-dot">1</i><small>Missions</small></button><button class="rail-btn" id="mapBtn"><span>🗺️</span><small>World</small></button><button class="rail-btn" id="dailyBtn"><span>🎁</span><small>Daily</small></button></nav>
+  <div class="right-world-controls"><button class="world-control" id="zoomIn" aria-label="Zoom in">＋</button><button class="world-control" id="zoomOut" aria-label="Zoom out">−</button><button class="world-control" id="homeView" aria-label="Center view">⌂</button></div>
+  <div class="interaction-hint" id="interactionHint">Tap a cat or building · Drag to explore</div>
+  <div class="toast" id="toast"></div>
+  <section class="bottom-dock"><div class="dock-handle"></div><nav class="bottom-nav" aria-label="Sanctuary menu"><button class="nav-item" id="catsBtn"><span>🐈</span><small>Cats</small></button><button class="nav-item active" id="buildOpen"><span>🏗️</span><small>Build</small></button><button class="nav-item" id="skillsBtn"><span>✨</span><small>Skills</small></button><button class="nav-item" id="researchBtn"><span>🔬</span><small>Research</small></button><button class="nav-item" id="shopBtn"><span>🛍️</span><small>Shop</small></button></nav><div class="dock-actions"><span class="trust-chip">✦ <b id="reputationStat">0</b> trust</span><span class="dock-day" id="dayCompact">DAY 1</span><button class="next-day" id="advanceBtn">☀ Next day <b>›</b></button></div></section>
   <div class="modal-backdrop" id="modalBackdrop"><div class="modal" id="modal"><button class="modal-close" id="modalClose">×</button><div id="modalContent"></div></div></div>
-  <script src="game.js"></script>
-</body>
-</html>
+  <section class="legacy-state" aria-hidden="true"><div id="residentList"></div><div id="careCards"></div><div id="goalsList"></div><div id="capacityStat">1 / 4</div><div id="residentCount">1</div><div id="welcomeLine"></div><div id="saveStatus"></div><div id="moodSummary"></div><button id="careAllBtn"></button><button id="facilitiesBtn"></button><button id="journalBtn"></button><button id="langBtn"></button><button id="soundBtn"></button><span id="zoomText"></span></section>
+</main><script src="game.js"></script></body></html>

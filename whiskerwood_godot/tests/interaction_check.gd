@@ -387,8 +387,114 @@ func run() -> void:
 	await process_frame
 	await process_frame
 	check(not hud.actions.get_global_rect().intersects(hud.tools.get_global_rect()) and not hud.profile.get_global_rect().intersects(hud.catalogue_button.get_global_rect()),"expanded life HUD fits mobile landscape")
+	check(not hud.profile.get_global_rect().intersects(hud.journal_button.get_global_rect()),"journal button does not overlap resident profile")
 	root.size=Vector2i(1280,720)
 	await process_frame
+	# 12C: real diary, editable resident identity, physical tray/box and persistent beta state.
+	var little=life.little
+	check(hud.journal_button.is_visible_in_tree(),"journal is accessible from the native HUD")
+	var journal_point: Vector2=hud.journal_button.get_global_rect().get_center()
+	touch(0,journal_point,true); touch(0,journal_point,false)
+	await process_frame
+	check(is_instance_valid(hud.journal_panel) and hud.journal_name.text=="Menta","touch opens journal for selected resident")
+	check(hud.hit_test(center),"journal blocks world camera input")
+	hud.journal_name.text="Menta Luna"
+	var rename_point: Vector2=hud.journal_panel.find_child("RenameResident",true,false).get_global_rect().get_center()
+	touch(0,rename_point,true); touch(0,rename_point,false)
+	await process_frame
+	check(menta.display_name=="Menta Luna" and menta.id=="menta","name edit changes display name without changing ID")
+	root.size=Vector2i(844,390)
+	await process_frame
+	await process_frame
+	check(Rect2(Vector2.ZERO,root.get_visible_rect().size).encloses(hud.journal_panel.get_global_rect()),"journal fits compact landscape")
+	root.size=Vector2i(1280,720)
+	await process_frame
+	hud.close_journal()
+	check(game.get_node("Shelter/LitterTray1")!=null and game.get_node("Shelter/CardboardHideout2")!=null,"physical litter and cardboard props exist")
+	check(not life.floor.walkable(Vector3(-2.5,0.06,3.22)) and not life.floor.walkable(Vector3(2.5,0.06,5.26)),"new activity props are blocked to normal walking")
+	check(pelusa.animation.has_animation("knead") and pelusa.animation.has_animation("yawn") and pelusa.animation.has_animation("stretch"),"three independent skeletal habit animations installed")
+	pelusa.set_auto(false); menta.set_auto(false)
+	pelusa.stop(); menta.stop()
+	pelusa.body.position=life.floor.nearest_floor(Vector3(-1.0,0.06,3.3))
+	menta.body.position=life.floor.nearest_floor(Vector3(1.0,0.06,4.4))
+	pelusa.bladder=80.0
+	Engine.time_scale=5.0
+	# Autonomy chooses litter from independent need, actual path and jump.
+	for k in pelusa.needs: pelusa.needs[k]=90.0
+	pelusa.set_auto(true); pelusa.remaining=0.1; pelusa.relationship_cooldown=20.0
+	await create_timer(6.0).timeout
+	check(pelusa.events.get("litter",0)>0 and pelusa.bladder<10.0 and little.dirt[0]>=25.0,"autonomous toileting changes need and tray dirt after use")
+	check(little.tray_markers[0].get_child(0).visible,"used litter tray visibly gets dirty")
+	pelusa.set_auto(false); pelusa.stop()
+	life.select("pelusa")
+	hud.show_journal(little)
+	await process_frame
+	check(not hud.journal_clean.disabled,"dirty tray enables clean control")
+	var clean_point: Vector2=hud.journal_clean.get_global_rect().get_center()
+	touch(0,clean_point,true); touch(0,clean_point,false)
+	await process_frame
+	check(little.dirt[0]==0.0 and not little.tray_markers[0].get_child(0).visible and little.achievements.has("clean_paws"),"touch cleaning clears dirt and awards unique achievement")
+	hud.close_journal()
+	pelusa.body.position=life.floor.nearest_floor(Vector3(-1.0,0.06,5.1))
+	life.order(pelusa,"box_nap")
+	await create_timer(3.0).timeout
+	check(pelusa.action=="box_nap" and pelusa.state=="acting" and pelusa.body.position.distance_to(Vector3(-2.5,0.15,5.26))<0.15,"resident jumps into the actual cardboard box and naps")
+	check(life.floor.walkable(pelusa.safe_position()),"box save position resolves outside the obstacle")
+	await create_timer(11.0).timeout
+	check(pelusa.state=="idle" and little.achievements.has("box_over_bed"),"box nap completes, returns to floor and earns achievement")
+	var unlocked_count: int=little.achievements.size()
+	little.unlock("box_over_bed")
+	check(little.achievements.size()==unlocked_count,"repeat events do not duplicate achievements")
+	life.order(pelusa,"knead")
+	await create_timer(1.0).timeout
+	check(pelusa.animation.current_animation=="knead" and pelusa.emotion.visible,"kneading animation creates visible emotion bubble")
+	await create_timer(4.0).timeout
+	check(little.achievements.has("first_biscuits"),"completed kneading earns achievement")
+	pelusa.stop(); menta.stop()
+	pelusa.body.position=life.floor.nearest_floor(Vector3(-0.3,0.06,-4.2))
+	menta.body.position=life.floor.nearest_floor(Vector3(0.5,0.06,-4.2))
+	pelusa.set_auto(true); menta.set_auto(true)
+	for brain in [pelusa,menta]:
+		brain.bladder=0.0
+		brain.relationship_cooldown=0.0
+		brain.remaining=5.0
+		for k in brain.needs: brain.needs[k]=90.0
+		brain.needs.energy=55.0
+	life.relations.friendship=50.0
+	life.social_clock=0.0
+	await create_timer(6.0).timeout
+	check(pelusa.action=="cozy_nap" and menta.action=="cozy_nap" and little.achievements.has("nap_pair"),"friendly tired residents choose and reach paired nap spots")
+	pelusa.set_auto(false); menta.stop(); menta.needs.affection=25.0
+	pelusa.body.position=life.floor.nearest_floor(Vector3(0.5,0.06,-1.0))
+	menta.body.position=life.floor.nearest_floor(Vector3(0.5,0.06,-0.1))
+	life.select("pelusa")
+	life.manual_action("pet")
+	await physics_frame
+	check(menta.mood=="Jealous" and little.achievements.has("jealousy"),"nearby neglected resident shows jealousy after affection")
+	pelusa.stop(); menta.set_auto(false)
+	orbit.focus=Vector3(0.0,0.35,3.8)
+	orbit.apply_view()
+	var replies_before: int=game.cat_sounds.counts.get("reply",0)
+	hud.show_journal(little)
+	await process_frame
+	var call_point: Vector2=hud.journal_call.get_global_rect().get_center()
+	touch(0,call_point,true); touch(0,call_point,false)
+	await create_timer(9.0).timeout
+	check(little.achievements.has("come_here") and pelusa.body.position.z>2.6 and game.cat_sounds.counts.get("reply",0)>replies_before,"player call makes resident reply and walk to camera area")
+	little.clock=0.0; little.cycle=false
+	little.light_timer=1.0
+	await physics_frame
+	check(game.daylight_sun.light_energy<0.4,"night changes actual environment lighting")
+	little.clock=120.0; little.light_timer=1.0
+	await physics_frame
+	check(game.daylight_sun.light_energy>0.9,"day restores bright lighting")
+	check(little.journal.size()<=60 and little.achievements.has("first_tiff"),"bounded diary records actual conflict achievement")
+	Engine.time_scale=1.0
+	pelusa.set_auto(true); menta.set_auto(false); menta.feel("Loved",10.0)
+	life.select("menta")
+	var saved_traits: Array=[pelusa.temperament,menta.temperament]
+	var saved_achievements: Dictionary=little.achievements.duplicate(true)
+	var saved_journal: Array=little.journal.duplicate(true)
 	var first_discovery: Dictionary = game.save_payload.catalogue.discovered.duplicate(true)
 	game.save_payload["catalogue"]["future_metadata"] = "preserve_me"
 	hud.set_hidden(true,true)
@@ -406,6 +512,8 @@ func run() -> void:
 	check(game.life.residents.size()==2 and game.life.residents["pelusa"].autonomous and not game.life.residents["menta"].autonomous,"both residents and individual modes persist")
 	check(game.life.selected_id=="menta" and int(game.life.relations.conflicts)==1 and int(game.life.relations.friendly_meetings)>0,"selected resident and social history persist")
 	check(game.life.residents["menta"].mood=="Loved" and game.life.residents["menta"].mood_timer>0.0,"individual emotional state survives reload")
+	check(game.life.residents["menta"].display_name=="Menta Luna" and game.life.residents["pelusa"].temperament==saved_traits[0] and game.life.residents["menta"].temperament==saved_traits[1],"custom name and rolled personalities persist")
+	check(game.life.little.achievements==saved_achievements and game.life.little.journal==saved_journal and not game.life.little.cycle and is_equal_approx(game.life.little.clock,120.0),"journal, achievements, and clock settings survive reload")
 	game.queue_free()
 	await process_frame
 	await process_frame

@@ -42,3 +42,31 @@ static func install(player: AnimationPlayer) -> void:
 			var q:=base_warning.rotation_track_interpolate(track,t)
 			warning.rotation_track_insert_key(track,t,q*Quaternion(axes[bone],float(angles[bone])*amounts[key]))
 	lib.add_animation("warning",warning)
+	# Short original sketches on the existing rig, isolated per resident.
+	add_pose(lib,sit,"knead",2.0,[0.0,0.32,0.64,0.96,1.28,1.60,2.0],{
+		"FrontUpperLeg_L":[0,-0.62,0,-0.62,0,-0.62,0],
+		"FrontLowerLeg_L":[0,-0.24,0,-0.24,0,-0.24,0],
+		"FrontUpperLeg_R":[-0.62,0,-0.62,0,-0.62,0,-0.62],
+		"FrontLowerLeg_R":[-0.24,0,-0.24,0,-0.24,0,-0.24],
+		"Neck":[0,0.10,0,0.10,0,0.10,0]})
+	add_pose(lib,player.get_animation("idle"),"stretch",2.3,[0.0,0.40,1.0,1.65,2.3],{
+		"Spine":[0,0.18,0.27,0.18,0],"Neck":[0,0.28,0.38,0.28,0],
+		"FrontUpperLeg_L":[0,-0.25,-0.40,-0.25,0],"FrontUpperLeg_R":[0,-0.25,-0.40,-0.25,0],
+		"Tail_1":[0,0.24,0.42,0.24,0]})
+	add_pose(lib,sit,"yawn",2.2,[0.0,0.30,0.82,1.25,1.80,2.2],{
+		"Jaw":[0,0.22,0.60,0.60,0.18,0],"Neck":[0,-0.10,-0.23,-0.23,-0.10,0],
+		"Head":[0,-0.10,-0.21,-0.21,-0.10,0]})
+
+static func add_pose(lib: AnimationLibrary, source: Animation, name: String, duration: float, times: Array, angles: Dictionary) -> void:
+	var clip := source.duplicate() as Animation
+	clip.resource_name=name
+	clip.length=duration
+	for track in range(clip.get_track_count()):
+		if clip.track_get_type(track)!=Animation.TYPE_ROTATION_3D: continue
+		var bone := str(clip.track_get_path(track)).get_slice(":",1)
+		if not angles.has(bone): continue
+		var base:=source.rotation_track_interpolate(track,0.0)
+		while clip.track_get_key_count(track)>0: clip.track_remove_key(track,0)
+		for i in range(times.size()):
+			clip.rotation_track_insert_key(track,times[i],base*Quaternion(Vector3.RIGHT,float(angles[bone][i])))
+	lib.add_animation(name,clip)

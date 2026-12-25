@@ -7,6 +7,14 @@ const DECAY := {"hunger":0.16,"thirst":0.21,"energy":0.13,"hygiene":0.09,"affect
 var id := ""
 var display_name := ""
 var personality := ""
+var temperament := ""
+var bladder := 0.0
+var idle_variant := 0
+var prop_entry := Vector3.ZERO
+var prop_top := Vector3.ZERO
+var prop_duration := 0.0
+var emotion: Label3D
+var wake_stretch := false
 var autonomous := true
 var needs: Dictionary = {}
 var mood := "Curious"
@@ -56,7 +64,12 @@ func initialize(node: Node3D, record: Dictionary, navigation, tint: Color) -> vo
 	floor = navigation
 	id = str(record.get("id","pelusa"))
 	display_name = str(record.get("name","Pelusa"))
-	personality = "Curious · Affectionate" if id=="pelusa" else "Playful · Territorial"
+	# Disjoint pools preserve distinguishable first two residents; roll once and save.
+	var pool := ["Curious","Affectionate","Sleepy","Glutton"] if id=="pelusa" else ["Playful","Territorial","Jealous","Shy"]
+	temperament = str(record.get("trait",""))
+	if temperament not in pool: temperament=pool[randi_range(0,pool.size()-1)]
+	personality=temperament
+	bladder=clampf(float(record.get("bladder",0.0)),0.0,100.0)
 	autonomous = bool(record.get("autonomous",true))
 	mood_override = str(record.get("mood_override",""))
 	mood_timer = clampf(float(record.get("mood_timer",0)),0.0,12.0)
@@ -146,6 +159,18 @@ func initialize(node: Node3D, record: Dictionary, navigation, tint: Color) -> vo
 	bubble.no_depth_test = true
 	bubble.visible = false
 	body.add_child(bubble)
+	emotion=Label3D.new()
+	emotion.name="EmotionBubble"
+	emotion.position=Vector3(0,1.48,0)
+	emotion.billboard=BaseMaterial3D.BILLBOARD_ENABLED
+	emotion.font_size=48
+	emotion.outline_size=9
+	emotion.pixel_size=0.006
+	emotion.no_depth_test=true
+	emotion.modulate=Color("#f9b5ba")
+	emotion.outline_modulate=Color("#56483e")
+	emotion.hide()
+	body.add_child(emotion)
 	ring = MeshInstance3D.new()
 	var torus := TorusMesh.new()
 	torus.inner_radius = 0.40
@@ -176,6 +201,8 @@ func play(clip: String, loop := true) -> void:
 func safe_position() -> Vector3:
 	if state == "carried":
 		return lift_origin
+	if state in ["prop_up","prop_down"] or (state=="acting" and action in ["litter","box_nap","box_play"]):
+		return prop_entry
 	if state in ["climb_up","climb_down","perched"]:
 		return climb_entry
 	if state in ["bed_up","bed_down"] or (state=="acting" and action=="sleep"):
@@ -184,9 +211,11 @@ func safe_position() -> Vector3:
 
 func serialize() -> Dictionary:
 	var p := safe_position()
-	return {"id":id,"name":display_name,"hunger":needs.hunger,"affection":needs.affection,"needs":needs.duplicate(true),"autonomous":autonomous,"personality":personality,"position":{"x":p.x,"z":p.z},"yaw":body.rotation.y,"mood":mood,"mood_override":mood_override,"mood_timer":mood_timer,"relationship_cooldown":relationship_cooldown}
+	return {"id":id,"name":display_name,"hunger":needs.hunger,"affection":needs.affection,"needs":needs.duplicate(true),"autonomous":autonomous,"personality":personality,"trait":temperament,"bladder":bladder,"position":{"x":p.x,"z":p.z},"yaw":body.rotation.y,"mood":mood,"mood_override":mood_override,"mood_timer":mood_timer,"relationship_cooldown":relationship_cooldown}
 
 func stop() -> void:
+	if state in ["prop_up","prop_down"] or (state=="acting" and action in ["litter","box_nap","box_play"]):
+		body.position=prop_entry
 	if state in ["bed_up","bed_down"] or (state=="acting" and action=="sleep"):
 		body.position = bed_entry
 	if state=="carried":
@@ -233,22 +262,40 @@ func update_mood() -> void:
 		mood = "Happy"
 	else:
 		mood = "Curious" if id=="pelusa" else "Playful"
+	if emotion:
+		var symbol := ""
+		if action in ["sleep","box_nap","cozy_nap"] and state=="acting": symbol="Zz"
+		elif mood in ["Loved","Friendly","Happy"] and state=="acting": symbol="♥"
+		elif mood=="Jealous": symbol="?!"
+		elif action in ["warning","tiff"]: symbol="!"
+		elif action in ["call","reply"]: symbol="♫"
+		elif action in ["groom","knead"]: symbol="✦"
+		emotion.text=symbol
+		emotion.modulate=Color("#efb2a2") if symbol in ["!","?!"] else Color("#f8c5c9") if symbol=="♥" else Color("#fff0c9")
 	if bubble:
 		bubble.text = "%s · %s" % [display_name,activity_label()]
 		bubble.modulate = Color("#f8b8a5") if mood in ["Grumpy","Annoyed","Scared"] else Color("#fff0d0")
 
 func activity_label() -> String:
 	if state == "carried": return "Being carried"
-	if state == "moving": return {"eat":"Looking for food","drink":"Looking for water","sleep":"Going to bed","play":"Going to play","social":"Visiting a friend","wander":"Exploring","retreat":"Taking space","yield":"Giving way","climb":"Finding a perch","chase":"Playing chase"}.get(action,"Walking")
+	if state == "moving": return {"eat":"Looking for food","drink":"Looking for water","sleep":"Going to bed","play":"Going to play","social":"Visiting a friend","wander":"Exploring","retreat":"Taking space","yield":"Giving way","climb":"Finding a perch","chase":"Playing chase","litter":"Finding litter tray","box_nap":"Finding a box","box_play":"Visiting cardboard box","cozy_nap":"Looking for a nap spot","summoned":"Coming to you"}.get(action,"Walking")
 	if state in ["climb_up","climb_down"]: return "Climbing"
 	if state=="perched": return "Watching from above"
-	if state in ["bed_up","bed_down"]: return "Getting comfy"
-	if state == "acting": return {"eat":"Eating","drink":"Drinking","sleep":"Sleeping","play":"Playing","groom":"Grooming","pet":"Cuddling","social":"Socializing","tiff":"Disagreeing","warning":"Hissing","call":"Calling","reply":"Answering","rest":"Resting"}.get(action,"Relaxing")
+	if state in ["bed_up","bed_down","prop_up","prop_down"]: return "Getting comfy"
+	if state == "acting": return {"eat":"Eating","drink":"Drinking","sleep":"Sleeping","play":"Playing","groom":"Grooming","pet":"Cuddling","social":"Socializing","tiff":"Disagreeing","warning":"Hissing","call":"Calling","reply":"Answering","rest":"Resting","knead":"Making biscuits","stretch":"Stretching","yawn":"Yawning","litter":"Using litter tray","box_nap":"Napping in cardboard box","box_play":"Playing in cardboard box","cozy_nap":"Napping together"}.get(action,"Relaxing")
 	return "Waiting" if not autonomous else "Relaxing"
 
 func decide() -> String:
 	# Individual drives, not a canned loop: compare the urgency of every unmet need.
 	var scores := {"eat":100.0-needs.hunger,"drink":100.0-needs.thirst,"sleep":100.0-needs.energy,"play":100.0-needs.fun+(9.0 if id!="pelusa" else 0.0),"groom":100.0-needs.hygiene,"social":(100.0-needs.affection)*0.65}
+	if bladder>=70.0: return "litter"
+	match temperament:
+		"Glutton": scores.eat+=7.0
+		"Sleepy": scores.sleep+=7.0
+		"Playful": scores.play+=7.0
+		"Affectionate","Jealous": scores.social+=6.0
+		"Curious": scores.play+=3.0
+		"Shy": scores.social=maxf(0.0,float(scores.social)-9.0)
 	var winner := "wander"
 	var highest := 32.0
 	for key in scores:
@@ -256,6 +303,11 @@ func decide() -> String:
 			winner = key
 			highest = float(scores[key])
 	if winner=="wander" and climb_cooldown<=0.0 and needs.energy>45.0: return "climb"
+	if winner=="sleep" and needs.energy>32.0 and rng.randf()<0.35: return "box_nap"
+	if winner=="play" and needs.fun>22.0 and rng.randf()<(0.42 if temperament=="Shy" else 0.23): return "box_play"
+	if winner=="wander":
+		idle_variant=(idle_variant+1)%5
+		if idle_variant in [1,3,4]: return ["wander","knead","wander","stretch","yawn"][idle_variant]
 	return winner
 
 func replan() -> void:
@@ -266,6 +318,7 @@ func replan() -> void:
 	repath_timer=0.45
 
 func begin_move(kind: String, point: Vector3) -> bool:
+	if state in ["prop_up","prop_down"] or (state=="acting" and action in ["litter","box_nap","box_play"]): body.position=prop_entry
 	if not floor.is_ready():
 		return false
 	if state in ["bed_up","bed_down"] or (state=="acting" and action=="sleep"):
@@ -323,7 +376,10 @@ func begin_action(kind: String, seconds: float) -> void:
 	events[kind] = int(events.get(kind,0))+1
 	match kind:
 		"eat","drink": play("eat")
-		"sleep": play("sleep")
+		"sleep","box_nap","cozy_nap": play("sleep")
+		"knead","stretch","yawn": play(kind); feel("Happy",seconds)
+		"litter": play("sit")
+		"box_play": play("attack"); feel("Playful",seconds)
 		"play": play("attack"); feel("Playful",seconds)
 		"groom": play("groom")
 		"pet": play("sit"); feel("Loved",seconds)
@@ -334,6 +390,13 @@ func begin_action(kind: String, seconds: float) -> void:
 		"rest": play("sit")
 		_: play("idle")
 	if activity_signal.is_valid(): activity_signal.call(self,kind)
+
+func begin_prop(kind: String, entry: Vector3, top: Vector3, duration: float) -> void:
+	prop_entry=entry
+	prop_top=top
+	prop_duration=duration
+	action=kind
+	begin_leap("prop_up",top)
 
 func begin_bed(entry: Vector3, top: Vector3) -> void:
 	bed_entry = entry
@@ -368,6 +431,7 @@ func tick(delta: float, paused_decisions: bool = false) -> String:
 	relationship_cooldown = maxf(0.0,relationship_cooldown-delta)
 	mood_timer = maxf(0.0,mood_timer-delta)
 	climb_cooldown=maxf(0.0,climb_cooldown-delta)
+	bladder=clampf(bladder+delta*(1.1 if state=="acting" and action in ["eat","drink"] else 0.38),0.0,100.0)
 	for key in DECAY:
 		raise_need(key,-float(DECAY[key])*delta)
 	var avg: float = (needs.hunger+needs.thirst+needs.energy+needs.hygiene+needs.affection+needs.fun)/6.0
@@ -399,6 +463,16 @@ func tick(delta: float, paused_decisions: bool = false) -> String:
 			climb_index=climb_steps.size()-2
 			begin_leap("climb_down",climb_steps[climb_index] if climb_index>=0 else climb_entry)
 		return ""
+	if state in ["prop_up","prop_down"]:
+		leap_time=minf(1.0,leap_time+delta/0.52)
+		body.position=leap_from.lerp(leap_to,leap_time)+Vector3(0,sin(leap_time*PI)*0.21,0)
+		if leap_time>=1.0:
+			if state=="prop_up": begin_action(action,prop_duration)
+			else:
+				var completed:=action
+				stop()
+				return "done:"+completed
+		return ""
 	if state in ["bed_up","bed_down"]:
 		leap_time = minf(1.0,leap_time+delta/0.48)
 		body.position = leap_from.lerp(leap_to,leap_time)+Vector3(0,sin(leap_time*PI)*0.24,0)
@@ -407,6 +481,7 @@ func tick(delta: float, paused_decisions: bool = false) -> String:
 				begin_action("sleep",9.0)
 			else:
 				stop()
+				return "done:bed_down"
 		return ""
 	if state == "moving":
 		if not floor.is_ready():
@@ -447,7 +522,10 @@ func tick(delta: float, paused_decisions: bool = false) -> String:
 		match action:
 			"eat": raise_need("hunger",9.0*delta)
 			"drink": raise_need("thirst",11.0*delta)
-			"sleep": raise_need("energy",6.0*delta)
+			"sleep","box_nap","cozy_nap": raise_need("energy",6.0*delta)
+			"knead": raise_need("affection",2.0*delta); raise_need("fun",2.0*delta)
+			"stretch","yawn": raise_need("energy",1.5*delta)
+			"box_play": raise_need("fun",8.0*delta)
 			"play": raise_need("fun",9.0*delta); raise_need("energy",-0.7*delta)
 			"groom": raise_need("hygiene",9.0*delta)
 			"pet": raise_need("affection",11.0*delta)
@@ -455,6 +533,9 @@ func tick(delta: float, paused_decisions: bool = false) -> String:
 			"rest": raise_need("energy",3.0*delta)
 		if remaining<=0.0:
 			var completed := action
+			if action in ["litter","box_nap","box_play"]:
+				begin_leap("prop_down",prop_entry)
+				return ""
 			if action=="sleep":
 				begin_leap("bed_down",bed_entry)
 			else:

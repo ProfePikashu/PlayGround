@@ -21,6 +21,8 @@ var life
 var save_payload: Dictionary = {}
 var walls: Dictionary = {}
 var queued_tap := Vector2.INF
+var daylight_sun: DirectionalLight3D
+var daylight_environment: Environment
 @onready var orbit = $CameraRig
 @onready var camera: Camera3D = $CameraRig/Camera3D
 @onready var cat: Node3D = $Shelter/Cats/Pelusa
@@ -93,6 +95,7 @@ func setup_lights() -> void:
 	sun.shadow_enabled = true
 	sun.directional_shadow_max_distance = 35.0
 	add_child(sun)
+	daylight_sun=sun
 	var env := WorldEnvironment.new()
 	var e := Environment.new()
 	e.background_mode = Environment.BG_COLOR
@@ -101,7 +104,16 @@ func setup_lights() -> void:
 	e.ambient_light_color = Color("#fff0df")
 	e.ambient_light_energy = 0.48
 	env.environment = e
+	daylight_environment=e
 	add_child(env)
+
+func apply_daylight(daylight: float) -> void:
+	var t:=clampf(daylight,0.0,1.0)
+	daylight_sun.light_energy=lerpf(0.24,0.95,t)
+	daylight_sun.light_color=Color("#b4c7f0").lerp(Color.WHITE,t)
+	daylight_environment.background_color=Color("#566b82").lerp(Color("#bfd2c5"),t)
+	daylight_environment.ambient_light_color=Color("#c0cceb").lerp(Color("#fff0df"),t)
+	daylight_environment.ambient_light_energy=lerpf(0.36,0.48,t)
 
 func build_world() -> void:
 	# Original furnished cutaway; walls and grounds remain first-pass art.

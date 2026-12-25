@@ -24,7 +24,9 @@ const BLOCKS := [
 	Rect2(-0.89,-6.55,1.78,0.15), Rect2(-0.89,-5.26,1.78,0.15),
 	Rect2(2.59,-3.76,0.62,0.62), Rect2(-3.21,-3.76,0.62,0.62),
 	# Garden planter islands; the center path remains wide.
-	Rect2(-2.97,3.62,1.10,1.18), Rect2(1.99,3.72,1.20,1.04)
+	Rect2(-2.97,3.62,1.10,1.18), Rect2(1.99,3.72,1.20,1.04),
+	Rect2(-2.95,2.89,0.90,0.66), Rect2(2.05,2.89,0.90,0.66),
+	Rect2(-2.97,4.92,0.94,0.68), Rect2(2.03,4.92,0.94,0.68)
 ]
 var cells: Array[Vector3] = []
 var open_cells: Dictionary = {}

@@ -13,6 +13,20 @@ signal mode_requested
 signal next_cat_requested
 signal rescue_requested
 signal activity_requested(kind: String)
+signal journal_requested
+var journal_button: Button
+var journal_panel: PanelContainer
+var journal_source
+var journal_name: LineEdit
+var journal_status: Label
+var journal_log: RichTextLabel
+var journal_achievements: RichTextLabel
+var journal_clean: Button
+var journal_call: Button
+var journal_litter: Button
+var journal_cycle: Button
+var journal_last_text := ""
+var journal_last_achievements := ""
 var resident_name: Label
 var resident_mood: Label
 var resident_activity: Label
@@ -60,6 +74,7 @@ const ICONS := {
 	"plus": '<circle cx="21" cy="21" r="15" fill="#b5cba6"/><path d="M32 32l12 12M14 21h14m-7-7v14"/>',
 	"minus": '<circle cx="21" cy="21" r="15" fill="#b5cba6"/><path d="M32 32l12 12M14 21h14"/>',
 	"home": '<path d="M5 24L24 6l19 18M10 21v21h28V21M20 42V29h8v13" fill="#dfbd8a"/>',
+	"journal": '<rect x="8" y="4" width="32" height="40" rx="5" fill="#b6c9a6"/><path d="M16 4v40M22 17h12m-12 8h12m-12 8h9"/>',
 	"book": '<path d="M3 10Q14 6 24 14Q34 6 45 10V39Q34 34 24 42Q14 34 3 39Z" fill="#e8c998"/><path d="M24 14V42M8 18l10 2m-10 5 10 2m12-7 10-2m-10 9 10-2"/>',
 	"water": '<path d="M24 3C17 14 10 22 10 30a14 14 0 0028 0C38 22 31 14 24 3Z" fill="#a3c9dc"/><path d="M16 30q0 6 6 8" stroke="#fff5e5"/>',
 	"sleep": '<path d="M32 5A19 19 0 1010 34 19 19 0 0039 37 19 19 0 0132 5Z" fill="#efd69f"/><path d="M38 5v10m-5-5h10"/>',
@@ -146,6 +161,7 @@ func _ready() -> void:
 	var stats := VBoxContainer.new()
 	row.add_child(stats)
 	resident_name = label("Pelusa",27)
+	resident_name.text_overrun_behavior=TextServer.OVERRUN_TRIM_ELLIPSIS
 	stats.add_child(resident_name)
 	resident_mood = label("Curious",19)
 	stats.add_child(resident_mood)
@@ -204,6 +220,8 @@ func _ready() -> void:
 
 	catalogue_button = button("book","Catalogue",open_catalogue,Color("#e8d6ac"),true)
 	content.add_child(catalogue_button)
+	journal_button=button("journal","Journal",func():journal_requested.emit(),Color("#d8e4bf"),true)
+	content.add_child(journal_button)
 	eye = button("eye", "Hide interface", func(): set_hidden(not hidden, true))
 	eye.name = "VisibilityEye"
 	add_child(eye)
@@ -215,7 +233,7 @@ func _ready() -> void:
 	feedback.add_theme_constant_override("shadow_offset_y", 2)
 	feedback.hide()
 	content.add_child(feedback)
-	controls = [profile,tools,actions,eye,catalogue_button,rescue_button]
+	controls = [profile,tools,actions,eye,catalogue_button,rescue_button,journal_button]
 	get_viewport().size_changed.connect(layout)
 	layout()
 
@@ -240,21 +258,28 @@ func meter(parent: VBoxContainer, title: String, color: Color, bar_width := 118,
 
 func layout() -> void:
 	var screen := get_viewport().get_visible_rect().size
-	for p in [profile,tools,actions,eye,catalogue_button,rescue_button]:
+	for p in [profile,tools,actions,eye,catalogue_button,rescue_button,journal_button]:
 		p.scale = Vector2.ONE * ui_scale
 		p.reset_size()
 	profile.position = Vector2(20,20)
 	eye.position = Vector2(screen.x - eye.size.x * ui_scale - 20,20)
 	catalogue_button.position = Vector2(eye.position.x - catalogue_button.size.x * ui_scale - 12,20)
-	rescue_button.position = Vector2(catalogue_button.position.x-rescue_button.size.x*ui_scale-12,20)
+	journal_button.position=Vector2(catalogue_button.position.x-journal_button.size.x*ui_scale-12,20)
+	rescue_button.position = Vector2(journal_button.position.x-rescue_button.size.x*ui_scale-12,20)
 	tools.position = Vector2(20,screen.y - tools.size.y * ui_scale - 20)
 	actions.position = screen - actions.size * ui_scale - Vector2(20,20)
 	feedback.position = Vector2(0,screen.y - 164)
 	feedback.size.x = screen.x
 	if is_instance_valid(settings):
 		settings.position = (screen-settings.size*settings.scale)*0.5
+	if is_instance_valid(journal_panel):
+		journal_panel.reset_size()
+		var factor:=minf(1.0,minf((screen.x-36)/journal_panel.size.x,(screen.y-36)/journal_panel.size.y))
+		journal_panel.scale=Vector2.ONE*factor
+		journal_panel.position=(screen-journal_panel.size*factor)*0.5
 
 func hit_test(point: Vector2) -> bool:
+	if is_instance_valid(journal_panel): return true
 	if is_instance_valid(catalogue) and catalogue.is_open:
 		return true
 	if is_instance_valid(settings) and settings.visible:
@@ -267,6 +292,7 @@ func hit_test(point: Vector2) -> bool:
 func set_hidden(value: bool, notify := false) -> void:
 	hidden = value
 	content.visible = not hidden
+	if hidden: close_journal()
 	eye.icon = texture("eye_off" if hidden else "eye")
 	eye.tooltip_text = "Show interface" if hidden else "Hide interface"
 	if hidden and is_instance_valid(catalogue):
@@ -345,6 +371,7 @@ var prefs := {"master":0.8,"music":0.65,"effects":0.85,"cats":0.8,"opacity":1.0,
 func open_catalogue() -> void:
 	if hidden:
 		return
+	close_journal()
 	if is_instance_valid(settings):
 		settings.hide()
 		settings.queue_free()
@@ -358,6 +385,7 @@ func open_catalogue() -> void:
 	modal_opened.emit()
 
 func open_settings() -> void:
+	close_journal()
 	if is_instance_valid(catalogue) and catalogue.is_open:
 		catalogue.close_catalogue()
 	if is_instance_valid(settings):
@@ -388,3 +416,109 @@ func open_settings() -> void:
 	box.add_child(close)
 	settings.reset_size()
 	layout()
+
+
+func close_journal() -> void:
+	if is_instance_valid(journal_panel):
+		journal_panel.hide()
+		journal_panel.queue_free()
+		journal_panel=null
+	journal_source=null
+
+func show_journal(source) -> void:
+	if hidden or is_instance_valid(journal_panel): return
+	if is_instance_valid(catalogue) and catalogue.is_open: catalogue.close_catalogue()
+	if is_instance_valid(settings): settings.hide(); settings.queue_free(); settings=null
+	modal_opened.emit()
+	journal_source=source
+	journal_panel=card(self)
+	journal_panel.name="SanctuaryJournal"
+	journal_panel.custom_minimum_size=Vector2(620,0)
+	var body:=VBoxContainer.new()
+	body.add_theme_constant_override("separation",9)
+	journal_panel.add_child(body)
+	var header:=HBoxContainer.new()
+	body.add_child(header)
+	var title:=label("Sanctuary journal",28)
+	title.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+	header.add_child(title)
+	var close:=small_button("Close",close_journal,CREAM)
+	header.add_child(close)
+	var row:=HBoxContainer.new()
+	body.add_child(row)
+	journal_name=LineEdit.new()
+	journal_name.name="ResidentNameEdit"
+	journal_name.max_length=20
+	journal_name.text=source.life.current().display_name
+	journal_name.placeholder_text="Cat name"
+	journal_name.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+	journal_name.custom_minimum_size=Vector2(170,48)
+	journal_name.add_theme_font_size_override("font_size",20)
+	journal_name.add_theme_color_override("font_color",INK)
+	journal_name.add_theme_color_override("caret_color",INK)
+	journal_name.add_theme_stylebox_override("normal",style(Color("#fffaf0"),12))
+	journal_name.text_submitted.connect(func(value: String): source.rename_selected(value); journal_name.release_focus())
+	row.add_child(journal_name)
+	var rename:=small_button("Rename",func():source.rename_selected(journal_name.text),Color("#e5d1aa"))
+	rename.name="RenameResident"
+	row.add_child(rename)
+	journal_call=small_button("Call cat",source.player_call,Color("#cde2bc"))
+	row.add_child(journal_call)
+	journal_status=label("",19)
+	body.add_child(journal_status)
+	var care:=HBoxContainer.new()
+	body.add_child(care)
+	journal_clean=small_button("Clean trays",source.clean,Color("#cde2bc"))
+	care.add_child(journal_clean)
+	journal_litter=small_button("Use tray",source.player_litter,Color("#d5e8ef"))
+	care.add_child(journal_litter)
+	journal_cycle=small_button("Cycle: on",source.toggle_cycle,Color("#e8d6ac"))
+	care.add_child(journal_cycle)
+	body.add_child(label("Recent moments",22))
+	journal_log=RichTextLabel.new()
+	journal_log.bbcode_enabled=false
+	journal_log.custom_minimum_size=Vector2(580,132)
+	journal_log.add_theme_color_override("default_color",INK)
+	journal_log.add_theme_font_size_override("normal_font_size",18)
+	body.add_child(journal_log)
+	body.add_child(label("Secret achievements",22))
+	journal_achievements=RichTextLabel.new()
+	journal_achievements.bbcode_enabled=false
+	journal_achievements.add_theme_color_override("default_color",INK)
+	journal_achievements.add_theme_font_size_override("normal_font_size",18)
+	journal_achievements.custom_minimum_size=Vector2(580,84)
+	body.add_child(journal_achievements)
+	journal_last_text=""
+	journal_last_achievements=""
+	refresh_journal()
+	layout()
+
+func refresh_journal() -> void:
+	if not is_instance_valid(journal_panel) or journal_source==null: return
+	var source=journal_source
+	var brain=source.life.current()
+	if brain==null: return
+	journal_status.text="%s  •  %s  •  Litter need %d%%
+Tray dirt: %d%% / %d%%" % [source.time_text(),brain.temperament,roundi(brain.bladder),roundi(source.dirt[0]),roundi(source.dirt[1])]
+	journal_clean.disabled=float(source.dirt[0])+float(source.dirt[1])<=0.0
+	journal_litter.disabled=brain.autonomous or brain.bladder<15.0 or brain.state in ["carried","prop_up","prop_down"]
+	journal_cycle.text="Cycle: on" if source.cycle else "Cycle: off"
+	journal_call.disabled=brain.state in ["carried","climb_up","climb_down","perched","bed_up","bed_down","prop_up","prop_down"] or brain.action in ["sleep","box_nap","litter","cozy_nap","box_play","warning","tiff"]
+	var lines: PackedStringArray=[]
+	for i in range(source.journal.size()-1,maxi(-1,source.journal.size()-21),-1):
+		var entry=source.journal[i]
+		lines.append(str(entry.get("at",""))+"  ·  "+str(entry.text))
+	var log_text:="
+".join(lines)
+	if journal_last_text!=log_text:
+		journal_log.text=log_text
+		journal_last_text=log_text
+	var unlocked: PackedStringArray=[]
+	for id in source.TITLES:
+		if source.achievements.has(id): unlocked.append("★ "+str(source.TITLES[id]))
+	var achievement_text:="%d / %d discovered" % [unlocked.size(),source.TITLES.size()]
+	if not unlocked.is_empty(): achievement_text+="
+"+"  •  ".join(unlocked)
+	if journal_last_achievements!=achievement_text:
+		journal_achievements.text=achievement_text
+		journal_last_achievements=achievement_text

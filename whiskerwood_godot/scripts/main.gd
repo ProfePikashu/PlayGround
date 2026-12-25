@@ -19,8 +19,10 @@ var music_volume := 0.65
 var effects_volume := 0.85
 var hud_opacity := 1.0
 var ui_scale := 1.0
-var pinch_start_distance := 0.0
 var cat_anim_time := 0.0
+var touch_points := {}
+var pinch_start_distance := 0.0
+var pinch_start_camera_distance := 11.5
 
 @onready var camera: Camera3D = $CameraRig/Camera3D
 @onready var cat: Node3D = $Shelter/Cats/Pelusa
@@ -36,6 +38,16 @@ func _ready() -> void:
 	setup_audio()
 	load_save()
 	update_camera(false)
+
+func _process(delta: float) -> void:
+	cat_anim_time += delta
+	var cat_visual := cat.get_node_or_null("CatVisual")
+	if cat_visual:
+		cat_visual.position.y = sin(cat_anim_time * 1.8) * 0.018
+		cat_visual.rotation.z = sin(cat_anim_time * 0.9) * 0.018
+		var tail := cat_visual.get_node_or_null("Tail")
+		if tail:
+			tail.rotation.z = -0.15 + sin(cat_anim_time * 2.2) * 0.16
 
 func setup_lights() -> void:
 	var sun := DirectionalLight3D.new()
@@ -290,6 +302,7 @@ func play_effect(pitch := 1.0) -> void:
 func _on_feed_pressed() -> void:
 	cat_hunger = minf(100.0, cat_hunger + 25.0)
 	cat_affection = minf(100.0, cat_affection + 5.0)
+	refresh_hud_status()
 	play_effect(1.12)
 	var bowl_tween := create_tween()
 	bowl_tween.tween_property(bowl, "scale", Vector3(1.12, 1.12, 1.12), 0.12)
@@ -299,22 +312,41 @@ func _on_feed_pressed() -> void:
 	cat_tween.tween_property(cat, "position:z", bowl.position.z + 0.1, 0.35)
 	save_game()
 
+func refresh_hud_status() -> void:
+	var root := hud.get_node_or_null("HUDRoot")
+	if root == null:
+		return
+	var status := root.get_node_or_null("../none")
+	for child in root.get_children():
+		if child is Panel:
+			for label in child.get_children():
+				if label is Label:
+					if label.text.begins_with("Hunger"):
+						label.text = "Hunger  " + str(int(cat_hunger))
+					elif label.text.begins_with("Affection"):
+						label.text = "Affection  " + str(int(cat_affection))
+
 func _on_hide_hud() -> void:
-	hud_hidden = !hud_hidden
-	hud.visible = !hud_hidden
-	if hud_hidden:
+	hud_hidden = true
+	var root := hud.get_node_or_null("HUDRoot")
+	if root:
+		root.visible = false
+	if hud.get_node_or_null("RestoreHudButton") == null:
 		var restore := Button.new()
 		restore.name = "RestoreHudButton"
 		restore.text = "HUD"
-		restore.position = Vector2(1800, 20)
+		restore.position = Vector2(get_viewport().get_visible_rect().size.x - 110, 20)
 		restore.size = Vector2(90, 64)
 		restore.pressed.connect(_on_restore_hud.bind(restore))
-		$HUD.add_child(restore)
+		hud.add_child(restore)
 
 func _on_restore_hud(button: Button) -> void:
 	button.queue_free()
 	hud_hidden = false
-	hud.visible = true
+	var root := hud.get_node_or_null("HUDRoot")
+	if root:
+		root.visible = true
+	save_game()
 
 func _on_settings() -> void:
 	var dialog := Window.new()
@@ -409,17 +441,34 @@ func _input(event: InputEvent) -> void:
 		camera_target.x = clampf(camera_target.x - delta.x * 0.012, -3.0, 3.0)
 		camera_target.z = clampf(camera_target.z - delta.y * 0.012, -2.5, 2.5)
 		update_camera(true)
+
 	if event is InputEventScreenTouch:
-		dragging = event.pressed
-		last_pointer = event.position
 		if event.pressed:
+			touch_points[event.index] = event.position
+		else:
+			touch_points.erase(event.index)
+		if touch_points.size() >= 2:
+			var points := touch_points.values()
+			pinch_start_distance = points[0].distance_to(points[1])
+			pinch_start_camera_distance = camera_distance
+		else:
 			pinch_start_distance = 0.0
+			last_pointer = event.position
+
 	if event is InputEventScreenDrag:
-		var touch_delta: Vector2 = event.position - last_pointer
-		last_pointer = event.position
-		camera_target.x = clampf(camera_target.x - touch_delta.x * 0.012, -3.0, 3.0)
-		camera_target.z = clampf(camera_target.z - touch_delta.y * 0.012, -2.5, 2.5)
-		update_camera(true)
+		touch_points[event.index] = event.position
+		if touch_points.size() >= 2:
+			var points := touch_points.values()
+			var current_distance: float = points[0].distance_to(points[1])
+			if pinch_start_distance > 0.0:
+				camera_distance = clampf(pinch_start_camera_distance * pinch_start_distance / maxf(current_distance, 1.0), 7.0, 18.0)
+				update_camera(false)
+		else:
+			var touch_delta: Vector2 = event.position - last_pointer
+			last_pointer = event.position
+			camera_target.x = clampf(camera_target.x - touch_delta.x * 0.012, -3.0, 3.0)
+			camera_target.z = clampf(camera_target.z - touch_delta.y * 0.012, -2.5, 2.5)
+			update_camera(true)
 
 func update_camera(animate: bool) -> void:
 	var yaw := deg_to_rad(camera_yaw)
@@ -433,16 +482,12 @@ func update_camera(animate: bool) -> void:
 	camera.look_at(camera_target, Vector3.UP)
 
 func save_game() -> void:
-	var legacy := ""
-	if FileAccess.file_exists(SAVE_PATH):
-		legacy = FileAccess.get_file_as_string(SAVE_PATH)
 	var data := {
 		"version": 1,
 		"migration_source": "whiskerwoodSave",
 		"cats": [{"name":"Pelusa","hunger":cat_hunger,"affection":cat_affection}],
 		"settings":{"hud_hidden":hud_hidden,"hud_opacity":hud_opacity,"ui_scale":ui_scale,"master_volume":master_volume,"music_volume":music_volume,"effects_volume":effects_volume},
-		"camera":{"distance":camera_distance,"target":{"x":camera_target.x,"z":camera_target.z}},
-		"legacy_preexisting_json": legacy
+		"camera":{"distance":camera_distance,"target":{"x":camera_target.x,"z":camera_target.z}}
 	}
 	var file := FileAccess.open(SAVE_PATH, FileAccess.WRITE)
 	file.store_string(JSON.stringify(data))
@@ -489,5 +534,11 @@ func load_save() -> void:
 				loaded = true
 	if hud_hidden:
 		hud.visible = false
+	else:
+		hud.visible = true
+		var root := hud.get_node_or_null("HUDRoot")
+		if root:
+			root.visible = true
 	apply_audio_volumes()
 	modulate_hud()
+	_set_ui_scale(ui_scale * 100.0)

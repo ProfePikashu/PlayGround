@@ -3,6 +3,10 @@ extends Node3D
 const SAVE_PATH := "user://whiskerwood_native_save_v1.json"
 const LIFE_SCRIPT := preload("res://scripts/shelter_life.gd")
 const FURNITURE_SCENE := preload("res://assets/models/shelter/furnishings.glb")
+const ANNEX_SCENE := preload("res://assets/models/shelter/annex.glb")
+const CAT_SOUNDS := preload("res://scripts/cat_sounds.gd")
+var cat_sounds
+var cat_volume := 0.80
 var cat_hunger := 68.0
 var cat_affection := 54.0
 var master_volume := 0.8
@@ -110,15 +114,29 @@ func build_world() -> void:
 			add_box(Vector3(-3.40+x*0.50,0.047,-2.43+z*0.60),Vector3(0.485,0.014,0.585),tint)
 			var tile := Color("#c0d5d0").lerp(Color("#dce9e1"),float((x*3+z*5)%5)/8.0)
 			add_box(Vector3(0.30+x*0.50,0.047,-2.43+z*0.60),Vector3(0.485,0.014,0.585),tile)
-	# Tall walls on far sides, low rim on the near sides. Near walls cannot occlude cats.
+	# A contiguous playroom and a fenced, walkable garden extend both ends.
+	add_box(Vector3(0,-0.18,-4.90),Vector3(7.9,0.36,4.25),Color("#bfa686"))
+	add_box(Vector3(0,-0.18,4.26),Vector3(7.9,0.36,2.92),Color("#bfa686"))
+	add_box(Vector3(0,0.02,-4.90),Vector3(7.44,0.08,4.20),Color("#d8c0a3"))
+	for i in range(15):
+		var tint := Color("#dcbf99").lerp(Color("#f1d9b7"),float(i%4)/5.0)
+		add_box(Vector3(-3.48+i*0.50,0.052,-4.90),Vector3(0.485,0.018,4.15),tint)
+	add_box(Vector3(0,0.02,4.26),Vector3(7.46,0.08,2.90),Color("#9fc583"))
+	# Short internal door partitions leave 2.4m openings at both ends.
+	for z in [-2.8,2.8]:
+		for side_sign in [-1.0,1.0]:
+			add_box(Vector3(side_sign*2.475,0.24,z),Vector3(2.55,0.48,0.16),Color("#dcc5a6"))
+			add_box(Vector3(side_sign*1.23,0.52,z),Vector3(0.16,1.04,0.22),Color("#fff0da"))
+	# Tall walls on the outside only. Near walls cannot occlude cats.
 	for side in ["left","right","back","front"]:
 		var group := Node3D.new()
 		group.name = side.capitalize()+"Wall"
 		$Shelter.add_child(group)
 		walls[side] = group
 		var is_side: bool = side in ["left","right"]
-		var center := Vector3(-3.75 if side=="left" else 3.75,0.92,0) if is_side else Vector3(0,0.92,-2.80 if side=="back" else 2.80)
-		var extent := Vector3(0.16,1.75,5.75) if is_side else Vector3(7.6,1.75,0.16)
+		var center := Vector3(-3.75 if side=="left" else 3.75,0.92,-2.10) if is_side else Vector3(0,0.92,-7.0 if side=="back" else 5.72)
+		if side=="front": continue
+		var extent := Vector3(0.16,1.75,9.95) if is_side else Vector3(7.6,1.75,0.16)
 		var low_size := Vector3(extent.x,0.22,extent.z)
 		add_box(Vector3(center.x,0.11,center.z),low_size,Color("#e4d1b5"))
 		var wall := add_box(center,extent,Color("#b5c9bb") if side in ["left","back"] else Color("#e2c2ae"))
@@ -128,6 +146,7 @@ func build_world() -> void:
 		# Frame, inset glass and crossbars on each wall's inside face.
 		var inside := Vector3(0.12 if side=="left" else -0.12,0.22,0) if is_side else Vector3(0,0.22,0.12 if side=="back" else -0.12)
 		var window_pos := center+inside
+		if is_side: window_pos.z=0.0
 		var window_size := Vector3(0.07,0.75,1.50) if is_side else Vector3(1.5,0.75,0.07)
 		var frame := add_box(window_pos,window_size+Vector3(0.03,0.16,0.03),Color("#fff0dc"))
 		frame.reparent(group)
@@ -137,12 +156,20 @@ func build_world() -> void:
 		cross.reparent(group)
 		var cross2 := add_box(window_pos+inside.normalized()*0.09,Vector3(window_size.x,0.055,window_size.z),Color("#fff0dc"))
 		cross2.reparent(group)
-	add_box(Vector3(0,0.15,-1.65),Vector3(0.12,0.30,2.15),Color("#e7c9a3"))
-	add_box(Vector3(0,0.15,1.88),Vector3(0.12,0.30,1.68),Color("#e7c9a3"))
+		if is_side:
+			for frame_part in [frame,glass,cross,cross2]:
+				var duplicate := frame_part.duplicate() as MeshInstance3D
+				group.add_child(duplicate)
+				duplicate.global_position.z=-4.90
+	add_box(Vector3(0,0.15,-1.50),Vector3(0.12,0.30,0.92),Color("#e7c9a3"))
+	add_box(Vector3(0,0.15,1.50),Vector3(0.12,0.30,0.92),Color("#e7c9a3"))
 	# Original beveled and upholstered furnishings authored in Blender.
 	var furnishings := FURNITURE_SCENE.instantiate()
 	furnishings.name = "Furnishings"
 	$Shelter.add_child(furnishings)
+	var annex := ANNEX_SCENE.instantiate()
+	annex.name="Annex"
+	$Shelter.add_child(annex)
 	make_outdoor_garden()
 	bowl.position = Vector3(2.2,0.12,0.9)
 	make_bowl(bowl)
@@ -221,6 +248,10 @@ func setup_audio() -> void:
 	music.name = "Music"
 	music.volume_db = linear_to_db(master_volume * music_volume)
 	add_child(music)
+	cat_sounds=CAT_SOUNDS.new()
+	cat_sounds.name="CatSounds"
+	add_child(cat_sounds)
+	cat_sounds.set_volume(master_volume,cat_volume)
 
 func play_effect(pitch := 1.0) -> void:
 	if DisplayServer.get_name() == "headless":
@@ -276,17 +307,19 @@ func _on_pet_pressed() -> void:
 func refresh_hud() -> void:
 	if life != null: life.update_ui()
 	else: hud.update_needs(cat_hunger,cat_affection)
-	hud.prefs = {"master":master_volume,"music":music_volume,"effects":effects_volume,"opacity":hud_opacity,"scale":ui_scale}
+	hud.prefs = {"master":master_volume,"music":music_volume,"effects":effects_volume,"cats":cat_volume,"opacity":hud_opacity,"scale":ui_scale}
 	hud.set_preferences(hud_opacity,ui_scale)
 	hud.set_hidden(hud_hidden)
 	$Music.volume_db = linear_to_db(maxf(0.0001,master_volume*music_volume))
 	$Effects.volume_db = linear_to_db(maxf(0.0001,master_volume*effects_volume))
+	cat_sounds.set_volume(master_volume,cat_volume)
 
 func change_setting(key: String, value: float) -> void:
 	match key:
 		"master": master_volume = value
 		"music": music_volume = value
 		"effects": effects_volume = value
+		"cats": cat_volume = value
 		"opacity": hud_opacity = value
 		"scale": ui_scale = value
 	refresh_hud()
@@ -300,7 +333,7 @@ func save_game() -> void:
 	var settings = save_payload.get("settings",{})
 	if not settings is Dictionary:
 		settings = {}
-	settings.merge({"hud_hidden":hud_hidden,"hud_opacity":hud_opacity,"ui_scale":ui_scale,"master_volume":master_volume,"music_volume":music_volume,"effects_volume":effects_volume},true)
+	settings.merge({"hud_hidden":hud_hidden,"hud_opacity":hud_opacity,"ui_scale":ui_scale,"master_volume":master_volume,"music_volume":music_volume,"effects_volume":effects_volume,"cat_volume":cat_volume},true)
 	save_payload["settings"] = settings
 	save_payload["camera"] = {"zoom":orbit.zoom,"yaw":orbit.yaw,"target":{"x":orbit.focus.x,"z":orbit.focus.z}}
 	var file := FileAccess.open(SAVE_PATH,FileAccess.WRITE)
@@ -333,6 +366,7 @@ func load_save() -> void:
 		master_volume = clampf(float(settings.get("master_volume",settings.get("masterVolume",0.8))),0,1)
 		music_volume = clampf(float(settings.get("music_volume",settings.get("musicVolume",0.65))),0,1)
 		effects_volume = clampf(float(settings.get("effects_volume",settings.get("effectsVolume",0.85))),0,1)
+		cat_volume = clampf(float(settings.get("cat_volume",0.80)),0,1)
 	var view = save_payload.get("camera",{})
 	# Old perspective distance did not represent zoom: reset old camera framing once.
 	if view is Dictionary and view.has("zoom"):

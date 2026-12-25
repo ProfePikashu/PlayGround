@@ -340,7 +340,7 @@ func message(text: String) -> void:
 	feedback_tween.tween_property(feedback,"modulate:a",0.0,0.25)
 	feedback_tween.tween_callback(feedback.hide)
 
-var prefs := {"master":0.8,"music":0.65,"effects":0.85,"opacity":1.0,"scale":1.0}
+var prefs := {"master":0.8,"music":0.65,"effects":0.85,"cats":0.8,"opacity":1.0,"scale":1.0}
 
 func open_catalogue() -> void:
 	if hidden:
@@ -369,10 +369,10 @@ func open_settings() -> void:
 	box.add_theme_constant_override("separation",14)
 	settings.add_child(box)
 	box.add_child(label("Settings",30))
-	for key in ["master","music","effects","opacity","scale"]:
+	for key in ["master","music","effects","cats","opacity","scale"]:
 		var row := HBoxContainer.new()
 		box.add_child(row)
-		var title := label({"master":"Master volume","music":"Music*","effects":"Effects","opacity":"HUD opacity","scale":"UI size"}[key],20)
+		var title := label({"master":"Master volume","music":"Music*","effects":"Effects","cats":"Cat sounds","opacity":"HUD opacity","scale":"UI size"}[key],20)
 		title.custom_minimum_size.x = 160
 		row.add_child(title)
 		var slider := HSlider.new()

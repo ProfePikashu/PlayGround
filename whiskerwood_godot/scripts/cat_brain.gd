@@ -1,5 +1,6 @@
 extends RefCounted
 ## One independent resident. All simulation is local; animation clips are from the installed GLB.
+const MOTION := preload("res://scripts/cat_motion.gd")
 const CAT_SCENE := preload("res://assets/models/cat/pelusa.glb")
 const DEFAULT_NEEDS := {"hunger":68.0,"thirst":76.0,"energy":63.0,"hygiene":83.0,"affection":54.0,"fun":47.0,"wellbeing":90.0}
 const DECAY := {"hunger":0.16,"thirst":0.21,"energy":0.13,"hygiene":0.09,"affection":0.055,"fun":0.25}
@@ -37,6 +38,18 @@ var stuck_timer := 0.0
 var last_position := Vector3.ZERO
 var events: Dictionary = {}
 var avoid_peer: Callable
+var route_provider: Callable
+var route_points := PackedVector3Array()
+var route_index := 0
+var repath_timer := 0.0
+var retry_action := ""
+var retry_goal := Vector3.ZERO
+var retry_count := 0
+var climb_cooldown := 3.0
+var climb_steps: Array[Vector3] = []
+var climb_index := 0
+var climb_entry := Vector3.ZERO
+var activity_signal: Callable
 
 func initialize(node: Node3D, record: Dictionary, navigation, tint: Color) -> void:
 	body = node
@@ -101,6 +114,7 @@ func initialize(node: Node3D, record: Dictionary, navigation, tint: Color) -> vo
 				copy.add_animation(clip,library.get_animation(clip).duplicate())
 			animation.remove_animation_library(library_name)
 			animation.add_animation_library(library_name,copy)
+	MOTION.install(animation)
 	var area := Area3D.new()
 	area.name = "CatPicking"
 	area.collision_layer = 2
@@ -162,6 +176,8 @@ func play(clip: String, loop := true) -> void:
 func safe_position() -> Vector3:
 	if state == "carried":
 		return lift_origin
+	if state in ["climb_up","climb_down","perched"]:
+		return climb_entry
 	if state in ["bed_up","bed_down"] or (state=="acting" and action=="sleep"):
 		return bed_entry
 	return floor.nearest_floor(body.position)
@@ -175,6 +191,12 @@ func stop() -> void:
 		body.position = bed_entry
 	if state=="carried":
 		body.position = lift_origin
+	if state in ["climb_up","climb_down","perched"]:
+		body.position=climb_entry
+	climb_steps.clear()
+	retry_action=""
+	retry_count=0
+	route_points.clear()
 	state = "idle"
 	action = ""
 	target_peer = ""
@@ -217,9 +239,11 @@ func update_mood() -> void:
 
 func activity_label() -> String:
 	if state == "carried": return "Being carried"
-	if state == "moving": return {"eat":"Looking for food","drink":"Looking for water","sleep":"Going to bed","play":"Going to play","social":"Visiting a friend","wander":"Exploring","retreat":"Taking space"}.get(action,"Walking")
+	if state == "moving": return {"eat":"Looking for food","drink":"Looking for water","sleep":"Going to bed","play":"Going to play","social":"Visiting a friend","wander":"Exploring","retreat":"Taking space","yield":"Giving way","climb":"Finding a perch","chase":"Playing chase"}.get(action,"Walking")
+	if state in ["climb_up","climb_down"]: return "Climbing"
+	if state=="perched": return "Watching from above"
 	if state in ["bed_up","bed_down"]: return "Getting comfy"
-	if state == "acting": return {"eat":"Eating","drink":"Drinking","sleep":"Sleeping","play":"Playing","groom":"Grooming","pet":"Cuddling","social":"Socializing","tiff":"Disagreeing","rest":"Resting"}.get(action,"Relaxing")
+	if state == "acting": return {"eat":"Eating","drink":"Drinking","sleep":"Sleeping","play":"Playing","groom":"Grooming","pet":"Cuddling","social":"Socializing","tiff":"Disagreeing","warning":"Hissing","call":"Calling","reply":"Answering","rest":"Resting"}.get(action,"Relaxing")
 	return "Waiting" if not autonomous else "Relaxing"
 
 func decide() -> String:
@@ -231,21 +255,60 @@ func decide() -> String:
 		if float(scores[key])>highest:
 			winner = key
 			highest = float(scores[key])
+	if winner=="wander" and climb_cooldown<=0.0 and needs.energy>45.0: return "climb"
 	return winner
+
+func replan() -> void:
+	route_points = route_provider.call(self,goal) if route_provider.is_valid() else floor.route(body.position,goal)
+	route_index=0
+	while route_index<route_points.size() and body.position.distance_to(route_points[route_index])<0.07:
+		route_index+=1
+	repath_timer=0.45
 
 func begin_move(kind: String, point: Vector3) -> bool:
 	if not floor.is_ready():
 		return false
 	if state in ["bed_up","bed_down"] or (state=="acting" and action=="sleep"):
 		body.position = bed_entry
+	if state in ["climb_up","climb_down","perched"]:
+		body.position=climb_entry
+		climb_steps.clear()
 	action = kind
 	goal = floor.nearest_floor(point)
 	nav.target_position = goal
 	state = "moving"
 	last_position = body.position
 	stuck_timer = 0.0
-	play("run" if kind=="retreat" else "walk")
+	replan()
+	play("run" if kind in ["retreat","chase"] else "walk")
 	return true
+
+func begin_yield(point: Vector3) -> void:
+	if action!="yield":
+		retry_action=action
+		retry_goal=goal
+	retry_count+=1
+	begin_move("yield",point)
+
+func resume_after_yield() -> void:
+	var pending := retry_action
+	var destination := retry_goal
+	retry_action=""
+	if pending.is_empty() or retry_count>3:
+		retry_count=0
+		stop()
+	else:
+		begin_move(pending,destination)
+
+func begin_climb(steps: Array[Vector3]) -> void:
+	if steps.is_empty(): stop(); return
+	climb_entry=body.position
+	climb_steps=steps.duplicate()
+	climb_index=0
+	climb_cooldown=28.0
+	action="climb"
+	events["climb"]=int(events.get("climb",0))+1
+	begin_leap("climb_up",climb_steps[0])
 
 func face(target: Vector3) -> void:
 	var direction := target-body.position
@@ -262,12 +325,15 @@ func begin_action(kind: String, seconds: float) -> void:
 		"eat","drink": play("eat")
 		"sleep": play("sleep")
 		"play": play("attack"); feel("Playful",seconds)
-		"groom": play("idle_alt")
+		"groom": play("groom")
 		"pet": play("sit"); feel("Loved",seconds)
 		"social": play("sit"); feel("Friendly",seconds)
+		"warning": play("warning"); feel("Annoyed",seconds+3.0)
 		"tiff": play("attack"); feel("Annoyed",seconds+3.0)
+		"call","reply": play("call"); feel("Curious",seconds)
 		"rest": play("sit")
 		_: play("idle")
+	if activity_signal.is_valid(): activity_signal.call(self,kind)
 
 func begin_bed(entry: Vector3, top: Vector3) -> void:
 	bed_entry = entry
@@ -301,11 +367,37 @@ func finish_carry(destination: Vector3) -> void:
 func tick(delta: float, paused_decisions: bool = false) -> String:
 	relationship_cooldown = maxf(0.0,relationship_cooldown-delta)
 	mood_timer = maxf(0.0,mood_timer-delta)
+	climb_cooldown=maxf(0.0,climb_cooldown-delta)
 	for key in DECAY:
 		raise_need(key,-float(DECAY[key])*delta)
 	var avg: float = (needs.hunger+needs.thirst+needs.energy+needs.hygiene+needs.affection+needs.fun)/6.0
 	needs.wellbeing = move_toward(float(needs.wellbeing),avg,delta*0.6)
 	if state == "carried":
+		return ""
+	if state in ["climb_up","climb_down"]:
+		leap_time=minf(1.0,leap_time+delta/0.58)
+		body.position=leap_from.lerp(leap_to,leap_time)+Vector3(0,sin(leap_time*PI)*0.20,0)
+		if leap_time>=1.0:
+			if state=="climb_up":
+				climb_index+=1
+				if climb_index<climb_steps.size():
+					begin_leap("climb_up",climb_steps[climb_index])
+				else:
+					state="perched"; remaining=4.5; play("sit"); feel("Happy",5.0)
+			else:
+				climb_index-=1
+				if climb_index>=0: begin_leap("climb_down",climb_steps[climb_index])
+				elif body.position.distance_to(climb_entry)>0.07: begin_leap("climb_down",climb_entry)
+				else:
+					stop()
+					return "done:climb"
+		return ""
+	if state=="perched":
+		remaining-=delta
+		raise_need("fun",6.0*delta)
+		if remaining<=0.0:
+			climb_index=climb_steps.size()-2
+			begin_leap("climb_down",climb_steps[climb_index] if climb_index>=0 else climb_entry)
 		return ""
 	if state in ["bed_up","bed_down"]:
 		leap_time = minf(1.0,leap_time+delta/0.48)
@@ -319,35 +411,35 @@ func tick(delta: float, paused_decisions: bool = false) -> String:
 	if state == "moving":
 		if not floor.is_ready():
 			return ""
-		var next := nav.get_next_path_position()
-		if body.position.distance_to(goal)<0.19 or (nav.is_navigation_finished() and body.position.distance_to(goal)<0.40):
+		if body.position.distance_to(goal)<0.095:
 			var completed := action
 			state = "idle"
+			if completed!="yield":
+				retry_count=0
+				retry_action=""
 			return "arrived:"+completed
-		var offset := next-body.position
-		offset.y = 0.0
-		if offset.length()>0.025:
-			body.rotation.y = lerp_angle(body.rotation.y,atan2(offset.x,offset.z),minf(1.0,delta*10.0))
-			var step := offset.normalized()*minf(offset.length(),delta*(1.8 if action=="retreat" else 1.15))
-			var p := body.position+step
-			if floor.walkable(p) and (not avoid_peer.is_valid() or bool(avoid_peer.call(self,p))):
-				body.position = p
-			elif avoid_peer.is_valid():
-				# A short sidestep yields to another cat without walking through furniture.
-				var side := Vector3(-step.z,0,step.x)
-				for sign_value in [1.0,-1.0]:
-					var alternative: Vector3=body.position+side*sign_value
-					if floor.walkable(alternative) and bool(avoid_peer.call(self,alternative)):
-						body.position=alternative
-						break
-		if body.position.distance_to(last_position)>0.05:
-			stuck_timer = 0.0
-			last_position = body.position
+		repath_timer-=delta
+		var moved := false
+		while route_index<route_points.size() and body.position.distance_to(route_points[route_index])<0.045:
+			route_index+=1
+		if route_index<route_points.size():
+			var offset := route_points[route_index]-body.position
+			offset.y=0.0
+			if offset.length()>0.001:
+				var step := offset.normalized()*minf(offset.length(),delta*(1.85 if action in ["retreat","chase"] else 1.35))
+				var p:=body.position+step
+				if floor.walkable(p) and (not avoid_peer.is_valid() or bool(avoid_peer.call(self,p))):
+					body.rotation.y=lerp_angle(body.rotation.y,atan2(offset.x,offset.z),minf(1.0,delta*10.0))
+					body.position=p
+					moved=true
+		if moved:
+			stuck_timer=maxf(0,stuck_timer-delta*0.5)
 		else:
-			stuck_timer += delta
-		if stuck_timer>1.5:
-			stop()
-			return "blocked"
+			stuck_timer+=delta
+			if repath_timer<=0.0: replan()
+		if stuck_timer>=1.35:
+			stuck_timer=0.0
+			return "blocked:"+action
 		return ""
 	if state == "acting":
 		remaining -= delta

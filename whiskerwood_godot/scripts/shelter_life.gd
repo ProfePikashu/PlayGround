@@ -2,6 +2,8 @@ extends Node
 ## Resident scheduling, safe interaction targets, social simulation and gesture ownership.
 const BRAIN := preload("res://scripts/cat_brain.gd")
 const FLOOR := preload("res://scripts/shelter_navigation.gd")
+const LITTLE := preload("res://scripts/little_personalities.gd")
+var little
 const HOLD_SECONDS := 0.44
 const HOLD_SLOP := 12.0
 const FOOD := Vector3(1.35,0.06,0.90)
@@ -59,6 +61,10 @@ func initialize(world, records, simulation) -> void:
 		add_companion(companion)
 	if not residents.has(selected_id): selected_id="pelusa"
 	make_activity_props()
+	little=LITTLE.new()
+	little.name="LittlePersonalities"
+	add_child(little)
+	little.initialize(self,simulation.get("little",{}) if simulation is Dictionary else {})
 	game.orbit.cat_input = handle_pointer
 	game.hud.mode_requested.connect(toggle_mode)
 	game.hud.next_cat_requested.connect(next_resident)
@@ -88,6 +94,7 @@ func rescue() -> void:
 	add_companion({"id":"menta","name":"Menta","autonomous":true})
 	select("menta")
 	game.hud.message("Menta has a home!")
+	little.note("Menta found a home.")
 	game.save_game()
 
 func make_activity_props() -> void:
@@ -134,13 +141,13 @@ func route_for(brain, goal: Vector3) -> PackedVector3Array:
 	var peers: Array = []
 	for other in residents.values():
 		if other==brain or other.state=="carried": continue
-		peers.append(other.safe_position() if other.body.position.y>0.30 else other.body.position)
+		peers.append(other.safe_position() if other.body.position.y>0.30 or other.state in ["prop_up","prop_down"] or (other.state=="acting" and other.action in ["litter","box_nap","box_play"]) else other.body.position)
 	return floor.route(brain.body.position,goal,peers)
 
 func clear_of_peers(brain, point: Vector3) -> bool:
 	for other in residents.values():
 		if other==brain or other.state=="carried": continue
-		var occupied: Vector3=other.safe_position() if other.body.position.y>0.30 else other.body.position
+		var occupied: Vector3=other.safe_position() if other.body.position.y>0.30 or other.state in ["prop_up","prop_down"] or (other.state=="acting" and other.action in ["litter","box_nap","box_play"]) else other.body.position
 		var old_distance: float=brain.body.position.distance_to(occupied)
 		var new_distance: float=point.distance_to(occupied)
 		if new_distance<0.68 and new_distance<old_distance-0.001: return false
@@ -180,6 +187,7 @@ func unblock(brain) -> void:
 func on_activity(brain, kind: String) -> void:
 	if kind in ["call","reply"]: game.cat_sounds.vocal(brain,kind)
 	elif kind=="pet" or (kind=="social" and brain.id=="pelusa"): game.cat_sounds.vocal(brain,"purr")
+	if kind=="pet" and little!=null: little.on_pet(brain)
 
 func create_annex_bowl(at: Vector3, water: bool) -> void:
 	var node := Node3D.new()
@@ -229,6 +237,7 @@ func toggle_mode() -> void:
 	if brain==null: return
 	cancel_pointer()
 	cancel_social(brain)
+	little.summons.erase(brain.id)
 	brain.set_auto(not brain.autonomous)
 	game.hud.message(brain.display_name+(" explores independently" if brain.autonomous else " · Manual care: hold and drag"))
 	update_ui()
@@ -237,6 +246,7 @@ func toggle_mode() -> void:
 func manual_action(kind: String) -> void:
 	var brain = current()
 	if brain==null or brain.autonomous or brain.state=="carried": return
+	little.summons.erase(brain.id)
 	if kind=="pet":
 		brain.stop()
 		brain.begin_action("pet",2.0)
@@ -248,6 +258,9 @@ func manual_action(kind: String) -> void:
 
 func order(brain, kind: String) -> void:
 	match kind:
+		"litter","box_nap","box_play": little.route_prop(brain,kind)
+		"knead": brain.begin_action(kind,4.0)
+		"stretch","yawn": brain.begin_action(kind,2.3)
 		"eat": brain.begin_move(kind,FOOD if brain.id=="pelusa" else Vector3(2.0,0.06,-3.45))
 		"drink": brain.begin_move(kind,WATER if brain.id=="pelusa" else Vector3(-2.0,0.06,-3.45))
 		"sleep": brain.begin_move(kind,BED_ENTRY_A if brain.id=="pelusa" else BED_ENTRY_B)
@@ -268,6 +281,9 @@ func order(brain, kind: String) -> void:
 
 func arrived(brain, kind: String) -> void:
 	match kind:
+		"litter","box_nap","box_play": little.arrive_prop(brain,kind)
+		"cozy_nap": brain.begin_action(kind,10.0)
+		"summoned": little.complete(brain,kind); brain.begin_action("rest",2.0)
 		"eat": brain.face(Vector3(2.2,0.06,0.9) if brain.id=="pelusa" else Vector3(2.9,0.06,-3.45)); brain.begin_action(kind,4.5)
 		"drink": brain.face(Vector3(2.2,0.06,-0.15) if brain.id=="pelusa" else Vector3(-2.9,0.06,-3.45)); brain.begin_action(kind,4.5)
 		"sleep": brain.begin_bed(brain.body.position,BED_A if brain.id=="pelusa" else BED_B)
@@ -338,6 +354,8 @@ func update_social(delta: float) -> void:
 					b.raise_need("affection",-3.0)
 					relations.friendship=clampf(float(relations.friendship)-8.0,-100.0,100.0)
 					relations.conflicts=int(relations.conflicts)+1
+					little.note(a.display_name+" and "+b.display_name+" had a disagreement.")
+					little.unlock("first_tiff")
 					game.save_game()
 				else:
 					confrontation.clear()
@@ -350,7 +368,8 @@ func social_encounter(a,b) -> void:
 	if not a.autonomous or not b.autonomous or a.state=="carried" or b.state=="carried" or a.relationship_cooldown>0 or b.relationship_cooldown>0: return
 	if a.body.position.y>0.30 or b.body.position.y>0.30 or a.action=="sleep" or b.action=="sleep": return
 	var irritation: bool = a.needs.hunger<43 or b.needs.hunger<43 or a.needs.energy<38 or b.needs.energy<38 or float(relations.friendship)<-15.0
-	var conflict: bool = irritation or (float(relations.friendship)<15.0 and a.rng.randf()<0.25)
+	var territorial: bool=a.temperament=="Territorial" or b.temperament=="Territorial"
+	var conflict: bool = irritation or (float(relations.friendship)<15.0 and a.rng.randf()<(0.35 if territorial else 0.20))
 	a.face(b.body.position)
 	b.face(a.body.position)
 	a.relationship_cooldown=20.0
@@ -366,6 +385,7 @@ func social_encounter(a,b) -> void:
 		b.begin_action("social",3.5)
 		relations.friendship=clampf(float(relations.friendship)+6.0,-100.0,100.0)
 		relations.friendly_meetings=int(relations.friendly_meetings)+1
+		little.note(a.display_name+" and "+b.display_name+" are getting along.")
 		game.hud.message(a.display_name+" and "+b.display_name+" are making friends")
 	game.save_game()
 
@@ -379,6 +399,7 @@ func _physics_process(delta: float) -> void:
 				held_id = candidate_id
 				candidate_id = ""
 				select(held_id)
+				little.summons.erase(brain.id)
 				brain.start_carry()
 				game.orbit.fingers.clear()
 				game.orbit.mouse_mode=0
@@ -397,14 +418,30 @@ func _physics_process(delta: float) -> void:
 		if event.begins_with("decide:"): order(brain,event.get_slice(":",1))
 		elif event.begins_with("arrived:"): arrived(brain,event.get_slice(":",1))
 		elif event.begins_with("blocked:"): unblock(brain)
-		elif event=="done:social" and brain.autonomous and brain.needs.energy>60.0 and residents.size()==2:
+		elif event=="done:reply" and little.summons.has(brain.id):
+			var target: Vector3=little.summons[brain.id]
+			little.summons.erase(brain.id)
+			brain.begin_move("summoned",target)
+		elif event in ["done:litter","done:box_nap","done:box_play","done:knead"]: little.complete(brain,event.get_slice(":",1))
+		elif event=="done:bed_down" and brain.autonomous:
+			brain.wake_stretch=true
+			brain.begin_action("yawn",2.2)
+		elif event=="done:yawn" and brain.wake_stretch:
+			brain.wake_stretch=false
+			if brain.autonomous: brain.begin_action("stretch",2.3)
+		elif event=="done:social" and brain.autonomous and residents.size()==2:
 			var other=residents["menta"] if brain.id=="pelusa" else residents["pelusa"]
-			if other.autonomous and other.needs.energy>60.0 and other.action=="social" and float(relations.friendship)>25.0:
-				brain.begin_move("chase",Vector3(-0.8,0.06,-4.3) if brain.id=="pelusa" else Vector3(0.8,0.06,-4.3))
-				other.begin_move("chase",Vector3(0.8,0.06,-4.3) if brain.id=="pelusa" else Vector3(-0.8,0.06,-4.3))
+			if other.autonomous and other.action=="social" and float(relations.friendship)>25.0:
+				if minf(brain.needs.energy,other.needs.energy)<65.0:
+					brain.begin_move("cozy_nap",Vector3(-0.7,0.06,-4.2) if brain.id=="pelusa" else Vector3(0.7,0.06,-4.2))
+					other.begin_move("cozy_nap",Vector3(0.7,0.06,-4.2) if brain.id=="pelusa" else Vector3(-0.7,0.06,-4.2))
+				else:
+					brain.begin_move("chase",Vector3(-0.8,0.06,-4.3) if brain.id=="pelusa" else Vector3(0.8,0.06,-4.3))
+					other.begin_move("chase",Vector3(0.8,0.06,-4.3) if brain.id=="pelusa" else Vector3(-0.8,0.06,-4.3))
 		brain.update_mood()
+		brain.emotion.visible=not game.hud.hidden and not brain.emotion.text.is_empty()
 		brain.bubble.visible = not game.hud.hidden and (brain.state in ["acting","carried","climb_up","climb_down","perched"] or brain.id==selected_id)
-		brain.ring.visible = not game.hud.hidden and brain.id==selected_id and brain.state not in ["carried","bed_down","bed_up","climb_up","climb_down","perched"] and brain.action!="sleep"
+		brain.ring.visible = not game.hud.hidden and brain.id==selected_id and brain.state not in ["carried","bed_down","bed_up","climb_up","climb_down","perched","prop_up","prop_down"] and brain.action not in ["sleep","litter","box_nap","box_play"]
 	# Short local proximity checks, not continuous physics queries or cloud AI.
 	social_clock-=delta
 	if social_clock<=0.0 and residents.size()==2:
@@ -432,6 +469,7 @@ func _physics_process(delta: float) -> void:
 			annex_toy.rotation.z+=delta*4.5
 			annex_toy.position.x=sin(annex_toy.rotation.z)*0.12
 		else: annex_toy.position.x=move_toward(annex_toy.position.x,0.0,delta*0.4)
+	little.tick(delta)
 	hud_clock+=delta
 	save_clock+=delta
 	if hud_clock>=0.25:
@@ -448,6 +486,7 @@ func update_ui() -> void:
 	game.cat_hunger=pelusa.needs.hunger
 	game.cat_affection=pelusa.needs.affection
 	game.hud.update_resident(selected,residents.size(),relations)
+	if little!=null: game.hud.refresh_journal()
 
 func records(existing) -> Array:
 	var result: Array = existing.duplicate(true) if existing is Array else []
@@ -470,6 +509,7 @@ func records(existing) -> Array:
 func simulation_record(existing) -> Dictionary:
 	var result: Dictionary = existing.duplicate(true) if existing is Dictionary else {}
 	result.merge({"schema_version":1,"selected":selected_id,"relations":relations.duplicate(true)},true)
+	if little!=null: result["little"]=little.record(result.get("little",{}))
 	return result
 
 func projected_cat(point: Vector2) -> String:

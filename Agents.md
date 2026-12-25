@@ -2,16 +2,38 @@
 
 ## CURRENT HANDOFF — READ THIS FIRST (2026-12-25)
 
-**Owner-approved baseline:** `whiskerwood/living-cats`, commit `1208d33daeed16014dea2758d2b6466967881e7c`, was actually played on the owner's Android preview. The owner approved the functional autonomous/manual cats, original HUD, touch camera and catalogue. Their remaining concerns: cats obstruct each other; the shelter is too small; add climbing, self-grooming, calling and answering, and audible feline disagreements. The following milestone supersedes the previous handoff; historical scope below is retained.
+**Owner-approved stable base:** branch `whiskerwood/sanctuary-expansion`, commit `e96bfae84c5f26343acce9c71efd9374b9b2561b`. The owner personally played the Android Web preview and confirmed the simulation and audible meows work well. Keep all existing navigation, 3D assets, camera, catalogue, audio, modes and saved resident data.
 
-**Milestone 12B — expanded sanctuary and social behavior: already implemented. 89 PASS, 0 FAIL, Godot 4.8.stable.official.6b1d9928d headless.** Maker is responsible only for fetch, safe synchronization, Web export and publication; do not reimplement the game, rewrite the HUD, replace the approved cat, reactivate HTML, or work on further milestones.
+**Milestone 12C — Little Personalities (BETA): source implemented.** The owner explicitly requested the simplest incremental mechanics, all as beta features, and authorized implementation in a new branch. The Maker should only fetch, safely synchronize, export and publish the existing source. No redesign, new engine, new assets from external sources, genetics, new paid systems, advanced weather or free construction.
 
 ```bash
-git fetch origin refs/heads/whiskerwood/sanctuary-expansion
+git fetch origin refs/heads/whiskerwood/little-personalities
 git show FETCH_HEAD:Agents.md
 ```
 
-Inspect the worktree before synchronizing. Never force-reset, remove local owner changes, modify managed checkpoint/deployment refs, or fetch a short SHA as a remote branch. Preserve the current runner's start/capture integration; the approved runner checkpoint `71ae880aeda47fdcb0fec657b1d6b6672b62fe0a` has deployment wrappers and generated exports/import state. Never copy stale exports into the new revision. This is the only master Markdown.
+Inspect the active tree first; preserve unrelated local changes and the runner's current start/capture/deployment integration. The latest observed checkpoint is `ef43418fc32c93503fa4ce55cd34913dbd5da31a`; compared to the accepted base, its changes outside generated assets and managed infrastructure are build/start/capture wrappers. Do not modify managed refs, reset destructively, fetch a short SHA or publish stale output. This is the only master Markdown.
+
+### 12C implemented beta scope
+
+- **Personalities:** one randomly chosen temperament per resident, stored under stable resident ID. Initial pools deliberately differ (Pelusa: Curious, Affectionate, Sleepy, Glutton; Menta: Playful, Territorial, Jealous, Shy). Traits modestly bias need scoring, box preference or irritation; hunger, thirst and urgent needs still dominate. A nearby neglected autonomous cat can express jealousy after another receives petting; it affects friendship slightly, without punishment or injury. Existing positive and negative relationships remain.
+- **Natural habits:** original keyframed rig extensions for kneading, yawning and stretching; automatic yawn/stretch after getting out of bed, occasional idle habits, and paired ground naps on the playroom rug for friendly tired residents. Two separate positions respect peer spacing. Existing animations, climbing, self-grooming and vocal effects remain. Independent facial/limb art refinement and more personality variety remain future work.
+- **Litter and boxes:** two physical litter trays and two cardboard hideouts with toy mice in the garden, matching static nav footprints. Cats route to a safe entry, jump into a prop, perform the activity, and jump back to navigable floor; saved/interrupted positions fall back to the safe entry. A persistent toilet-urgency value accumulates with simulation and drinking/eating, triggers autonomous visits at 70%, and resets after a completed visit. Each completed use dirties that tray by 25%; visible markers show dirt, heavily dirty trays reduce hygiene, and cleaning removes dirt. Cardboard boxes can be preferred for play or napping; no purchases, construction or resource costs in this beta.
+- **Diary UI:** one illustrated Journal button, fits landscape; the native modal blocks world gestures. Selected resident's editable name, trait, bladder urgency, time/day, dirty tray indicators, Clean trays, Use tray (manual and adequate need), Call cat, Cycle on/off, most recent moments and discovered secret achievements. No extra permanent action bar. Name editing preserves internal ID and catalogue references. Eye hides emotion bubbles and closes the diary. Call cat gives an actual vocal reply then walks toward a reachable floor spot near the camera focus; does not interrupt climbing/sleep/carry/conflict/prop use. On the browser a user gesture unlocks Web audio.
+- **Emotion and progression:** readable in-world heart, Zz, irritation, jealousy, call and sparkle cues. Limited local event history (60 entries max, most recent 20 in the diary), saved eight secret achievements (kneading, cardboard nap, cleaning, paired nap, call response, jealousy, tiff, night exploration). Achievements award once from completed events, no money/currency yet. 
+- **Basic clock:** 240 simulation seconds per in-game day, starts 08:00; smoothly transitions actual directional light color/energy, ambient light and background toward readable cool nighttime and original daytime palette. Cycle can be paused from the diary. No offline time progression, weather, night-specific assets or new music.
+- **Save compatibility:** stable resident IDs and old data are retained. Added temperament and toilet urgency per resident, nested `simulation.little` journal, achievements, dirt, clock and cycle; unknown metadata merges instead of replacing. Existing save file and legacy storage key remain. Beta visuals and animations are provisional.
+
+### Maker's only remaining task
+
+Use the already installed **Godot 4.8.stable.official.6b1d9928d** with matching templates. Prefer the actual path reported earlier, `/tmp/opencode/godot48/bin/Godot_v4.8-stable_linux.x86_64` (or locate the existing 4.8 binary); do NOT use stale 4.3. 
+```bash
+GODOT_BIN=/tmp/opencode/godot48/bin/Godot_v4.8-stable_linux.x86_64 bash build.sh
+```
+Build runs the full automated interaction suite; no redundant test-only build is needed. Final source verification: **116 PASS, 0 FAIL**; original 89 checks retained, plus journal touch/modal, responsive layout, editable identity, original keyed skeletal animations, actual litter routing/use/dirt/cleaning, safe box entry/exit, unique achievements, paired sleep, jealousy, call navigation/audio dispatch, lighting and reload persistence. Source fingerprint: `4925c25a3f1aa5d26f17e268af3488c1d32d06f82c277c7214d538750dc0d048`. Headless acceptance only; this environment lacks graphical display and Web export templates. Actual animation aesthetics, mobile keyboard and public preview must be checked by the Maker/owner.
+
+Publish the fresh Godot Web export via the existing platform lifecycle on port 3000 (or PORT). If occupied, verify whether the existing project listener is serving the fresh fingerprint; do not start a duplicate or kill unrelated processes. Ensure the deployment manifest targets the fresh `whiskerwood_godot/build/web` directory and actual public preview renders, not merely localhost HTTP 200. Test journal name entry on phone, eye, call, cycle, and observe the new activities. Keep prior audio/gesture/camera behavior. Report missing capabilities or visual/audio flaws honestly. Do not claim an APK or native certification.
+
+### Accepted prior milestone 12B (historical implementation details)
 
 ### 12B implemented source
 
@@ -22,19 +44,6 @@ Inspect the worktree before synchronizing. Never force-reset, remove local owner
 - **Audio:** five original AI-generated isolated cat sounds (`call`, `reply`, `warning`, `tiff`, `purr`) as compressed mono Ogg Vorbis assets; not copied from Minecraft or any other game. Positional resident voices and separate Cat sounds slider multiply master volume and persist. No external asset download, credentials, cloud runtime, or audio generation required by Maker. Headless verification confirms imports/event dispatch and volume; auditory/visual quality still needs listening and observing a real preview.
 - **Compatibility:** all previous 247 catalogue entries, modes, resident identities, saved needs/emotions/relationships, unknown save metadata, HUD hide/show and touch behavior remain. No new save schema break, no breeding yet, no APK claim.
 
-### Minimum remaining task for Maker
-
-Use installed Godot 4.8, NOT the stale 4.3 path. Prefer `/tmp/opencode/godot48/bin/Godot_v4.8-stable_linux.x86_64` or the actual executable reported by the runner (`build.sh` also recognizes the previous 4.8 path without /bin); choose it explicitly with GODOT_BIN if needed. Verify version and installed Web export templates, then run:
-
-```bash
-GODOT_BIN=/tmp/opencode/godot48/bin/Godot_v4.8-stable_linux.x86_64 bash build.sh
-```
-
-If that path is absent, locate the existing 4.8 executable first. The 89 tests run as part of build; no duplicate test-only run needed. A successful headless run already verified actual input dispatch, movement in opposite directions with both reaching goals and separation >=0.60, connected garden/playroom routing, blocked tower and planter footprints, climb/perch/descent/safe save position, new animations, warning then tiff then retreat, call and reply event dispatch, muted-volume setting persistence, and all previous catalogue/care/save functionality. No renderer/navigation/script errors in the final local test log. Source fingerprint at handoff: `ee284162876d96f607b050f0af5497fae99a231771309d0dbd4df7a71792a825`.
-
-Publish only the freshly built Godot app using the platform's existing startup/publication lifecycle and `tools/preview.mjs` with port 3000 (or platform PORT). If a listener already belongs to the game, compare the published fingerprint and actual files first; do not spawn conflicting servers or kill unrelated processes. Ensure the deployment manifest points to the new `whiskerwood_godot/build/web` directory; inspect the actual public Preview, not merely HTTP 200 on localhost. Check actual landscape rendering, two cats crossing and walking through the doors, autonomous grooming/climbing, and audible meow/reply/hiss/yowl after a user interaction unlocks Web audio. Test volume/mute and eye toggle. Capture fresh visual evidence if possible. This implementation environment has no Web export templates/display; this milestone has not yet been visually or audibly approved by the owner. Report missing capabilities or a public preview error honestly; do not claim publication from local HTTP success alone.
-
-Do not implement breeding or new paid features until the owner explicitly chooses the next milestone.
 
 ---
 
@@ -390,5 +399,5 @@ Operational rules
 - Keep this specification in the repository; carry it forward across context compaction and session restoration. If a local copy is stale, fetch the authoritative file from the branch identified in CURRENT HANDOFF without resetting or discarding the active worktree.
 - Do not commit, merge, publish or delete unrelated changes without the owner's authorization.
 
-Milestone 12A was accepted by the owner on Android Web preview. Milestone 12B is source-implemented and headless-tested on whiskerwood/sanctuary-expansion. Await visual and auditory validation; further inheritance, achievements or world encounters require an explicit request. This single Agents.md is the latest master.
+Milestones 12A and 12B were accepted by the owner in Android Web preview, including audible cat vocalizations. Milestone 12C is the Little Personalities beta in whiskerwood/little-personalities. Await owner acceptance of this fresh preview; inheritance, economy, dynamic construction and world encounters remain gated behind explicit requests. This single Agents.md is the latest master.
 

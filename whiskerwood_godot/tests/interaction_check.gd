@@ -291,6 +291,7 @@ func run() -> void:
 	pelusa.remaining=0.1
 	await create_timer(5.5).timeout
 	check(pelusa.events.get("groom",0)>0 and pelusa.needs.hygiene>30.0,"autonomous cat grooms")
+	check(pelusa.animation.has_animation("groom") and pelusa.animation.has_animation("warning"),"dedicated grooming and warning skeletal animations are installed")
 	Engine.time_scale=1.0
 	var rescue_point: Vector2=hud.rescue_button.get_global_rect().get_center()
 	touch(0,rescue_point,true)
@@ -313,7 +314,10 @@ func run() -> void:
 	life.social_clock=0.0
 	await physics_frame
 	await physics_frame
-	check(pelusa.action=="tiff" and menta.action=="tiff" and pelusa.mood=="Annoyed" and life.relations.conflicts==1,"autonomous proximity and irritation trigger non-injurious social tiff")
+	check(pelusa.action=="warning" and menta.action=="warning" and game.cat_sounds.counts.get("warning",0)==1,"irritated cats warn each other with a dedicated animated vocalisation")
+	Engine.time_scale=5.0
+	await create_timer(1.75).timeout
+	check(pelusa.action=="tiff" and menta.action=="tiff" and pelusa.mood=="Annoyed" and life.relations.conflicts==1 and game.cat_sounds.counts.get("tiff",0)==1,"warning escalates to non-injurious social tiff")
 	Engine.time_scale=5.0
 	await create_timer(2.0).timeout
 	check(pelusa.action=="retreat" or pelusa.state=="idle","tiff ends and residents take space")
@@ -329,6 +333,49 @@ func run() -> void:
 	await physics_frame
 	await physics_frame
 	check(pelusa.action=="social" and menta.action=="social" and life.relations.friendly_meetings>0,"autonomous content residents form positive relationship")
+	# New rooms, physical circulation, and opposite-direction residents.
+	check(game.get_node("Shelter/Annex").find_children("*","MeshInstance3D",true,false).size()>=14,"optimized imported playroom and garden material meshes present")
+	check(life.floor.cells.size()>700,"expanded walkable floor supports a larger refuge")
+	var garden: Vector3=life.floor.nearest_floor(Vector3(0.5,0.06,4.4))
+	var playroom: Vector3=life.floor.nearest_floor(Vector3(0.5,0.06,-4.4))
+	check(not life.floor.route(garden,playroom).is_empty(),"one continuous floor connects garden and playroom through doors")
+	check(not life.floor.walkable(Vector3(-2.42,0.06,-5.04)) and not life.floor.walkable(Vector3(2.6,0.06,4.2)),"tower and planter footprints remain blocked")
+	pelusa.set_auto(false); menta.set_auto(false)
+	pelusa.body.position=life.floor.nearest_floor(Vector3(0.5,0.06,-1.8))
+	menta.body.position=life.floor.nearest_floor(Vector3(0.5,0.06,-3.8))
+	var goal_a: Vector3=playroom
+	var goal_b: Vector3=life.floor.nearest_floor(Vector3(0.8,0.06,-0.4))
+	pelusa.begin_move("wander",goal_a); menta.begin_move("wander",goal_b)
+	var min_gap := INF
+	for i in range(100):
+		await create_timer(0.15).timeout
+		min_gap=minf(min_gap,pelusa.body.position.distance_to(menta.body.position))
+	check(min_gap>=0.60,"opposite-direction walking respects separation between cats")
+	check(pelusa.body.position.distance_to(goal_a)<0.25 and menta.body.position.distance_to(goal_b)<0.25,"opposite-direction cats both reach destinations without deadlock")
+	pelusa.stop(); menta.stop()
+	pelusa.body.position=life.floor.nearest_floor(Vector3(-1.4,0.06,-3.8))
+	life.order(pelusa,"climb")
+	await create_timer(5.0).timeout
+	check(pelusa.state=="perched" and pelusa.body.position.y>1.3,"cat climbs actual tower platforms and sits above floor")
+	check(life.floor.walkable(pelusa.safe_position()) and pelusa.safe_position().y<0.1,"perched resident serializes a safe ground position")
+	await create_timer(8.0).timeout
+	check(pelusa.state=="idle" and pelusa.body.position.y<0.1 and life.floor.walkable(pelusa.body.position),"cat descends independently to walkable floor")
+	pelusa.set_auto(true); menta.set_auto(true)
+	for brain in [pelusa,menta]:
+		for k in brain.needs: brain.needs[k]=90.0
+		brain.stop()
+		brain.relationship_cooldown=0.0
+		brain.remaining=5.0
+	pelusa.body.position=life.floor.nearest_floor(Vector3(0.6,0.06,-1.0))
+	menta.body.position=garden
+	life.social_clock=0.0
+	await create_timer(1.35).timeout
+	check(game.cat_sounds.counts.get("call",0)>0 and game.cat_sounds.counts.get("reply",0)>0,"autonomous residents call and answer with distinct vocalizations")
+	life.cancel_social(pelusa)
+	pelusa.stop(); menta.stop()
+	pelusa.relationship_cooldown=20.0; menta.relationship_cooldown=20.0
+	game.change_setting("cats",0.37)
+	check(is_equal_approx(game.cat_sounds.volume,game.master_volume*0.37),"independent cat sound volume applies immediately")
 	Engine.time_scale=1.0
 	menta.set_auto(false)
 	menta.feel("Loved",10.0)
@@ -353,6 +400,7 @@ func run() -> void:
 	await process_frame
 	check(game.hud.hidden and game.hud.eye.is_visible_in_tree(),"saved hidden HUD can always be restored")
 	check(game.cat_model.is_visible_in_tree(),"cat loads after reload")
+	check(is_equal_approx(game.cat_volume,0.37),"cat sound volume persists across reload")
 	check(game.save_payload.catalogue.discovered == first_discovery and game.hud.catalogue_discoveries==first_discovery,"catalogue discoveries survive reload without duplication")
 	check(game.save_payload.catalogue.future_metadata=="preserve_me","catalogue migration preserves future metadata")
 	check(game.life.residents.size()==2 and game.life.residents["pelusa"].autonomous and not game.life.residents["menta"].autonomous,"both residents and individual modes persist")

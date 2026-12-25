@@ -5,12 +5,12 @@ signal view_changed
 signal gesture_finished
 
 const MIN_SIZE := 3.6
-const MAX_SIZE := 14.0
+const MAX_SIZE := 22.0
 const DRAG_THRESHOLD := 8.0
 var focus := Vector3(0.0, 0.35, 0.0)
 var yaw := 48.0
 var pitch := 42.0
-var zoom := 8.1
+var zoom := 12.3
 var ui_hit: Callable
 var cat_input: Callable
 var fingers: Dictionary = {}
@@ -25,7 +25,7 @@ func _ready() -> void:
 	apply_view()
 
 func apply_view() -> void:
-	focus = Vector3(clampf(focus.x, -5.0, 5.0), 0.35, clampf(focus.z, -4.0, 4.0))
+	focus = Vector3(clampf(focus.x, -5.0, 5.0), 0.35, clampf(focus.z, -6.7, 5.5))
 	zoom = clampf(zoom, MIN_SIZE, MAX_SIZE)
 	yaw = wrapf(yaw, -180.0, 180.0)
 	var a := deg_to_rad(yaw)
@@ -64,7 +64,7 @@ func zoom_by(multiplier: float) -> void:
 func reset_view() -> void:
 	focus = Vector3(0.0, 0.35, 0.0)
 	yaw = 48.0
-	zoom = 8.1
+	zoom = 12.3
 	apply_view()
 	gesture_finished.emit()
 

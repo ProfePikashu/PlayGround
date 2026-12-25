@@ -1,17 +1,93 @@
-# WHISKERWOOD — Cat Sanctuary: mandatory project instructions
+# WHISKERWOOD — Cat Sanctuary: authoritative master specification
 
-## CURRENT HANDOFF — READ THIS FIRST (2026-12-25)
+## MAKER QUICK HANDOFF — release-only, read this section first
 
-**Owner-approved stable base:** branch `whiskerwood/sanctuary-expansion`, commit `e96bfae84c5f26343acce9c71efd9374b9b2561b`. The owner personally played the Android Web preview and confirmed the simulation and audible meows work well. Keep all existing navigation, 3D assets, camera, catalogue, audio, modes and saved resident data.
+- This file is the single project master. The platform may overwrite its own Agents.md; do not use that template as the game specification.
+- For a release request, fetch the exact owner-provided named branch (not main or a short SHA), inspect status, safely synchronize the already implemented source and keep the runner integration. Do not redesign, code features, create assets, re-run development research or do duplicated testing.
+- Compare the existing published source stamp against `node tools/source-fingerprint.mjs`. If identical and the preview works, report reuse; do not rebuild for documentation alone.
+- For a genuinely new playable source, select verified Godot 4.8 with installed Web templates and execute `GODOT_BIN=/actual/path/to/Godot_v4.8-stable_linux.x86_64 bash build.sh` once. The full build runs the required tests itself. Publish through the existing preview/deployment lifecycle; verify actual public rendering, not merely local HTTP 200. Do not start duplicate servers or kill unrelated processes.
+- Report exact branch/commit, source hash, build result and preview result, with missing capabilities or blockers. Return failures to the owner/Piki for external diagnosis. Do not claim Android or visual acceptance without evidence.
+- The remainder of this master is historical design/development material for the owner/Piki. A release-only Maker does not need to reread it unless a specific issue requires it.
 
-**Milestone 12C — Little Personalities (BETA): source implemented.** The owner explicitly requested the simplest incremental mechanics, all as beta features, and authorized implementation in a new branch. The Maker should only fetch, safely synchronize, export and publish the existing source. No redesign, new engine, new assets from external sources, genetics, new paid systems, advanced weather or free construction.
+## CURRENT HANDOFF — DEVELOPMENT BASELINE (2026-12-25)
 
+**This is the single durable project master: `WHISKERWOOD.md`.** The runner's `Install worker instructions` workflow copies its template over `Agents.md` every time it creates or restores a session. An audit verified the replacement of our 69,471-byte master by a 1,081-byte generic template, including unrelated Pascal/WebGPU instructions. We moved the project specification to this unique name so the platform can keep its own instructions without destroying game context. Historical branches preserve the previous Agents.md; do not modify managed workflows or generated refs to work around this.
+
+### Current baseline and evidence
+
+- Last owner-confirmed gameplay base: `whiskerwood/sanctuary-expansion`, `e96bfae84c5f26343acce9c71efd9374b9b2561b` (12B, audible cats and navigation).
+- Latest source and published beta: `whiskerwood/little-personalities`, `a98e4b6d83cd026e4b97a846c5057dd79bb0e432` (12C). External automated suite: **116 PASS, 0 FAIL**, Godot **4.8.stable.official.6b1d9928d**.
+- Audit of newest checkpoint `0b324bc9f05b3b49d2d33d5412846ab10d416c80` and deployment `3cf52e2f1ff391ae2b235ddf8fc6020961c989a9`: all 27 non-generated Godot project files matched the beta source Git blobs. The actual published `source.sha256` is `4925c25a3f1aa5d26f17e268af3488c1d32d06f82c277c7214d538750dc0d048`, identical to the external Linux working copy. The previous mismatching published fingerprint was superseded; no explanation for that older mismatch is asserted.
+- `whiskerwood/workflow-handoff` is the documentation-only continuation of 12C. Source code, assets, build scripts, Godot gameplay, deployment and tests are unchanged in this documentation revision. No reason to rerun the Maker or re-export solely for this Markdown change.
+- `main` remains historical and does not carry the current Godot project; never switch to it by habit. Managed checkpoint, resume and deployment branches are platform output, not editable development branches. No native APK or physical-device acceptance of milestone 12C is claimed.
+
+## Development protocol — Piki + owner develop; Maker only final release
+
+**Owner decision:** minimize Maker use and credits. Work on the game, art, tests, diagnosis, code and Git outside the Maker. Use the Maker only as the final build/export/publication runner when the owner actually wants a new playable Web preview. The eventual primary environment is the owner's Windows PC with PowerShell and Godot; preserve this workflow until explicitly requested otherwise.
+
+### Responsibilities and stages
+
+1. Before every change, identify the latest owner-approved feature branch and exact Git commit. Audit the real repository and compare to the published export where relevant. Do not infer status from chat summaries alone.
+2. Agree on a small beta milestone with the owner. Keep works-in-progress in a new development branch based on the last verified source; preserve existing saves, navigation, UI, art and previous branches. Do not edit managed platform refs or merge into main without authorization.
+3. Outside the Maker, edit source and create assets/tests in the working development environment or the owner's local clone. Inspect changes and preserve provenance/licenses. Use local Godot and Blender where available; no recurring runtime/download work for the Maker.
+4. Validate externally first: run the existing tests on a clean import and isolated test save, add focused regression cases for the feature, inspect actual output, and when available use a graphical Godot window/Android device for visual/touch/audio acceptance. Do not turn headless-only checks into claims of real display/audio certification.
+5. If multiple small changes are requested, collect them into one tested beta milestone before requesting one fresh Web publication. Reuse unchanged exports; documentation-only changes do not require a new Web export or another Maker interaction-test run.
+6. Review the changed file list, record exact test count, exit code, known limitations, version, parent branch and source fingerprint. Update only this master, commit only the intended source and docs after owner authorization, push a new named branch, and verify exact remote refs and tree. No generated Web binaries, temporary imports, local saves, cache, personal credentials or test data in development commits.
+7. Give the Maker only the named remote branch and a short instruction to read `WHISKERWOOD.md`. It must fetch the completed implementation, run the established release gate/export once, and publish/verify the actual playable preview. It must not invent or redesign gameplay, create assets, do duplicated research, redo our development, or use stale instructions. Report failures as evidence and return them to us for diagnosis; don't spend repeated Maker sessions experimenting.
+
+### Current external working copy and validation
+
+An external Linux source working copy already exists in the ChatGPT workspace. The 27 relevant project files were checked against their Git blob hashes and the source fingerprint above (not a full Git clone or a durable Windows checkout). Godot 4.8 is installed there; no graphical display or Web templates were available in the previous sessions. Recheck environment availability when resuming. The existing verified copy can be reused for external work rather than fetching every asset repeatedly. If a fresh clone is needed, fetch the named branch from the GitHub repo `ProfePikashu/PlayGround` using normal authenticated Git access; never assume a scratch workspace is persistent.
+
+On Linux from a clean development checkout:
 ```bash
-git fetch origin refs/heads/whiskerwood/little-personalities
-git show FETCH_HEAD:Agents.md
+cd /path/to/PlayGround
+git status --short
+git rev-parse HEAD
+godot4 --version
+bash build.sh --test-only
+node tools/source-fingerprint.mjs
+```
+`build.sh --test-only` imports the project and runs actual Godot interaction tests in a temporary isolated XDG_DATA_HOME, rejects execution failures, SCRIPT ERROR, ERROR and FAIL lines, and never exports Web. Current milestone expects 116 passes; update the number only after actually adding and running new checks. Retain logs locally and include failures honestly. Do not suppress renderer/script errors merely to get a passing build.
+
+### Future Windows / PowerShell workflow (setup instructions only; not executed yet)
+
+Choose a directory the owner confirms is free, e.g. `E:\Whiskerwood`. Install/locate Git and the same Godot 4.8 build before local development. Use the normal authenticated Git client (for a private repo use the account's standard credential flow, no access tokens in scripts or commits). One command or reviewed block at a time; inspect the result before proceeding. For the initial clone only, from an existing parent directory:
+
+```powershell
+Set-Location -LiteralPath 'E:\'
+git clone --branch whiskerwood/workflow-handoff https://github.com/ProfePikashu/PlayGround.git 'E:\Whiskerwood'
+if ($LASTEXITCODE -ne 0) { throw 'Clone failed' }
 ```
 
-Inspect the active tree first; preserve unrelated local changes and the runner's current start/capture/deployment integration. The latest observed checkpoint is `ef43418fc32c93503fa4ce55cd34913dbd5da31a`; compared to the accepted base, its changes outside generated assets and managed infrastructure are build/start/capture wrappers. Do not modify managed refs, reset destructively, fetch a short SHA or publish stale output. This is the only master Markdown.
+After the clone:
+```powershell
+Set-Location -LiteralPath 'E:\Whiskerwood'
+git status --short
+git rev-parse HEAD
+git branch --show-current
+Get-Command godot*,git -ErrorAction SilentlyContinue
+```
+
+Do not repeat clone into an existing checkout. Fetch and create a new development branch from the exact agreed remote branch after checking status; never force checkout or discard local work. Native local GUI can run the Godot project without using the Maker. For the automated suite, prefer the existing tested Linux script (WSL if installed and compatible with the chosen Godot executable) or prepare a Windows-native PowerShell runner in a later approved milestone. Native automated tests MUST use a disposable test project or separately isolated user-data directory, verified before running, because tests write `user://whiskerwood_native_save_v1.json`; never run them against the owner's real save directory. Never overwrite personal save data. Windows runner, Android export templates/SDK/JDK and device checks have not yet been configured or verified; don't install or change them without agreement. Source fingerprint encodes platform path separators, so compare Linux deployment stamps using the same Linux implementation; use Git tree/blob equality when comparing across operating systems.
+
+### Maker handoff contract (only when there is a new playable source milestone)
+
+Use the actual authorized feature branch, not a stale hardcoded branch. Typical message:
+
+> Fetch origin/<agreed-feature-branch>, safely synchronize the tested source, and read the MAKER QUICK HANDOFF section of WHISKERWOOD.md from FETCH_HEAD. Agents.md is runner-managed. The implementation and external regression checks are complete. Use Godot 4.8, run the established build/export gate once only, publish fresh preview and verify the public result. Do not develop, reimplement, redesign, or run repeated diagnostics. Report any blocker with its exact evidence.
+
+For this documentation-only branch, optionally read the master without running a build:
+```bash
+git fetch origin refs/heads/whiskerwood/workflow-handoff
+git show FETCH_HEAD:WHISKERWOOD.md | sed -n '1,13p'
+```
+
+For final release, use the existing build script and known matching Godot 4.8 executable/templates. `bash build.sh` imports, executes the release-gate tests once, then exports fresh Web files; do NOT run `bash build.sh --test-only` first inside Maker. Use the platform's existing preview lifecycle and deployment manifest; if the source fingerprint is unchanged and matching artifacts already exist, reuse them, not a duplicate server or export. The public preview is distinct from local HTTP status. Preserve runner-managed start/capture wrappers and never alter unrelated infrastructure. Ask the owner to play the actual preview on the phone.
+
+### Next milestone status
+
+No gameplay change requested or implemented in this documentation handoff. Proposed next feature, pending explicit approval: replace hard-coded Pelusa/Menta assumptions with a dynamic resident registry, safe independent IDs, rescue/adoption flow, per-pair relations and capacity-aware pathing. Keep the catalogue and existing behavior. Proceed incrementally with realistic tests and owner acceptance. Further breeding, economy, construction, native Android packaging and art iterations remain separate milestones.
 
 ### 12C implemented beta scope
 
@@ -23,13 +99,13 @@ Inspect the active tree first; preserve unrelated local changes and the runner's
 - **Basic clock:** 240 simulation seconds per in-game day, starts 08:00; smoothly transitions actual directional light color/energy, ambient light and background toward readable cool nighttime and original daytime palette. Cycle can be paused from the diary. No offline time progression, weather, night-specific assets or new music.
 - **Save compatibility:** stable resident IDs and old data are retained. Added temperament and toilet urgency per resident, nested `simulation.little` journal, achievements, dirt, clock and cycle; unknown metadata merges instead of replacing. Existing save file and legacy storage key remain. Beta visuals and animations are provisional.
 
-### Maker's only remaining task
+### 12C verification and publication record
 
 Use the already installed **Godot 4.8.stable.official.6b1d9928d** with matching templates. Prefer the actual path reported earlier, `/tmp/opencode/godot48/bin/Godot_v4.8-stable_linux.x86_64` (or locate the existing 4.8 binary); do NOT use stale 4.3. 
 ```bash
 GODOT_BIN=/tmp/opencode/godot48/bin/Godot_v4.8-stable_linux.x86_64 bash build.sh
 ```
-Build runs the full automated interaction suite; no redundant test-only build is needed. Final source verification: **116 PASS, 0 FAIL**; original 89 checks retained, plus journal touch/modal, responsive layout, editable identity, original keyed skeletal animations, actual litter routing/use/dirt/cleaning, safe box entry/exit, unique achievements, paired sleep, jealousy, call navigation/audio dispatch, lighting and reload persistence. Source fingerprint: `4925c25a3f1aa5d26f17e268af3488c1d32d06f82c277c7214d538750dc0d048`. Headless acceptance only; this environment lacks graphical display and Web export templates. Actual animation aesthetics, mobile keyboard and public preview must be checked by the Maker/owner.
+The existing full build runs the interaction suite as its release gate; do not schedule a duplicate test-only run in the Maker. Final source verification: **116 PASS, 0 FAIL**; original 89 checks retained, plus journal touch/modal, responsive layout, editable identity, original keyed skeletal animations, actual litter routing/use/dirt/cleaning, safe box entry/exit, unique achievements, paired sleep, jealousy, call navigation/audio dispatch, lighting and reload persistence. Source fingerprint: `4925c25a3f1aa5d26f17e268af3488c1d32d06f82c277c7214d538750dc0d048`. External tests were headless; the latest published artifact fingerprint now matches the external source. Actual animation aesthetics, mobile keyboard and physical-device acceptance remain owner checks.
 
 Publish the fresh Godot Web export via the existing platform lifecycle on port 3000 (or PORT). If occupied, verify whether the existing project listener is serving the fresh fingerprint; do not start a duplicate or kill unrelated processes. Ensure the deployment manifest targets the fresh `whiskerwood_godot/build/web` directory and actual public preview renders, not merely localhost HTTP 200. Test journal name entry on phone, eye, call, cycle, and observe the new activities. Keep prior audio/gesture/camera behavior. Report missing capabilities or visual/audio flaws honestly. Do not claim an APK or native certification.
 
@@ -384,7 +460,7 @@ Repository recovery history:
 - Clean recovery branch whiskerwood/godot-clean at e747002 preserved the Godot source and Web export, removed the legacy root HTML/CSS/JS from that worktree, excluded editor caches and invalid screenshots, and kept existing historical refs intact.
 - Most recent reviewed source checkpoint 8844603a8ab003bfa058e193bc3862ff2504c80a and published Godot-only deployment b6d9e532ead76d0840a8408449e79ded39445342. Previous functioning checkpoint 47748af/deployment 5dd99ef. The clean preview path is adopted, and the owner has shown genuine landscape Godot Web rendering. These are snapshots; inspect the latest worktree before editing. Do NOT switch back to the older clean recovery snapshot if it would discard later working changes.
 - Latest source audit (8844603): main.gd has 708 lines and 45 function declarations, one main scene, procedural BoxMesh/SphereMesh visible geometry, flat colors, a false bevel parameter that creates another identical BoxMesh, static room placements, misaligned primitive windows, no imported GLB/FBX/BLEND/illustrated SVG or playable audio assets, small idle/tail oscillations, a 650 Hz effect, and a partially implemented save. The updated HUD uses position-based panels at creation time, letter placeholders F/P/S/--, a "cat" label in place of a portrait, and hardcoded LV 3/240 XP/1,280 coins/42 gems. Pet currently displays a toast only. The current meter-update routine uses positions rather than explicit state-bound references. The settings dialog is still a default Window. Reload with hidden HUD sets the entire layer invisible, so restoration is inaccessible. Camera input listens in _input(), moves along global axes with raw pixel deltas, creates competing tweens on drag, changes distance rather than orthographic size, and lacks true world selection. project.godot still has landscape error orientation=1. These are verified static source findings; exact behavior should be tested in the runner. Prioritize the 10A/10B tasks above rather than rewriting everything at once.
-- Latest checkpoint carried the old Agents.md blob af110f3 rather than the then-current master's blob 6a0cd7bf. A local stale document is not a valid implementation brief: fetch and read the latest authoritative branch named in CURRENT HANDOFF and safely synchronize only this document. Do not assume a conversation summary retained the specifications.
+- Latest checkpoint carried the old Agents.md blob af110f3 rather than the then-current master's blob 6a0cd7bf. A local stale document is not a valid implementation brief: fetch and read WHISKERWOOD.md from the latest authoritative branch named in CURRENT HANDOFF. Preserve the runner-managed Agents.md. Do not assume a conversation summary retained the specifications.
 - start.sh runs tools/preview.mjs, which serves only whiskerwood_godot/build/web/, declares the correct OMGithub deployment-output directory, checks the launcher and requires WASM/PCK. No fallback to legacy HTML.
 - capture.sh runs tools/capture-godot.mjs, rejects the legacy canvas, waits for Godot initialization, and captures landscape 1920×1080 and 844×390 evidence. Use CAPTURE_URL and CAPTURE_DIR, inspect screenshots yourself and test interactions; platform default captures are not necessarily acceptance evidence.
 - .godot/ is ignored, build/.gdignore protects against re-importing exported files, and Web export artifacts are intentionally retained for the development preview. Re-export after every source/asset change and verify the deployed build matches the current source. Keep caches, local editor imports, old evidence, APK/AAB and unrelated generated material out of source control.
@@ -399,5 +475,5 @@ Operational rules
 - Keep this specification in the repository; carry it forward across context compaction and session restoration. If a local copy is stale, fetch the authoritative file from the branch identified in CURRENT HANDOFF without resetting or discarding the active worktree.
 - Do not commit, merge, publish or delete unrelated changes without the owner's authorization.
 
-Milestones 12A and 12B were accepted by the owner in Android Web preview, including audible cat vocalizations. Milestone 12C is the Little Personalities beta in whiskerwood/little-personalities. Await owner acceptance of this fresh preview; inheritance, economy, dynamic construction and world encounters remain gated behind explicit requests. This single Agents.md is the latest master.
+Milestones 12A and 12B were accepted by the owner in Android Web preview, including audible cat vocalizations. Milestone 12C is the Little Personalities beta in whiskerwood/little-personalities. Await owner acceptance of this fresh preview; inheritance, economy, dynamic construction and world encounters remain gated behind explicit requests. WHISKERWOOD.md is the sole project master; Agents.md may be generated by the runner and is not the game specification.
 

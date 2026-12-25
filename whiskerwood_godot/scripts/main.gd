@@ -23,6 +23,12 @@ var cat_anim_time := 0.0
 var touch_points := {}
 var pinch_start_distance := 0.0
 var pinch_start_camera_distance := 11.5
+var mouse_drag_distance := 0.0
+var touch_drag_distance := 0.0
+var touch_press_position := Vector2.ZERO
+var mouse_press_position := Vector2.ZERO
+var cat_model: Node3D
+var cat_animation: AnimationPlayer
 
 @onready var camera: Camera3D = $CameraRig/Camera3D
 @onready var cat: Node3D = $Shelter/Cats/Pelusa
@@ -188,6 +194,26 @@ func make_bowl(target: Node3D) -> void:
 
 func make_cat() -> void:
 	var cat_visual: Node3D = $Shelter/Cats/Pelusa/CatVisual
+	var glb := load("res://assets/models/cat/pelusa.glb")
+	if glb:
+		var instance: Node = glb.instantiate()
+		cat_model = instance as Node3D
+		if cat_model:
+			cat_visual.add_child(cat_model)
+			cat_model.position = Vector3(0, 0.05, 0)
+			cat_model.rotation_degrees = Vector3(0, 90, 0)
+			cat_model.scale = Vector3.ONE * 0.72
+			cat_animation = cat_model.find_child("AnimationPlayer", true, false) as AnimationPlayer
+			if cat_animation:
+				var idle_names := cat_animation.get_animation_list()
+				if idle_names.size() > 0:
+					var idle_name := idle_names[0]
+					for name in idle_names:
+						if name.to_lower().contains("idle"):
+							idle_name = name
+							break
+					cat_animation.play(idle_name)
+			return
 	var body := add_sphere(Vector3.ZERO, 0.55, Color("d7a060"), cat_visual)
 	body.position = Vector3(0, 0.55, 0)
 	body.scale = Vector3(1.25, 0.72, 0.72)
@@ -597,9 +623,14 @@ func _input(event: InputEvent) -> void:
 			update_camera(true)
 		elif event.button_index == MOUSE_BUTTON_LEFT:
 			dragging = event.pressed
+			mouse_press_position = event.position
+			mouse_drag_distance = 0.0
 			last_pointer = event.position
+			if not event.pressed and mouse_drag_distance < 14.0:
+				select_world_position(event.position)
 	if event is InputEventMouseMotion and dragging:
 		var delta: Vector2 = event.position - last_pointer
+		mouse_drag_distance = maxf(mouse_drag_distance, event.position.distance_to(mouse_press_position))
 		last_pointer = event.position
 		camera_target.x = clampf(camera_target.x - delta.x * 0.012, -3.0, 3.0)
 		camera_target.z = clampf(camera_target.z - delta.y * 0.012, -2.5, 2.5)
@@ -608,15 +639,20 @@ func _input(event: InputEvent) -> void:
 	if event is InputEventScreenTouch:
 		if event.pressed:
 			touch_points[event.index] = event.position
+			if touch_points.size() == 1:
+				touch_press_position = event.position
+				touch_drag_distance = 0.0
+				last_pointer = event.position
 		else:
 			touch_points.erase(event.index)
+			if touch_drag_distance < 14.0 and event.position.distance_to(touch_press_position) < 14.0:
+				select_world_position(event.position)
 		if touch_points.size() >= 2:
 			var points := touch_points.values()
 			pinch_start_distance = points[0].distance_to(points[1])
 			pinch_start_camera_distance = camera_distance
 		else:
 			pinch_start_distance = 0.0
-			last_pointer = event.position
 
 	if event is InputEventScreenDrag:
 		touch_points[event.index] = event.position
@@ -628,10 +664,33 @@ func _input(event: InputEvent) -> void:
 				update_camera(false)
 		else:
 			var touch_delta: Vector2 = event.position - last_pointer
+			touch_drag_distance = maxf(touch_drag_distance, event.position.distance_to(touch_press_position))
 			last_pointer = event.position
 			camera_target.x = clampf(camera_target.x - touch_delta.x * 0.012, -3.0, 3.0)
 			camera_target.z = clampf(camera_target.z - touch_delta.y * 0.012, -2.5, 2.5)
 			update_camera(true)
+
+func select_world_position(screen_position: Vector2) -> void:
+	var space := get_world_3d().direct_space_state
+	var from := camera.project_ray_origin(screen_position)
+	var to := from + camera.project_ray_normal(screen_position) * 100.0
+	var query := PhysicsRayQueryParameters3D.create(from, to)
+	var hit := space.intersect_ray(query)
+	if hit.is_empty():
+		show_context_feedback("That area is ready to explore")
+		return
+	var collider: Object = hit.get("collider")
+	var ancestor: Node = collider as Node
+	while ancestor:
+		if ancestor == cat or ancestor.is_ancestor_of(cat):
+			selected_cat = cat
+			camera_target = Vector3(cat.position.x, 0.65, cat.position.z)
+			camera_distance = clampf(camera_distance, 8.5, 11.5)
+			update_camera(true)
+			show_context_feedback("Pelusa selected")
+			return
+		ancestor = ancestor.get_parent()
+	show_context_feedback("Room selected")
 
 func update_camera(animate: bool) -> void:
 	var yaw := deg_to_rad(camera_yaw)

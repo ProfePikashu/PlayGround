@@ -216,50 +216,183 @@ func make_cat() -> void:
 func create_hud() -> void:
 	var root := Control.new()
 	root.name = "HUDRoot"
-	root.anchor_right = 1.0
-	root.anchor_bottom = 1.0
+	root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	hud.add_child(root)
-	var top := Panel.new()
-	top.name = "TopBar"
-	top.position = Vector2(28, 24)
-	top.size = Vector2(560, 78)
-	root.add_child(top)
-	add_hud_label(top, "WHISKERWOOD", Vector2(28, 18), 28, Color("fff7df"))
-	add_hud_label(top, "LV 3  •  240 XP", Vector2(28, 48), 18, Color("5b4938"))
-	var coins := Panel.new()
-	coins.position = Vector2(1578, 24)
-	coins.size = Vector2(314, 78)
-	root.add_child(coins)
-	add_hud_label(coins, "◯  1,280    ◆  42", Vector2(28, 25), 22, Color("5b4938"))
-	var feed := Button.new()
-	feed.name = "FeedButton"
-	feed.position = Vector2(1628, 844)
-	feed.size = Vector2(238, 118)
-	feed.text = "FEED"
-	feed.pressed.connect(_on_feed_pressed)
-	root.add_child(feed)
-	var hide := Button.new()
-	hide.name = "HideHudButton"
-	hide.position = Vector2(1788, 984)
-	hide.size = Vector2(78, 78)
-	hide.text = "HIDE"
-	hide.pressed.connect(_on_hide_hud)
-	root.add_child(hide)
-	var settings := Button.new()
-	settings.name = "SettingsButton"
-	settings.position = Vector2(1696, 984)
-	settings.size = Vector2(78, 78)
-	settings.text = "⚙"
-	settings.pressed.connect(_on_settings)
-	root.add_child(settings)
-	var status := Panel.new()
-	status.position = Vector2(28, 132)
-	status.size = Vector2(260, 210)
-	root.add_child(status)
-	add_hud_label(status, "PELUSA", Vector2(24, 18), 22, Color("5b4938"))
-	add_hud_label(status, "Hunger  " + str(int(cat_hunger)), Vector2(24, 62), 18, Color("5b4938"))
-	add_hud_label(status, "Affection  " + str(int(cat_affection)), Vector2(24, 102), 18, Color("5b4938"))
-	add_hud_label(status, "Cozy & curious", Vector2(24, 150), 17, Color("7d705e"))
+
+	var screen := get_viewport().get_visible_rect().size
+	var compact := screen.x < 1100
+	var s := (0.82 if compact else 1.0)
+
+	# Left identity and compact live-needs plaque.
+	var profile := make_hud_panel(root, "ProfileCard", Vector2(24, 18), Vector2(258 * s, 112 * s))
+	var portrait := make_icon_badge(profile, Vector2(14, 14), 84 * s, Color("d6a260"), Color("f7edcf"))
+	add_cat_face(portrait)
+	add_hud_label(profile, "PELUSA", Vector2(112 * s, 18), int(19 * s), Color("4d5a43"))
+	add_hud_label(profile, "Cozy & curious", Vector2(112 * s, 44), int(13 * s), Color("7d705e"))
+	make_hud_mini_meter(profile, "Hunger", Vector2(112 * s, 69), 126 * s, cat_hunger, Color("b66c4d"))
+	make_hud_mini_meter(profile, "Affection", Vector2(112 * s, 91), 126 * s, cat_affection, Color("c66f76"))
+
+	# Small progression strip in the upper-left, kept away from the room controls.
+	var progress := make_hud_panel(root, "ProgressCard", Vector2(24, 142 * s), Vector2(258 * s, 58 * s))
+	add_hud_label(progress, "LV 3", Vector2(14, 10), int(17 * s), Color("5a674c"))
+	make_hud_bar(progress, Vector2(66 * s, 17), 176 * s, 12 * s, 240.0 / 500.0, Color("839c6a"))
+	add_hud_label(progress, "240 XP", Vector2(66 * s, 33), int(11 * s), Color("7d705e"))
+
+	# Economy and reputation remain compact and contextual.
+	var economy := make_hud_panel(root, "EconomyCard", Vector2(screen.x - 324 * s, 18), Vector2(300 * s, 58 * s))
+	make_coin_mark(economy, Vector2(15, 13), 32 * s)
+	add_hud_label(economy, "1,280", Vector2(54, 16), int(17 * s), Color("5a4b38"))
+	add_hud_label(economy, "GEMS 42", Vector2(178 * s, 18), int(14 * s), Color("8a785f"))
+
+	# Illustrated action rail, collapsed to a single leafy handle.
+	var nav := make_hud_panel(root, "NavRail", Vector2(screen.x - 112 * s, screen.y - 242 * s), Vector2(88 * s, 166 * s))
+	nav.name = "NavRail"
+	make_action_button(nav, "Feed", "F", Vector2(8 * s, 8), 72 * s, Color("a6b778"), _on_feed_pressed)
+	make_action_button(nav, "Pet", "P", Vector2(8 * s, 82 * s), 72 * s, Color("d9a486"), func(): show_context_feedback("Pelusa curls happily against your hand"))
+
+	var bottom := make_hud_panel(root, "BottomTools", Vector2(screen.x - 112 * s, screen.y - 70 * s), Vector2(88 * s, 48 * s))
+	make_round_tool(bottom, "Settings", "S", Vector2(4, 4), 40 * s, _on_settings)
+	make_round_tool(bottom, "Hide", "--", Vector2(44 * s, 4), 40 * s, _on_hide_hud)
+
+	var feedback := PanelContainer.new()
+	feedback.name = "ContextFeedback"
+	feedback.visible = false
+	feedback.position = Vector2(screen.x * 0.5 - 220 * s, screen.y - 82 * s)
+	feedback.size = Vector2(440 * s, 54 * s)
+	root.add_child(feedback)
+	var feedback_label := Label.new()
+	feedback_label.name = "FeedbackLabel"
+	feedback_label.text = ""
+	feedback_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	feedback_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	feedback.add_child(feedback_label)
+
+func make_hud_panel(parent: Control, panel_name: String, pos: Vector2, size: Vector2) -> Panel:
+	var panel := Panel.new()
+	panel.name = panel_name
+	panel.position = pos
+	panel.size = size
+	var style := StyleBoxFlat.new()
+	style.bg_color = Color("fff8dfdc")
+	style.border_width_bottom = 2
+	style.border_width_top = 2
+	style.border_width_left = 2
+	style.border_width_right = 2
+	style.border_color = Color("b2a783")
+	style.corner_radius_top_left = 18
+	style.corner_radius_top_right = 18
+	style.corner_radius_bottom_left = 18
+	style.corner_radius_bottom_right = 18
+	panel.add_theme_stylebox_override("panel", style)
+	parent.add_child(panel)
+	return panel
+
+func make_icon_badge(parent: Control, pos: Vector2, size: float, bg: Color, border: Color) -> Panel:
+	var badge := Panel.new()
+	badge.position = pos
+	badge.size = Vector2(size, size)
+	var style := StyleBoxFlat.new()
+	style.bg_color = bg
+	style.border_width_bottom = 3
+	style.border_width_top = 3
+	style.border_width_left = 3
+	style.border_width_right = 3
+	style.border_color = border
+	style.corner_radius_top_left = int(size * 0.45)
+	style.corner_radius_top_right = int(size * 0.45)
+	style.corner_radius_bottom_left = int(size * 0.45)
+	style.corner_radius_bottom_right = int(size * 0.45)
+	badge.add_theme_stylebox_override("panel", style)
+	parent.add_child(badge)
+	return badge
+
+func add_cat_face(parent: Control) -> void:
+	var head := Label.new()
+	head.text = "cat"
+	head.position = Vector2(15, 20)
+	head.add_theme_font_size_override("font_size", 21)
+	head.add_theme_color_override("font_color", Color("76543a"))
+	parent.add_child(head)
+
+func make_hud_mini_meter(parent: Control, label_text: String, pos: Vector2, width: float, value: float, color: Color) -> void:
+	add_hud_label(parent, label_text.substr(0, 1).to_upper(), pos + Vector2(-17, 1), 12, color)
+	make_hud_bar(parent, pos, width, 8, value / 100.0, color)
+
+func make_hud_bar(parent: Control, pos: Vector2, width: float, height: float, ratio: float, color: Color) -> Panel:
+	var track := Panel.new()
+	track.position = pos
+	track.size = Vector2(width, height)
+	var track_style := StyleBoxFlat.new()
+	track_style.bg_color = Color("d8cfb3")
+	track_style.corner_radius_top_left = 8
+	track_style.corner_radius_top_right = 8
+	track_style.corner_radius_bottom_left = 8
+	track_style.corner_radius_bottom_right = 8
+	track.add_theme_stylebox_override("panel", track_style)
+	parent.add_child(track)
+	var fill := Panel.new()
+	fill.name = "Fill"
+	fill.position = Vector2.ZERO
+	fill.size = Vector2(width * clampf(ratio, 0.0, 1.0), height)
+	var fill_style := StyleBoxFlat.new()
+	fill_style.bg_color = color
+	fill_style.corner_radius_top_left = 8
+	fill_style.corner_radius_top_right = 8
+	fill_style.corner_radius_bottom_left = 8
+	fill_style.corner_radius_bottom_right = 8
+	fill.add_theme_stylebox_override("panel", fill_style)
+	track.add_child(fill)
+	return track
+
+func make_coin_mark(parent: Control, pos: Vector2, size: float) -> void:
+	var coin := make_icon_badge(parent, pos, size, Color("dfbd68"), Color("fff0a8"))
+	add_hud_label(coin, "*", Vector2(size * 0.38, size * 0.12), int(size * 0.42), Color("8b692f"))
+
+func make_action_button(parent: Control, label_text: String, glyph: String, pos: Vector2, size: float, color: Color, callback: Callable) -> void:
+	var button := Button.new()
+	button.name = label_text + "Button"
+	button.text = glyph + "\n" + label_text
+	button.position = pos
+	button.size = Vector2(size, 66 * (size / 72.0))
+	button.pressed.connect(callback)
+	var style := StyleBoxFlat.new()
+	style.bg_color = color
+	style.border_width_bottom = 3
+	style.border_width_top = 1
+	style.border_width_left = 1
+	style.border_width_right = 1
+	style.border_color = Color("fff4c9")
+	style.corner_radius_top_left = 20
+	style.corner_radius_top_right = 20
+	style.corner_radius_bottom_left = 20
+	style.corner_radius_bottom_right = 20
+	button.add_theme_stylebox_override("normal", style)
+	var hover := style.duplicate()
+	hover.bg_color = color.lightened(0.12)
+	button.add_theme_stylebox_override("hover", hover)
+	parent.add_child(button)
+
+func make_round_tool(parent: Control, label_text: String, glyph: String, pos: Vector2, size: float, callback: Callable) -> void:
+	var button := Button.new()
+	button.name = label_text + "Button"
+	button.text = glyph
+	button.tooltip_text = label_text
+	button.position = pos
+	button.size = Vector2(size, size)
+	button.pressed.connect(callback)
+	var style := StyleBoxFlat.new()
+	style.bg_color = Color("f3edcf")
+	style.border_width_bottom = 2
+	style.border_width_top = 2
+	style.border_width_left = 2
+	style.border_width_right = 2
+	style.border_color = Color("b2a783")
+	style.corner_radius_top_left = int(size * 0.5)
+	style.corner_radius_top_right = int(size * 0.5)
+	style.corner_radius_bottom_left = int(size * 0.5)
+	style.corner_radius_bottom_right = int(size * 0.5)
+	button.add_theme_stylebox_override("normal", style)
+	parent.add_child(button)
 
 func add_hud_label(parent: Control, text: String, pos: Vector2, size: int, color: Color) -> void:
 	var label := Label.new()
@@ -303,6 +436,7 @@ func _on_feed_pressed() -> void:
 	cat_hunger = minf(100.0, cat_hunger + 25.0)
 	cat_affection = minf(100.0, cat_affection + 5.0)
 	refresh_hud_status()
+	show_context_feedback("Pelusa loves the tasty meal!")
 	play_effect(1.12)
 	var bowl_tween := create_tween()
 	bowl_tween.tween_property(bowl, "scale", Vector3(1.12, 1.12, 1.12), 0.12)
@@ -316,29 +450,56 @@ func refresh_hud_status() -> void:
 	var root := hud.get_node_or_null("HUDRoot")
 	if root == null:
 		return
-	var status := root.get_node_or_null("../none")
-	for child in root.get_children():
-		if child is Panel:
-			for label in child.get_children():
-				if label is Label:
-					if label.text.begins_with("Hunger"):
-						label.text = "Hunger  " + str(int(cat_hunger))
-					elif label.text.begins_with("Affection"):
-						label.text = "Affection  " + str(int(cat_affection))
+	var profile := root.get_node_or_null("ProfileCard")
+	if profile:
+		var meters := profile.find_children("", "Panel", true, false)
+		var labels := ["Hunger", "Affection"]
+		var values := [cat_hunger, cat_affection]
+		for i in range(labels.size()):
+			for panel in meters:
+				if panel.name == "Fill" and panel.get_parent().position.y > (69 if i == 0 else 90):
+					if i == 0:
+						pass
+					else:
+						pass
+	# Update fill panels from their exact stored positions.
+	for panel in profile.find_children("Fill", "Panel", true, false):
+		var y: float = panel.get_parent().position.y
+		var width: float = panel.get_parent().size.x
+		var value: float = cat_hunger if y < 80 else cat_affection
+		panel.size.x = width * value / 100.0
+
+func show_context_feedback(message: String) -> void:
+	var root := hud.get_node_or_null("HUDRoot")
+	var feedback := root.get_node_or_null("ContextFeedback") if root else null
+	if feedback:
+		feedback.visible = true
+		var label := feedback.get_node_or_null("FeedbackLabel")
+		if label:
+			label.text = message
+		var tween := create_tween()
+		tween.tween_interval(2.4)
+		tween.tween_callback(func(): feedback.visible = false)
 
 func _on_hide_hud() -> void:
 	hud_hidden = true
 	var root := hud.get_node_or_null("HUDRoot")
 	if root:
-		root.visible = false
+		var tween := create_tween()
+		tween.tween_property(root, "modulate:a", 0.0, 0.18)
+		tween.tween_callback(func(): root.visible = false)
 	if hud.get_node_or_null("RestoreHudButton") == null:
 		var restore := Button.new()
 		restore.name = "RestoreHudButton"
-		restore.text = "HUD"
-		restore.position = Vector2(get_viewport().get_visible_rect().size.x - 110, 20)
-		restore.size = Vector2(90, 64)
+		restore.text = "Show HUD"
+		restore.tooltip_text = "Restore game controls"
+		var screen := get_viewport().get_visible_rect().size
+		restore.position = Vector2(screen.x - 112, 18)
+		restore.size = Vector2(94, 48)
+		restore.modulate.a = 0.72
 		restore.pressed.connect(_on_restore_hud.bind(restore))
 		hud.add_child(restore)
+	save_game()
 
 func _on_restore_hud(button: Button) -> void:
 	button.queue_free()
@@ -346,6 +507,8 @@ func _on_restore_hud(button: Button) -> void:
 	var root := hud.get_node_or_null("HUDRoot")
 	if root:
 		root.visible = true
+		var tween := create_tween()
+		tween.tween_property(root, "modulate:a", hud_opacity, 0.20)
 	save_game()
 
 func _on_settings() -> void:
@@ -414,7 +577,7 @@ func _set_hud_opacity(value: float) -> void:
 
 func modulate_hud() -> void:
 	var root := hud.get_node_or_null("HUDRoot")
-	if root:
+	if root and not hud_hidden:
 		root.modulate.a = hud_opacity
 
 func _set_ui_scale(value: float) -> void:

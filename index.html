@@ -1,29 +1,199 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<meta name="theme-color" content="#243b35"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
-<title>Whiskerwood — Cat Sanctuary</title><link rel="stylesheet" href="style.css">
-</head>
-<body>
-<main class="game" id="game">
-  <canvas id="world" aria-label="Interactive isometric cat sanctuary"></canvas>
-  <div class="world-vignette" aria-hidden="true"></div>
-  <header class="hud-top hud-layer">
-    <button class="level-card hud-panel" id="levelBtn" aria-label="Sanctuary level"><span class="level-seal">W</span><span class="level-data"><b>LEVEL <span id="levelValue">1</span></b><i><span id="xpBar"></span></i><small><span id="xpValue">0</span>/<span id="xpNext">100</span> XP</small></span></button>
-    <div class="currency-stack"><button class="currency-chip hud-panel" id="fundsInfo" aria-label="Coins"><span class="coin-glyph">●</span><b id="coins">120</b><strong>＋</strong></button><button class="currency-chip hud-panel" id="gemShop" aria-label="Gems"><span class="gem-glyph">◆</span><b id="gems">8</b><strong>＋</strong></button></div>
-    <div class="world-label hud-panel"><span class="weather-glyph">✦</span><div><b id="seasonLabel">SPRING · DAY 1</b><small id="weatherLabel">Soft clouds</small></div></div>
-    <button class="icon-btn hud-panel" id="settingsBtn" aria-label="Settings"><span class="gear-glyph">⚙</span></button>
-  </header>
-  <div class="world-status hud-panel hud-layer"><span><i class="status-heart">♥</i><b id="wellbeingStat">84%</b></span><span><i class="status-paw">✣</i><b id="catCount">1 resident</b></span></div>
-  <nav class="side-rail hud-layer" aria-label="World actions"><button class="rail-btn" id="rescueBtn"><span class="nav-glyph rescue-glyph">＋</span><small>Rescue</small></button><button class="rail-btn" id="missionsBtn"><span class="nav-glyph">≡</span><i class="mission-dot">1</i><small>Missions</small></button><button class="rail-btn" id="mapBtn"><span class="nav-glyph">⌖</span><small>World</small></button><button class="rail-btn" id="dailyBtn"><span class="nav-glyph">✧</span><small>Daily</small></button></nav>
-  <div class="right-world-controls hud-layer"><button class="world-control" id="zoomIn" aria-label="Zoom in">＋</button><button class="world-control" id="zoomOut" aria-label="Zoom out">−</button><button class="world-control" id="homeView" aria-label="Center view">⌂</button></div>
-  <button class="hud-toggle hud-panel" id="hudToggle" aria-label="Hide interface" title="Hide interface"><span>◉</span></button>
-  <div class="interaction-hint hud-layer" id="interactionHint">Drag to explore · Tap a cat or place</div>
-  <div class="toast" id="toast" role="status"></div>
-  <section class="bottom-dock hud-layer"><nav class="bottom-nav" aria-label="Sanctuary menu"><button class="nav-item" id="catsBtn"><span class="nav-glyph">♧</span><small>Cats</small></button><button class="nav-item active" id="buildOpen"><span class="nav-glyph">⌂</span><small>Build</small></button><button class="nav-item" id="skillsBtn"><span class="nav-glyph">✧</span><small>Skills</small></button><button class="nav-item" id="researchBtn"><span class="nav-glyph">⌕</span><small>Research</small></button><button class="nav-item" id="shopBtn"><span class="nav-glyph">◇</span><small>Market</small></button></nav><div class="dock-actions"><span class="trust-chip">✦ <b id="reputationStat">0</b> trust</span><span class="dock-day" id="dayCompact">DAY 1</span><button class="next-day" id="advanceBtn"><span>Next day</span><b>›</b></button></div></section>
-  <div class="modal-backdrop" id="modalBackdrop"><div class="modal" id="modal" role="dialog" aria-modal="true"><button class="modal-close" id="modalClose" aria-label="Close">×</button><div id="modalContent"></div></div></div>
-  <section class="legacy-state" aria-hidden="true"><div id="residentList"></div><div id="careCards"></div><div id="goalsList"></div><div id="capacityStat">1 / 4</div><div id="residentCount">1</div><div id="welcomeLine"></div><div id="saveStatus"></div><div id="moodSummary"></div><button id="careAllBtn"></button><button id="facilitiesBtn"></button><button id="journalBtn"></button><button id="langBtn"></button><button id="soundBtn"></button><span id="zoomText"></span></section>
-</main><script src="game.js"></script>
-</body></html>
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0">
+		<title>Whiskerwood</title>
+		<style>
+html, body, #canvas {
+	margin: 0;
+	padding: 0;
+	border: 0;
+}
+
+body {
+	color: white;
+	background-color: black;
+	overflow: hidden;
+	touch-action: none;
+}
+
+#canvas {
+	display: block;
+}
+
+#canvas:focus {
+	outline: none;
+}
+
+#status, #status-splash, #status-progress {
+	position: absolute;
+	left: 0;
+	right: 0;
+}
+
+#status, #status-splash {
+	top: 0;
+	bottom: 0;
+}
+
+#status {
+	background-color: #242424;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	align-items: center;
+	visibility: hidden;
+}
+
+#status-splash {
+	max-height: 100%;
+	max-width: 100%;
+	margin: auto;
+}
+
+#status-progress, #status-notice {
+	display: none;
+}
+
+#status-progress {
+	bottom: 10%;
+	width: 50%;
+	margin: 0 auto;
+}
+
+#status-notice {
+	background-color: #5b3943;
+	border-radius: 0.5rem;
+	border: 1px solid #9b3943;
+	color: #e0e0e0;
+	font-family: 'Noto Sans', 'Droid Sans', Arial, sans-serif;
+	line-height: 1.3;
+	margin: 0 2rem;
+	overflow: hidden;
+	padding: 1rem;
+	text-align: center;
+	z-index: 1;
+}
+		</style>
+		<link id="-gd-engine-icon" rel="icon" type="image/png" href="index.icon.png" />
+<link rel="apple-touch-icon" href="index.apple-touch-icon.png"/>
+
+	</head>
+	<body>
+		<canvas id="canvas">
+			Your browser does not support the canvas tag.
+		</canvas>
+
+		<noscript>
+			Your browser does not support JavaScript.
+		</noscript>
+
+		<div id="status">
+			<img id="status-splash" src="index.png" alt="">
+			<progress id="status-progress"></progress>
+			<div id="status-notice"></div>
+		</div>
+
+		<script src="index.js"></script>
+		<script>
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":829648,"index.wasm":43016933},"focusCanvas":true,"gdextensionLibs":[]};
+const GODOT_THREADS_ENABLED = false;
+const engine = new Engine(GODOT_CONFIG);
+
+(function () {
+	const statusOverlay = document.getElementById('status');
+	const statusProgress = document.getElementById('status-progress');
+	const statusNotice = document.getElementById('status-notice');
+
+	let initializing = true;
+	let statusMode = '';
+
+	function setStatusMode(mode) {
+		if (statusMode === mode || !initializing) {
+			return;
+		}
+		if (mode === 'hidden') {
+			statusOverlay.remove();
+			initializing = false;
+			return;
+		}
+		statusOverlay.style.visibility = 'visible';
+		statusProgress.style.display = mode === 'progress' ? 'block' : 'none';
+		statusNotice.style.display = mode === 'notice' ? 'block' : 'none';
+		statusMode = mode;
+	}
+
+	function setStatusNotice(text) {
+		while (statusNotice.lastChild) {
+			statusNotice.removeChild(statusNotice.lastChild);
+		}
+		const lines = text.split('\n');
+		lines.forEach((line) => {
+			statusNotice.appendChild(document.createTextNode(line));
+			statusNotice.appendChild(document.createElement('br'));
+		});
+	}
+
+	function displayFailureNotice(err) {
+		console.error(err);
+		if (err instanceof Error) {
+			setStatusNotice(err.message);
+		} else if (typeof err === 'string') {
+			setStatusNotice(err);
+		} else {
+			setStatusNotice('An unknown error occured');
+		}
+		setStatusMode('notice');
+		initializing = false;
+	}
+
+	const missing = Engine.getMissingFeatures({
+		threads: GODOT_THREADS_ENABLED,
+	});
+
+	if (missing.length !== 0) {
+		if (GODOT_CONFIG['serviceWorker'] && GODOT_CONFIG['ensureCrossOriginIsolationHeaders'] && 'serviceWorker' in navigator) {
+			// There's a chance that installing the service worker would fix the issue
+			Promise.race([
+				navigator.serviceWorker.getRegistration().then((registration) => {
+					if (registration != null) {
+						return Promise.reject(new Error('Service worker already exists.'));
+					}
+					return registration;
+				}).then(() => engine.installServiceWorker()),
+				// For some reason, `getRegistration()` can stall
+				new Promise((resolve) => {
+					setTimeout(() => resolve(), 2000);
+				}),
+			]).catch((err) => {
+				console.error('Error while registering service worker:', err);
+			}).then(() => {
+				window.location.reload();
+			});
+		} else {
+			// Display the message as usual
+			const missingMsg = 'Error\nThe following features required to run Godot projects on the Web are missing:\n';
+			displayFailureNotice(missingMsg + missing.join('\n'));
+		}
+	} else {
+		setStatusMode('progress');
+		engine.startGame({
+			'onProgress': function (current, total) {
+				if (current > 0 && total > 0) {
+					statusProgress.value = current;
+					statusProgress.max = total;
+				} else {
+					statusProgress.removeAttribute('value');
+					statusProgress.removeAttribute('max');
+				}
+			},
+		}).then(() => {
+			setStatusMode('hidden');
+		}, displayFailureNotice);
+	}
+}());
+		</script>
+	</body>
+</html>
+
